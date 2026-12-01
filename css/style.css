@@ -294,3 +294,13 @@ body { font-family: "Source Sans 3", system-ui, sans-serif; font-size: 1.05rem; 
 
 /* EKİP SAYFASI: üstteki başlık alanı (hero ile aynı arka plan) */
 .sayfa-baslik { padding-bottom: 5rem; }
+
+/* İŞBİRLİKLERİ (logolar gri başlar, üstüne gelince renklenir) */
+.isbirligi-bolumu { background: #fff; padding: 5rem 0; scroll-margin-top: 110px; border-top: 1px solid #e3ebf5; }
+.isbirligi-satir { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2.5rem 4rem; margin-bottom: 2.5rem; }
+.isbirligi-satir img {
+  height: 72px; width: auto; max-width: 200px; object-fit: contain;
+  filter: grayscale(1); opacity: 0.55; transition: filter 0.25s, opacity 0.25s, transform 0.25s;
+}
+.isbirligi-satir img:hover { filter: none; opacity: 1; transform: scale(1.06); }
+@media (max-width: 575px) { .isbirligi-satir img { height: 56px; max-width: 140px; } .isbirligi-satir { gap: 1.8rem 2rem; } }
