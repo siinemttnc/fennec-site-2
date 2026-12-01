@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fennec Teknoloji | Termal Yönetim Çözümleri</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- Poligon tilki (logo): sayfada <use href="#fox"> ile her yerde kullanılır -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="fox" viewBox="0 0 100 100" stroke="currentColor" stroke-width="0.3" stroke-linejoin="round" fill="currentColor"><polygon points="8,4 13,34 15,21" fill-opacity=".9"/><polygon points="13,34 21,34 15,21" fill-opacity=".55"/><polygon points="8,4 15,21 21,34" fill-opacity=".35"/><polygon points="8,4 21,34 30,40" fill-opacity=".3"/><polygon points="13,34 30,40 21,34" fill-opacity=".7"/><polygon points="13,34 22,58 30,40" fill-opacity=".75"/><polygon points="30,40 50,36 40,44" fill-opacity=".45"/><polygon points="50,36 50,52 40,44" fill-opacity=".6"/><polygon points="30,40 40,44 50,52" fill-opacity=".75"/><polygon points="30,40 50,52 34,54" fill-opacity=".7"/><polygon points="30,40 34,54 22,58" fill-opacity=".85"/><polygon points="22,58 34,54 34,78" fill-opacity=".6"/><polygon points="34,54 50,52 50,72" fill-opacity=".95"/><polygon points="34,54 50,72 34,78" fill-opacity=".55"/><polygon points="34,78 50,72 42,86" fill-opacity=".8"/><polygon points="34,78 42,86 50,96" fill-opacity=".65"/><polygon points="50,72 42,86 50,96" fill-opacity=".9"/><polygon points="22,58 16,70 28,70" fill-opacity=".5"/><polygon points="28,70 16,70 34,78" fill-opacity=".7"/><polygon points="92,4 87,34 85,21" fill-opacity=".7"/><polygon points="87,34 79,34 85,21" fill-opacity=".4"/><polygon points="92,4 85,21 79,34" fill-opacity=".25"/><polygon points="92,4 79,34 70,40" fill-opacity=".25"/><polygon points="87,34 70,40 79,34" fill-opacity=".5"/><polygon points="87,34 78,58 70,40" fill-opacity=".55"/><polygon points="70,40 50,36 60,44" fill-opacity=".3"/><polygon points="50,36 50,52 60,44" fill-opacity=".45"/><polygon points="70,40 60,44 50,52" fill-opacity=".55"/><polygon points="70,40 50,52 66,54" fill-opacity=".5"/><polygon points="70,40 66,54 78,58" fill-opacity=".65"/><polygon points="78,58 66,54 66,78" fill-opacity=".4"/><polygon points="66,54 50,52 50,72" fill-opacity=".75"/><polygon points="66,54 50,72 66,78" fill-opacity=".35"/><polygon points="66,78 50,72 58,86" fill-opacity=".6"/><polygon points="66,78 58,86 50,96" fill-opacity=".45"/><polygon points="50,72 58,86 50,96" fill-opacity=".7"/><polygon points="78,58 84,70 72,70" fill-opacity=".35"/><polygon points="72,70 84,70 66,78" fill-opacity=".5"/><polygon points="34,53 46,58 39,60" fill="#0B1B33" stroke="none"/><polygon points="66,53 54,58 61,60" fill="#0B1B33" stroke="none"/><polygon points="44,89 56,89 50,96" fill="#0B1B33" stroke="none"/></symbol></svg>
+
+<!-- Yuvarlak yüzen menü -->
+<header class="menu-alani fixed-top">
+  <div class="container">
+    <nav class="ust-menu navbar navbar-expand-lg">
+      <a class="menu-logo navbar-brand" href="#ana-sayfa"><svg class="logo-tilki" viewBox="0 0 100 100" aria-hidden="true"><use href="#fox"/></svg><span class="logo-yazi">FENNEC</span></a>
+
+      <button class="menu-ac-kapat navbar-toggler" type="button"
+        data-bs-toggle="collapse" data-bs-target="#menu-icerik"
+        aria-controls="menu-icerik" aria-expanded="false" aria-label="Menüyü aç/kapat">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="menu-icerik collapse navbar-collapse" id="menu-icerik">
+        <ul class="menu-listesi navbar-nav mx-auto">
+          <li class="nav-item"><a class="menu-link nav-link aktif" href="#ana-sayfa">Ana Sayfa</a></li>
+          <li class="nav-item"><a class="menu-link nav-link" href="#hakkimizda">Hakkımızda</a></li>
+          <li class="nav-item"><a class="menu-link nav-link" href="#teknoloji">Teknoloji</a></li>
+          <li class="nav-item"><a class="menu-link nav-link" href="#projeler">Projeler</a></li>
+          <li class="nav-item"><a class="menu-link nav-link" href="#patentler">Patentler</a></li>
+          <li class="nav-item"><a class="menu-link nav-link" href="#ekip">Ekip</a></li>
+          </ul>
+        <a href="#iletisim" class="ana-buton btn">İletişime Geç</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- Ana sayfa (hero) -->
+<section id="ana-sayfa" class="hero-bolumu">
+  <div class="container">
+    <div class="row align-items-center g-5">
+
+      <div class="col-lg-7">
+        <span class="hero-rozet">Termal Yönetim Çözümleri</span>
+        <h1 class="hero-baslik">Isıyı Yöneten<br>Çözümler</h1>
+        <p class="hero-aciklama">
+          Batarya ve elektronik sistemler için termal yönetim alanında
+          Ar-Ge yapan, TÜBİTAK destekli bir teknoloji firmasıyız.
+        </p>
+        <div class="hero-butonlar">
+          <a href="#iletisim" class="ana-buton btn">İletişime Geç</a>
+          <a href="#teknoloji" class="hero-ikinci-buton btn">Teknolojileri Keşfet</a>
+        </div>
+        <div class="hero-bilgiler">
+          <div class="hero-bilgi"><i class="bi bi-envelope-fill"></i><div><small>E-posta</small><strong>info@fennectms.com.tr</strong></div></div>
+          <div class="hero-bilgi"><i class="bi bi-geo-alt-fill"></i><div><small>Adres</small><strong>Samsun Teknopark, Atakum</strong></div></div>
+        </div>
+      </div>
+
+      <div class="col-lg-5 text-center d-none d-lg-block"><svg class="hero-tilki" viewBox="0 0 100 100" aria-hidden="true"><use href="#fox"/></svg></div>
+    </div>
+
+    <!-- Alttaki koyu panel (6 kart) -->
+    <div class="hero-panel">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="panel-kart">
+            <span class="panel-ikon"><i class="bi bi-chat-square-text"></i></span>
+            <div><h3>Danışmanlık</h3><p>Termal yönetim danışmanlığı.</p></div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="panel-kart">
+            <span class="panel-ikon"><i class="bi bi-diagram-3"></i></span>
+            <div><h3>Tasarım ve Analiz</h3><p>Termal analizle tasarım doğrulama.</p></div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="panel-kart">
+            <span class="panel-ikon"><i class="bi bi-boxes"></i></span>
+            <div><h3>Prototipleme</h3><p>Tasarımdan çalışan prototipe.</p></div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="panel-kart">
+            <span class="panel-ikon"><i class="bi bi-speedometer2"></i></span>
+            <div><h3>Ürün Testi</h3><p>Termal performans testleri.</p></div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="panel-kart">
+            <span class="panel-ikon"><i class="bi bi-battery-charging"></i></span>
+            <div><h3>Li-iyon Batarya</h3><p>PGM ile güvenli, uzun ömürlü paketler.</p></div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="panel-kart">
+            <span class="panel-ikon"><i class="bi bi-cpu"></i></span>
+            <div><h3>Elektronik Soğutma</h3><p>Yüksek güç yoğunluklu bileşenler için.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Hakkımızda -->
+<section id="hakkimizda" class="hakkimizda-bolumu">
+  <div class="container">
+    <div class="row align-items-center gy-5">
+
+      <div class="col-lg-6">
+        <span class="bolum-etiket">Hakkımızda</span>
+        <h2 class="bolum-baslik">Termal Yönetimde Ar-Ge Gücünüz</h2>
+        <p class="bolum-aciklama">
+          Fennec Teknoloji, 2018 yılında TÜBİTAK Teknogirişim desteğiyle İTÜ ARI Teknokent'te kuruldu.
+          Bilgi yoğunluğu ve katma değeri yüksek ürün ve çözümlerle müşterilerimizin termal yönetim
+          ve enerji geri kazanım ihtiyaçlarına hizmet ediyoruz.
+        </p>
+        <p class="bolum-aciklama">
+          Savunma, havacılık, uzay, medikal, elektronik ve batarya sektörlerine termal çözümler sunuyoruz.
+        </p>
+        <a href="#teknoloji" class="ana-buton btn">Teknolojilerimiz</a>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="row g-3">
+          <div class="col-6"><div class="hakkimizda-rakam"><i class="bi bi-calendar2-check"></i><strong>2018</strong><span>Kuruluş Yılı</span></div></div>
+          <div class="col-6"><div class="hakkimizda-rakam"><i class="bi bi-kanban"></i><strong>3</strong><span>Firma Projesi</span></div></div>
+          <div class="col-6"><div class="hakkimizda-rakam"><i class="bi bi-journal-text"></i><strong>7</strong><span>Akademik Proje</span></div></div>
+          <div class="col-6"><div class="hakkimizda-rakam"><i class="bi bi-patch-check"></i><strong>5</strong><span>Patent</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4 mt-4">
+      <div class="col-md-4">
+        <div class="hakkimizda-kart">
+          <span class="hakkimizda-ikon"><i class="bi bi-bullseye"></i></span>
+          <h3>Misyonumuz</h3>
+          <p>Elektronik ve batarya endüstrisinin ihtiyaç duyduğu termal yönetim çözümlerini sağlamak.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="hakkimizda-kart">
+          <span class="hakkimizda-ikon"><i class="bi bi-eye"></i></span>
+          <h3>Vizyonumuz</h3>
+          <p>Uluslararası alanda marka değeri yüksek ürün ve çözümler sunmak.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="hakkimizda-kart">
+          <span class="hakkimizda-ikon"><i class="bi bi-people"></i></span>
+          <h3>İnsan Kaynağımız</h3>
+          <p>En büyük gücümüz insan kaynağımızdır: akademisyen ve mühendislerden oluşan Ar-Ge ekibi.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Teknoloji (solda görsel, sağda yazı) -->
+<section id="teknoloji" class="teknoloji-bolumu">
+  <div class="container">
+    <div class="row align-items-center gy-5">
+
+      <div class="col-lg-6">
+        <div class="teknoloji-gorsel-kutu">
+          <svg class="teknoloji-tilki" viewBox="0 0 100 100" aria-hidden="true"><use href="#fox"/></svg>
+          <div class="gorsel-rozet"><strong>PGM</strong>FDM + Grafit</div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <span class="bolum-etiket">Teknolojimiz</span>
+        <h2 class="bolum-baslik">FDM / Grafit Matris ile Optimum Çalışma Sıcaklığı</h2>
+        <p class="bolum-aciklama">
+          Sıcaklık, batarya ve elektronik bileşenlerin performansını belirleyen temel parametredir.
+          Grafit ısıyı hızla yayar, faz değiştiren madde (FDM) ise açığa çıkan ısıyı emer.
+        </p>
+        <ul class="ozellik-listesi">
+          <li><i class="bi bi-check-circle-fill"></i> Performans iyileşmesi</li>
+          <li><i class="bi bi-check-circle-fill"></i> Isıl sürüklenmenin önlenmesi</li>
+          <li><i class="bi bi-check-circle-fill"></i> Uzun çevrim ömrü</li>
+          <li><i class="bi bi-check-circle-fill"></i> Ortam ısısının emilmesi</li>
+          <li><i class="bi bi-check-circle-fill"></i> Ön ısıtma modülü ile düşük sıcaklıkta performans</li>
+        </ul>
+        <div class="rakam-satiri">
+          <div class="rakam-kutu"><strong>4</strong><span>Temel Avantaj</span></div>
+          <div class="rakam-kutu"><strong>6</strong><span>Sektör</span></div>
+          <div class="rakam-kutu"><strong>5</strong><span>Patent</span></div>
+        </div>
+        <a href="#iletisim" class="ana-buton btn">Bilgi Al</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Teknoloji kartları -->
+<section class="uzmanlik-bolumu">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="bolum-etiket">Çözümlerimiz</span>
+      <h2 class="bolum-baslik">Isıyı Her Ölçekte Yönetiyoruz</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6">
+        <article class="uzmanlik-kart">
+          <div class="uzmanlik-resim"></div>
+          <span class="uzmanlik-ikon"><i class="bi bi-battery-charging"></i></span>
+          <div class="uzmanlik-icerik">
+            <h3>Li-iyon Batarya (PGM)</h3>
+            <p>Grafit ısıyı hızla yayar, faz değiştiren madde (FDM) ısıyı emer.</p>
+          </div>
+        </article>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <article class="uzmanlik-kart">
+          <div class="uzmanlik-resim renk-2"></div>
+          <span class="uzmanlik-ikon"><i class="bi bi-thermometer-half"></i></span>
+          <div class="uzmanlik-icerik">
+            <h3>FDM İlaveli Isı Alıcı</h3>
+            <p>Yüksek ısı depolama, hareketli parça yok, sessiz ve hafif.</p>
+          </div>
+        </article>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <article class="uzmanlik-kart">
+          <div class="uzmanlik-resim renk-3"></div>
+          <span class="uzmanlik-ikon"><i class="bi bi-flower2"></i></span>
+          <div class="uzmanlik-icerik">
+            <h3>Biyomimetik Isı Alıcı</h3>
+            <p>Doğadaki ısı ve kütle transferinden ilham alan tasarımlar.</p>
+          </div>
+        </article>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <article class="uzmanlik-kart">
+          <div class="uzmanlik-resim renk-4"></div>
+          <span class="uzmanlik-ikon"><i class="bi bi-wind"></i></span>
+          <div class="uzmanlik-icerik">
+            <h3>Hava Destekli Soğutma</h3>
+            <p>Düşük güçlü elektronikler için düşük maliyetli çözüm.</p>
+          </div>
+        </article>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <article class="uzmanlik-kart">
+          <div class="uzmanlik-resim renk-5"></div>
+          <span class="uzmanlik-ikon"><i class="bi bi-fire"></i></span>
+          <div class="uzmanlik-icerik">
+            <h3>Ön Isıtma Modülü</h3>
+            <p>Düşük sıcaklıkta performans kaybını en aza indirir.</p>
+          </div>
+        </article>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <article class="uzmanlik-kart">
+          <div class="uzmanlik-resim renk-6"></div>
+          <span class="uzmanlik-ikon"><i class="bi bi-layers"></i></span>
+          <div class="uzmanlik-icerik">
+            <h3>Soğuk Plaka Tasarımı</h3>
+            <p>Li-iyon batarya paketleri için yeni soğuk plaka çalışmaları.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Projeler -->
+<section id="projeler" class="proje-bolumu">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="bolum-etiket">Projelerimiz</span>
+      <h2 class="bolum-baslik">Firma Projeleri</h2>
+      <p class="bolum-aciklama">TÜBİTAK destekli Ar-Ge projelerimiz.</p>
+    </div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-lg-4 col-md-6">
+        <article class="proje-kart">
+          <div class="proje-ust">2020<span class="proje-rozet rozet-tamam">TAMAMLANDI</span></div>
+          <div class="proje-bilgi">
+            <h3>FDM İlaveli Batarya Termal Kontrol Sistemi Üretimi</h3>
+            <p class="proje-program">TÜBİTAK 1512 BiGG Programı</p>
+            <p class="proje-not">Fennec Teknoloji'nin kuruluş projesi.</p>
+          </div>
+        </article>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <article class="proje-kart">
+          <div class="proje-ust">2021–2023<span class="proje-rozet rozet-tamam">TAMAMLANDI</span></div>
+          <div class="proje-bilgi">
+            <h3>FDM/Grafit Matris Kompozit Batarya Termal Yönetim Sisteminin Optimizasyonu</h3>
+            <p class="proje-program">TÜBİTAK 1507 KOBİ Ar-Ge Başlangıç Destek Programı</p>
+            <p class="proje-not">Faz değiştiren madde emdirilmiş grafit matris kompozitler.</p>
+          </div>
+        </article>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <article class="proje-kart">
+          <div class="proje-ust">2024–2026<span class="proje-rozet rozet-tamam">TAMAMLANDI</span></div>
+          <div class="proje-bilgi">
+            <h3>Li-iyon Batarya Modülü için Hibrit Termal Yönetim Sistemi Tasarımı</h3>
+            <p class="proje-program">TÜBİTAK 1501 Sanayi Ar-Ge Projeleri Destekleme Programı</p>
+            <p class="proje-not">Pasif ve aktif soğutmanın birleşimi.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <h2 class="bolum-baslik text-center mt-5 pt-4">Ekibimizin Yer Aldığı Akademik Projeler</h2>
+    <div class="row justify-content-center mt-4">
+      <div class="col-lg-9">
+      <ul class="akademik-liste">
+        <li><b><span class="akademik-yil">2026–</span>Çevre Dostu ve Adaptif Termal Ayakkabı (Özbek yünü, FDM, gümüş kaplı astar)</b><span>TÜBİTAK 2518 Uluslararası İkili İşbirliği (Özbekistan) · Devam ediyor</span></li>
+        <li><b><span class="akademik-yil">2025</span>İklim Dostu Sanayi: Karbon Azaltımı ve Yeşil Dönüşüm Planı</b><span>TÜBİTAK 1831 Yeşil İnovasyon Teknoloji Mentörlük Programı</span></li>
+        <li><b><span class="akademik-yil">2024–2026</span>Faz Değişimi Esaslı Pasif Soğutmada Yeni Soğuk Plaka Tasarımı</b><span>Samsun Üniversitesi BAP</span></li>
+        <li><b><span class="akademik-yil">2024–2026</span>Al6063 Köpük/FDM Kompozit Yapısının Isıl Performansının İncelenmesi</b><span>Karadeniz Teknik Üniversitesi BAP</span></li>
+        <li><b><span class="akademik-yil">2023–2026</span>Li-iyon Batarya Paketleri için Yeni Bir Soğuk Plaka Tasarımı</b><span>TÜBİTAK 1001</span></li>
+        <li><b><span class="akademik-yil">2023–2024</span>FDM Katkılı Genişletilmiş Grafitte Ni-P-Cu Kaplamaların Etkisi</b><span>TÜBİTAK 2218</span></li>
+        <li><b><span class="akademik-yil">2022–2023</span>Biyomimetik Mikro Kanatçıklı İğne Kanatçıklı Isı Alıcı Tasarımı</b><span>TÜBİTAK 2219, University of Nottingham</span></li>
+      </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Patentler (radyo butonlu kayan kartlar) -->
+<section id="patentler" class="patent-bolumu">
+  <div class="container">
+    <h2 class="bolum-baslik text-center">Patentlerimiz</h2>
+
+    <div class="patent-slider">
+      <input type="radio" name="patent" id="p1" class="patent-radio" checked>
+      <input type="radio" name="patent" id="p2" class="patent-radio">
+      <input type="radio" name="patent" id="p3" class="patent-radio">
+      <input type="radio" name="patent" id="p4" class="patent-radio">
+      <input type="radio" name="patent" id="p5" class="patent-radio">
+
+      <div class="patent-pencere">
+        <div class="patent-ray">
+
+          <figure class="patent-kart">
+            <div class="patent-ic">
+              <span class="patent-etiket">Lisans Sahibi</span>
+              <p class="patent-no">TR 2022/015441</p>
+              <p class="patent-metin">Laboratuvar hayvanları için ped.</p>
+              <figcaption class="patent-yer"><span class="patent-simge"><i class="bi bi-flag"></i></span><strong>Türkiye</strong></figcaption>
+            </div>
+          </figure>
+
+          <figure class="patent-kart">
+            <div class="patent-ic">
+              <span class="patent-etiket">Buluşçu</span>
+              <p class="patent-no">TR 2020/20952</p>
+              <p class="patent-metin">Faz değiştiren madde ve grafit matris ile geliştirilen kompozit batarya termal yönetim sistemi: soğutma ve ön ısıtma için yeni bir tasarım.</p>
+              <figcaption class="patent-yer"><span class="patent-simge"><i class="bi bi-flag"></i></span><strong>Türkiye</strong></figcaption>
+            </div>
+          </figure>
+
+          <figure class="patent-kart">
+            <div class="patent-ic">
+              <span class="patent-etiket">Buluşçu</span>
+              <p class="patent-no">PCT/TR2022/051488</p>
+              <p class="patent-metin">Sıvı soğutmalı ve soğutucu plakalı batarya termal yönetim sistemi.</p>
+              <figcaption class="patent-yer"><span class="patent-simge"><i class="bi bi-globe2"></i></span><strong>Uluslararası (PCT)</strong></figcaption>
+            </div>
+          </figure>
+
+          <figure class="patent-kart">
+            <div class="patent-ic">
+              <span class="patent-etiket">Buluşçu</span>
+              <p class="patent-no">TR 2017/22655</p>
+              <p class="patent-metin">Elektronik cihazlar ve akıllı telefonların termal kontrolü için faz değiştiren madde ilaveli yeni bir kılıf yapısı.</p>
+              <figcaption class="patent-yer"><span class="patent-simge"><i class="bi bi-phone"></i></span><strong>Türkiye, patent</strong></figcaption>
+            </div>
+          </figure>
+
+          <figure class="patent-kart">
+            <div class="patent-ic">
+              <span class="patent-etiket">Buluşçu · Faydalı Model</span>
+              <p class="patent-no">TR 2018/04048</p>
+              <p class="patent-metin">Faz değiştiren madde ilaveli dönel yapıda bir ısı depolama sistemi.</p>
+              <figcaption class="patent-yer"><span class="patent-simge"><i class="bi bi-arrow-repeat"></i></span><strong>Türkiye, faydalı model</strong></figcaption>
+            </div>
+          </figure>
+        </div>
+      </div>
+
+      <!-- Oklar -->
+      <div class="patent-oklar">
+        <div class="ok-grup ok-grup-1">
+          <label for="p5" class="ok-geri" aria-label="Önceki patent"><i class="bi bi-arrow-left"></i></label>
+          <label for="p2" class="ok-ileri" aria-label="Sonraki patent"><i class="bi bi-arrow-right"></i></label>
+        </div>
+        <div class="ok-grup ok-grup-2">
+          <label for="p1" class="ok-geri" aria-label="Önceki patent"><i class="bi bi-arrow-left"></i></label>
+          <label for="p3" class="ok-ileri" aria-label="Sonraki patent"><i class="bi bi-arrow-right"></i></label>
+        </div>
+        <div class="ok-grup ok-grup-3">
+          <label for="p2" class="ok-geri" aria-label="Önceki patent"><i class="bi bi-arrow-left"></i></label>
+          <label for="p4" class="ok-ileri" aria-label="Sonraki patent"><i class="bi bi-arrow-right"></i></label>
+        </div>
+        <div class="ok-grup ok-grup-4">
+          <label for="p3" class="ok-geri" aria-label="Önceki patent"><i class="bi bi-arrow-left"></i></label>
+          <label for="p5" class="ok-ileri" aria-label="Sonraki patent"><i class="bi bi-arrow-right"></i></label>
+        </div>
+        <div class="ok-grup ok-grup-5">
+          <label for="p4" class="ok-geri" aria-label="Önceki patent"><i class="bi bi-arrow-left"></i></label>
+          <label for="p1" class="ok-ileri" aria-label="Sonraki patent"><i class="bi bi-arrow-right"></i></label>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Ekip -->
+<section id="ekip" class="ekip-bolumu">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="bolum-etiket">Ekibimiz</span>
+      <h2 class="bolum-baslik">Yönetim ve Danışmanlar</h2>
+    </div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-lg-3 col-md-6">
+        <article class="ekip-kart">
+          <div class="ekip-foto-kutu">MY<span class="ekip-rozet">KURUCU</span></div>
+          <div class="ekip-bilgi">
+            <h3>Mustafa Yusuf Yazıcı</h3>
+            <p class="ekip-alan">Isıl tasarım/analiz ve malzeme geliştirme</p>
+            <p class="ekip-unvan">Dr. Öğr. Üyesi, Samsun Üniversitesi, Makine Mühendisliği</p>
+          </div>
+        </article>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <article class="ekip-kart">
+          <div class="ekip-foto-kutu">MS<span class="ekip-rozet">AR-GE</span></div>
+          <div class="ekip-bilgi">
+            <h3>Mehmet Sağlam</h3>
+            <p class="ekip-alan">Isıl tasarım/analiz</p>
+            <p class="ekip-unvan">Arş. Gör., Karadeniz Teknik Üniversitesi, Makine Mühendisliği</p>
+          </div>
+        </article>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <article class="ekip-kart">
+          <div class="ekip-foto-kutu">BS<span class="ekip-rozet">AR-GE</span></div>
+          <div class="ekip-bilgi">
+            <h3>Buğra Sarper</h3>
+            <p class="ekip-alan">Isıl tasarım/analiz</p>
+            <p class="ekip-unvan">Dr. Öğr. Üyesi, Tarsus Üniversitesi, Makine Mühendisliği</p>
+          </div>
+        </article>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <article class="ekip-kart">
+          <div class="ekip-foto-kutu">BA<span class="ekip-rozet">AR-GE</span></div>
+          <div class="ekip-bilgi">
+            <h3>Bulut Akay</h3>
+            <p class="ekip-alan">Paketleme ve yazılım</p>
+            <p class="ekip-unvan">Elektrik-Elektronik Mühendisi</p>
+          </div>
+        </article>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <article class="ekip-kart">
+          <div class="ekip-foto-kutu">FA<span class="ekip-rozet">AR-GE</span></div>
+          <div class="ekip-bilgi">
+            <h3>Furkan Alptekin</h3>
+            <p class="ekip-alan">Malzeme geliştirme</p>
+            <p class="ekip-unvan">Metalurji ve Malzeme Mühendisi</p>
+          </div>
+        </article>
+      </div>
+    </div>
+    <h3 class="bolum-baslik text-center mt-5 mb-4">Danışmanlarımız</h3>
+    <div class="row g-4 justify-content-center">
+      <div class="col-lg-3 col-md-6">
+        <article class="ekip-kart">
+          <div class="ekip-foto-kutu">OA<span class="ekip-rozet">DANIŞMAN</span></div>
+          <div class="ekip-bilgi">
+            <h3>Orhan Aydın</h3>
+            <p class="ekip-alan">Isıl tasarım/analiz</p>
+            <p class="ekip-unvan">Prof. Dr., Karadeniz Teknik Üniversitesi, Makine Mühendisliği</p>
+          </div>
+        </article>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <article class="ekip-kart">
+          <div class="ekip-foto-kutu">MA<span class="ekip-rozet">DANIŞMAN</span></div>
+          <div class="ekip-bilgi">
+            <h3>Mete Avcı</h3>
+            <p class="ekip-alan">Isıl tasarım/analiz</p>
+            <p class="ekip-unvan">Prof. Dr., Recep Tayyip Erdoğan Üniversitesi, Makine Mühendisliği</p>
+          </div>
+        </article>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <article class="ekip-kart">
+          <div class="ekip-foto-kutu">EY<span class="ekip-rozet">DANIŞMAN</span></div>
+          <div class="ekip-bilgi">
+            <h3>Ersin Yener Yazıcı</h3>
+            <p class="ekip-alan">Malzeme geliştirme/üretimi</p>
+            <p class="ekip-unvan">Doç. Dr., Karadeniz Teknik Üniversitesi, Maden Mühendisliği</p>
+          </div>
+        </article>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <article class="ekip-kart">
+          <div class="ekip-foto-kutu">FE<span class="ekip-rozet">DANIŞMAN</span></div>
+          <div class="ekip-bilgi">
+            <h3>Fatih Erdemir</h3>
+            <p class="ekip-alan">Malzeme geliştirme/üretimi</p>
+            <p class="ekip-unvan">Doç. Dr., Karadeniz Teknik Üniversitesi, Metalurji ve Malzeme Mühendisliği</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- İletişim -->
+<section id="iletisim" class="iletisim-bolumu">
+  <div class="container">
+    <div class="text-center">
+      <span class="bolum-etiket">İletişim</span>
+      <h2 class="bolum-baslik">Bizimle İletişime Geçin</h2>
+      <p class="bolum-aciklama iletisim-giris">Formu doldurun, ekibimiz en kısa sürede size dönüş yapsın.</p>
+    </div>
+
+    <div class="row g-4 mt-2">
+      <div class="col-lg-5">
+        <div class="iletisim-bilgi-kart"><span class="iletisim-ikon"><i class="bi bi-geo-alt-fill"></i></span><div><h3>Adres</h3><p>Samsun Teknopark, Aksu Mah. OMÜ No: 165/17-8, Atakum / Samsun</p></div></div>
+        <div class="iletisim-bilgi-kart"><span class="iletisim-ikon"><i class="bi bi-envelope-fill"></i></span><div><h3>E-posta</h3><p>info@fennectms.com.tr</p></div></div>
+        <div class="iletisim-bilgi-kart"><span class="iletisim-ikon"><i class="bi bi-linkedin"></i></span><div><h3>LinkedIn</h3><p>Fennec Teknoloji</p></div></div>
+      </div>
+
+      <div class="col-lg-7">
+        <form class="iletisim-form" action="#" method="post">
+          <div class="row g-3">
+            <div class="col-md-6"><input type="text" class="iletisim-girdi form-control" placeholder="Adınız Soyadınız" required></div>
+            <div class="col-md-6"><input type="email" class="iletisim-girdi form-control" placeholder="E-posta Adresiniz" required></div>
+            <div class="col-md-6"><input type="tel" class="iletisim-girdi form-control" placeholder="Telefon Numaranız"></div>
+            <div class="col-md-6">
+              <select class="iletisim-girdi form-select">
+                <option selected>Konu Seçin</option>
+                <option>Danışmanlık</option>
+                <option>Prototip Geliştirme</option>
+                <option>Termal Test</option>
+                <option>Ortak Ar-Ge</option>
+                <option>Diğer</option>
+              </select>
+            </div>
+            <div class="col-12"><textarea class="iletisim-girdi iletisim-mesaj form-control" rows="5" placeholder="Mesajınız"></textarea></div>
+            <div class="col-12"><button type="submit" class="iletisim-gonder btn">Mesajı Gönder <i class="bi bi-send"></i></button></div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="iletisim-sektorler">
+      <h3>Hizmet Verdiğimiz Sektörler</h3>
+      <div class="sektor-listesi"><span>Savunma</span><span>Havacılık</span><span>Uzay</span><span>Medikal</span><span>Elektronik</span><span>Batarya</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Alt kısım -->
+<footer class="alt-kisim">
+  <div class="container">
+    <div class="row gy-5">
+      <div class="col-lg-4 col-12">
+        <div class="alt-logo"><svg class="" viewBox="0 0 100 100" aria-hidden="true"><use href="#fox"/></svg><span>FENNEC</span></div>
+        <p class="alt-adres">Samsun Teknopark, Aksu Mah.<br>OMÜ No: 165/17-8, Atakum / Samsun</p>
+        <p class="alt-bilgi"><strong>E-posta:</strong> info@fennectms.com.tr</p>
+        <div class="alt-sosyal">
+          <a href="https://twitter.com/FennecTms" aria-label="X"><i class="bi bi-twitter-x"></i></a>
+          <a href="https://www.instagram.com/fennectms/" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="https://www.linkedin.com/in/fennec-tms-465563182/" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-6 col-6">
+        <h3 class="alt-baslik">Faydalı Linkler</h3>
+        <ul class="alt-liste"><li><a href="#ana-sayfa">Ana Sayfa</a></li><li><a href="#hakkimizda">Hakkımızda</a></li><li><a href="#ekip">Ekip</a></li><li><a href="#iletisim">İletişim</a></li></ul>
+      </div>
+      <div class="col-lg-3 col-md-6 col-6">
+        <h3 class="alt-baslik">Teknolojiler</h3>
+        <ul class="alt-liste"><li><a href="#teknoloji">FDM / Grafit Matris</a></li><li><a href="#teknoloji">FDM İlaveli Isı Alıcı</a></li><li><a href="#teknoloji">Biyomimetik Isı Alıcı</a></li></ul>
+      </div>
+      <div class="col-lg-3 col-md-6 col-6">
+        <h3 class="alt-baslik">Kurumsal</h3>
+        <ul class="alt-liste"><li><a href="#projeler">Projeler</a></li><li><a href="#patentler">Patentler</a></li><li><a href="#">KVKK Metni</a></li></ul>
+      </div>
+    </div>
+    <div class="alt-telif">
+      <p>© 2026 <strong>Fennec Teknoloji</strong> Tüm Hakları Saklıdır</p>
+      <p>Tasarım ve kodlama: Sinem TÜTÜNCÜ</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Yukarı çık butonu -->
+<a href="#ana-sayfa" class="yukari-cik" aria-label="Yukarı çık"><i class="bi bi-arrow-up"></i></a>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
