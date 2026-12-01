@@ -291,3 +291,6 @@ body { font-family: "Source Sans 3", system-ui, sans-serif; font-size: 1.05rem; 
 .alt-telif { text-align: center; margin-top: 3.5rem; padding-top: 1.8rem; border-top: 1px solid #2a4168; }
 .alt-telif p { margin: 0 0 0.4rem; }
 .alt-telif strong { color: #fff; }
+
+/* EKİP SAYFASI: üstteki başlık alanı (hero ile aynı arka plan) */
+.sayfa-baslik { padding-bottom: 5rem; }
