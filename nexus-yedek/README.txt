@@ -1,0 +1,3 @@
+Nexus — IT Company & Software Agency Website Template
+
+Nexus is a modern, free website template for IT companies, software agencies and tech startups. It ships with two complete, responsive pages — a rich homepage and a detailed services & process page — featuring a deep indigo-ink design with electric violet and cyan accents, gradient-mesh hero and CTA bands, glassy cards, count-up metrics, a testimonial slider and an accessible contact form. It is built on Bootstrap 5 with vanilla JavaScript only (no jQuery), and all CSS and JS assets are self-hosted. Nexus is free for both personal and commercial use.
