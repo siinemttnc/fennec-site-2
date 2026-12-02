@@ -304,3 +304,9 @@ body { font-family: "Source Sans 3", system-ui, sans-serif; font-size: 1.05rem; 
 }
 .isbirligi-satir img:hover { filter: none; opacity: 1; transform: scale(1.06); }
 @media (max-width: 575px) { .isbirligi-satir img { height: 56px; max-width: 140px; } .isbirligi-satir { gap: 1.8rem 2rem; } }
+
+/* DİL SEÇİCİ (TR | EN) */
+.dil-secici { display: inline-flex; border: 2px solid var(--ana-renk); border-radius: 999px; overflow: hidden; margin-right: 0.75rem; }
+.dil-secici a { padding: 0.25rem 0.85rem; font-weight: 700; color: var(--ana-renk); text-decoration: none; }
+.dil-secici a.aktif { background: var(--ana-renk); color: #fff; }
+@media (max-width: 991px) { .dil-secici { margin: 0.5rem 0.75rem 0.5rem 0; } }
