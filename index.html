@@ -1,539 +1,756 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fennec Teknoloji | Termal Yönetim Çözümleri</title>
-  <link rel="alternate" hreflang="tr" href="index.html">
-  <link rel="alternate" hreflang="en" href="index-en.html">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link href="css/style.css" rel="stylesheet">
+  <title>Nexus — IT Company & Software Agency Template</title>
+  <meta name="description" content="Nexus is a modern Bootstrap 5 template for IT companies, software agencies and tech startups. Product engineering, cloud, cybersecurity, data & AI — built to ship.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <a class="nx-skip" href="#main">Skip to content</a>
 
-<!-- Poligon tilki (logo): sayfada <use href="#fox"> ile her yerde kullanılır -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="fox" viewBox="0 0 100 100" stroke="currentColor" stroke-width="0.3" stroke-linejoin="round" fill="currentColor"><polygon points="8,4 13,34 15,21" fill-opacity=".9"/><polygon points="13,34 21,34 15,21" fill-opacity=".55"/><polygon points="8,4 15,21 21,34" fill-opacity=".35"/><polygon points="8,4 21,34 30,40" fill-opacity=".3"/><polygon points="13,34 30,40 21,34" fill-opacity=".7"/><polygon points="13,34 22,58 30,40" fill-opacity=".75"/><polygon points="30,40 50,36 40,44" fill-opacity=".45"/><polygon points="50,36 50,52 40,44" fill-opacity=".6"/><polygon points="30,40 40,44 50,52" fill-opacity=".75"/><polygon points="30,40 50,52 34,54" fill-opacity=".7"/><polygon points="30,40 34,54 22,58" fill-opacity=".85"/><polygon points="22,58 34,54 34,78" fill-opacity=".6"/><polygon points="34,54 50,52 50,72" fill-opacity=".95"/><polygon points="34,54 50,72 34,78" fill-opacity=".55"/><polygon points="34,78 50,72 42,86" fill-opacity=".8"/><polygon points="34,78 42,86 50,96" fill-opacity=".65"/><polygon points="50,72 42,86 50,96" fill-opacity=".9"/><polygon points="22,58 16,70 28,70" fill-opacity=".5"/><polygon points="28,70 16,70 34,78" fill-opacity=".7"/><polygon points="92,4 87,34 85,21" fill-opacity=".7"/><polygon points="87,34 79,34 85,21" fill-opacity=".4"/><polygon points="92,4 85,21 79,34" fill-opacity=".25"/><polygon points="92,4 79,34 70,40" fill-opacity=".25"/><polygon points="87,34 70,40 79,34" fill-opacity=".5"/><polygon points="87,34 78,58 70,40" fill-opacity=".55"/><polygon points="70,40 50,36 60,44" fill-opacity=".3"/><polygon points="50,36 50,52 60,44" fill-opacity=".45"/><polygon points="70,40 60,44 50,52" fill-opacity=".55"/><polygon points="70,40 50,52 66,54" fill-opacity=".5"/><polygon points="70,40 66,54 78,58" fill-opacity=".65"/><polygon points="78,58 66,54 66,78" fill-opacity=".4"/><polygon points="66,54 50,52 50,72" fill-opacity=".75"/><polygon points="66,54 50,72 66,78" fill-opacity=".35"/><polygon points="66,78 50,72 58,86" fill-opacity=".6"/><polygon points="66,78 58,86 50,96" fill-opacity=".45"/><polygon points="50,72 58,86 50,96" fill-opacity=".7"/><polygon points="78,58 84,70 72,70" fill-opacity=".35"/><polygon points="72,70 84,70 66,78" fill-opacity=".5"/><polygon points="34,53 46,58 39,60" fill="#0B1B33" stroke="none"/><polygon points="66,53 54,58 61,60" fill="#0B1B33" stroke="none"/><polygon points="44,89 56,89 50,96" fill="#0B1B33" stroke="none"/></symbol></svg>
+  <!-- ===================== NAVBAR ===================== -->
+  <header class="nx-nav" data-nav>
+    <div class="container nx-nav__inner">
+      <a class="nx-brand" href="index.html" aria-label="Nexus home">
+        <span class="nx-brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 18V6l8 6 8-6v12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        Nexus
+      </a>
 
-<!-- Yuvarlak yüzen menü -->
-<header class="menu-alani fixed-top">
-  <div class="container">
-    <nav class="ust-menu navbar navbar-expand-lg">
-      <a class="menu-logo navbar-brand" href="#ana-sayfa"><svg class="logo-tilki" viewBox="0 0 100 100" aria-hidden="true"><use href="#fox"/></svg><span class="logo-yazi">FENNEC</span></a>
-
-      <button class="menu-ac-kapat navbar-toggler" type="button"
-        data-bs-toggle="collapse" data-bs-target="#menu-icerik"
-        aria-controls="menu-icerik" aria-expanded="false" aria-label="Menüyü aç/kapat">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-
-      <div class="menu-icerik collapse navbar-collapse" id="menu-icerik">
-        <ul class="menu-listesi navbar-nav mx-auto">
-          <li class="nav-item"><a class="menu-link nav-link aktif" href="#ana-sayfa">Ana Sayfa</a></li>
-          <li class="nav-item"><a class="menu-link nav-link" href="#hakkimizda">Hakkımızda</a></li>
-          <li class="nav-item"><a class="menu-link nav-link" href="#teknoloji">Teknoloji</a></li>
-          <li class="nav-item"><a class="menu-link nav-link" href="#projeler">Projeler</a></li>
-          <li class="nav-item"><a class="menu-link nav-link" href="#patentler">Patentler</a></li>
-          <li class="nav-item"><a class="menu-link nav-link" href="ekip.html">Ekip</a></li>
-          </ul>
-        <div class="dil-secici"><a class="aktif" href="index.html" lang="tr">TR</a><a href="index-en.html" lang="en">EN</a></div>
-        <a href="#iletisim" class="ana-buton btn">İletişime Geç</a>
-      </div>
-    </nav>
-  </div>
-</header>
-
-<!-- Ana sayfa (hero) -->
-<section id="ana-sayfa" class="hero-bolumu">
-  <div class="container">
-    <div class="row align-items-center g-5">
-
-      <div class="col-lg-7">
-        <span class="hero-rozet">Termal Yönetim Çözümleri</span>
-        <h1 class="hero-baslik">Isıyı Yöneten<br>Çözümler</h1>
-        <p class="hero-aciklama">
-          Batarya ve elektronik sistemler için termal yönetim alanında
-          Ar-Ge yapan, TÜBİTAK destekli bir teknoloji firmasıyız.
-        </p>
-        <div class="hero-butonlar">
-          <a href="#iletisim" class="ana-buton btn">İletişime Geç</a>
-          <a href="#teknoloji" class="hero-ikinci-buton btn">Teknolojileri Keşfet</a>
-        </div>
-        <div class="hero-bilgiler">
-          <div class="hero-bilgi"><i class="bi bi-envelope-fill"></i><div><small>E-posta</small><strong>info@fennectms.com.tr</strong></div></div>
-          <div class="hero-bilgi"><i class="bi bi-geo-alt-fill"></i><div><small>Adres</small><strong>Samsun Teknopark, Atakum</strong></div></div>
-        </div>
-      </div>
-
-      <div class="col-lg-5 text-center d-none d-lg-block"><svg class="hero-tilki" viewBox="0 0 100 100" aria-hidden="true"><use href="#fox"/></svg></div>
-    </div>
-
-    <!-- Alttaki koyu panel (6 kart) -->
-    <div class="hero-panel">
-      <div class="row g-4">
-        <div class="col-md-4">
-          <div class="panel-kart">
-            <span class="panel-ikon"><i class="bi bi-chat-square-text"></i></span>
-            <div><h3>Danışmanlık</h3><p>Termal yönetim danışmanlığı.</p></div>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="panel-kart">
-            <span class="panel-ikon"><i class="bi bi-diagram-3"></i></span>
-            <div><h3>Tasarım ve Analiz</h3><p>Termal analizle tasarım doğrulama.</p></div>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="panel-kart">
-            <span class="panel-ikon"><i class="bi bi-boxes"></i></span>
-            <div><h3>Prototipleme</h3><p>Tasarımdan çalışan prototipe.</p></div>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="panel-kart">
-            <span class="panel-ikon"><i class="bi bi-speedometer2"></i></span>
-            <div><h3>Ürün Testi</h3><p>Termal performans testleri.</p></div>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="panel-kart">
-            <span class="panel-ikon"><i class="bi bi-battery-charging"></i></span>
-            <div><h3>Li-iyon Batarya</h3><p>PGM ile güvenli, uzun ömürlü paketler.</p></div>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="panel-kart">
-            <span class="panel-ikon"><i class="bi bi-cpu"></i></span>
-            <div><h3>Elektronik Soğutma</h3><p>Yüksek güç yoğunluklu bileşenler için.</p></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Hakkımızda -->
-<section id="hakkimizda" class="hakkimizda-bolumu">
-  <div class="container">
-    <div class="row align-items-center gy-5">
-
-      <div class="col-lg-6">
-        <span class="bolum-etiket">Hakkımızda</span>
-        <h2 class="bolum-baslik">Termal Yönetimde Ar-Ge Gücünüz</h2>
-        <p class="bolum-aciklama">
-          Fennec Teknoloji, 2018 yılında TÜBİTAK Teknogirişim desteğiyle İTÜ ARI Teknokent'te kuruldu.
-          Bilgi yoğunluğu ve katma değeri yüksek ürün ve çözümlerle müşterilerimizin termal yönetim
-          ve enerji geri kazanım ihtiyaçlarına hizmet ediyoruz.
-        </p>
-        <p class="bolum-aciklama">
-          Savunma, havacılık, uzay, medikal, elektronik ve batarya sektörlerine termal çözümler sunuyoruz.
-        </p>
-        <a href="#teknoloji" class="ana-buton btn">Teknolojilerimiz</a>
-      </div>
-
-      <div class="col-lg-6">
-        <div class="row g-3">
-          <div class="col-6"><div class="hakkimizda-rakam"><i class="bi bi-calendar2-check"></i><strong>2018</strong><span>Kuruluş Yılı</span></div></div>
-          <div class="col-6"><div class="hakkimizda-rakam"><i class="bi bi-kanban"></i><strong>3</strong><span>Firma Projesi</span></div></div>
-          <div class="col-6"><div class="hakkimizda-rakam"><i class="bi bi-journal-text"></i><strong>7</strong><span>Akademik Proje</span></div></div>
-          <div class="col-6"><div class="hakkimizda-rakam"><i class="bi bi-patch-check"></i><strong>5</strong><span>Patent</span></div></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="row g-4 mt-4">
-      <div class="col-md-4">
-        <div class="hakkimizda-kart">
-          <span class="hakkimizda-ikon"><i class="bi bi-bullseye"></i></span>
-          <h3>Misyonumuz</h3>
-          <p>Elektronik ve batarya endüstrisinin ihtiyaç duyduğu termal yönetim çözümlerini sağlamak.</p>
-        </div>
-      </div>
-      <div class="col-md-4">
-        <div class="hakkimizda-kart">
-          <span class="hakkimizda-ikon"><i class="bi bi-eye"></i></span>
-          <h3>Vizyonumuz</h3>
-          <p>Uluslararası alanda marka değeri yüksek ürün ve çözümler sunmak.</p>
-        </div>
-      </div>
-      <div class="col-md-4">
-        <div class="hakkimizda-kart">
-          <span class="hakkimizda-ikon"><i class="bi bi-people"></i></span>
-          <h3>İnsan Kaynağımız</h3>
-          <p>En büyük gücümüz insan kaynağımızdır: akademisyen ve mühendislerden oluşan Ar-Ge ekibi.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Teknoloji (solda görsel, sağda yazı) -->
-<section id="teknoloji" class="teknoloji-bolumu">
-  <div class="container">
-    <div class="row align-items-center gy-5">
-
-      <div class="col-lg-6">
-        <div class="teknoloji-gorsel-kutu">
-          <svg class="teknoloji-tilki" viewBox="0 0 100 100" aria-hidden="true"><use href="#fox"/></svg>
-          <div class="gorsel-rozet"><strong>PGM</strong>FDM + Grafit</div>
-        </div>
-      </div>
-
-      <div class="col-lg-6">
-        <span class="bolum-etiket">Teknolojimiz</span>
-        <h2 class="bolum-baslik">FDM / Grafit Matris ile Optimum Çalışma Sıcaklığı</h2>
-        <p class="bolum-aciklama">
-          Sıcaklık, batarya ve elektronik bileşenlerin performansını belirleyen temel parametredir.
-          Grafit ısıyı hızla yayar, faz değiştiren madde (FDM) ise açığa çıkan ısıyı emer.
-        </p>
-        <ul class="ozellik-listesi">
-          <li><i class="bi bi-check-circle-fill"></i> Performans iyileşmesi</li>
-          <li><i class="bi bi-check-circle-fill"></i> Isıl sürüklenmenin önlenmesi</li>
-          <li><i class="bi bi-check-circle-fill"></i> Uzun çevrim ömrü</li>
-          <li><i class="bi bi-check-circle-fill"></i> Ortam ısısının emilmesi</li>
-          <li><i class="bi bi-check-circle-fill"></i> Ön ısıtma modülü ile düşük sıcaklıkta performans</li>
+      <nav aria-label="Primary">
+        <ul class="nx-nav__links" data-nav-links>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="index.html#work">Case studies</a></li>
+          <li><a href="index.html#pricing">Pricing</a></li>
+          <li><a href="index.html#team">Team</a></li>
         </ul>
-        <div class="rakam-satiri">
-          <div class="rakam-kutu"><strong>4</strong><span>Temel Avantaj</span></div>
-          <div class="rakam-kutu"><strong>6</strong><span>Sektör</span></div>
-          <div class="rakam-kutu"><strong>5</strong><span>Patent</span></div>
-        </div>
-        <a href="#iletisim" class="ana-buton btn">Bilgi Al</a>
+      </nav>
+
+      <div class="nx-nav__cta">
+        <a class="nx-btn nx-btn--primary nx-btn--sm" href="index.html#contact">
+          Book a call
+          <svg class="nx-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <button class="nx-nav__toggle" data-nav-toggle aria-label="Open menu" aria-expanded="false" aria-controls="nx-drawer">
+          <span aria-hidden="true"></span>
+        </button>
       </div>
     </div>
+  </header>
+
+  <!-- Mobile drawer -->
+  <div class="nx-drawer" id="nx-drawer" data-drawer aria-label="Mobile navigation">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="index.html#work">Case studies</a></li>
+      <li><a href="index.html#pricing">Pricing</a></li>
+      <li><a href="index.html#team">Team</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <a class="nx-btn nx-btn--primary" href="index.html#contact">Book a call</a>
   </div>
-</section>
 
-<!-- Teknoloji kartları -->
-<section class="uzmanlik-bolumu">
-  <div class="container">
-    <div class="text-center mb-5">
-      <span class="bolum-etiket">Çözümlerimiz</span>
-      <h2 class="bolum-baslik">Isıyı Her Ölçekte Yönetiyoruz</h2>
-    </div>
-    <div class="row g-4">
-      <div class="col-lg-4 col-md-6">
-        <article class="uzmanlik-kart">
-          <div class="uzmanlik-resim"></div>
-          <span class="uzmanlik-ikon"><i class="bi bi-battery-charging"></i></span>
-          <div class="uzmanlik-icerik">
-            <h3>Li-iyon Batarya (PGM)</h3>
-            <p>Grafit ısıyı hızla yayar, faz değiştiren madde (FDM) ısıyı emer.</p>
-          </div>
-        </article>
-      </div>
-      <div class="col-lg-4 col-md-6">
-        <article class="uzmanlik-kart">
-          <div class="uzmanlik-resim renk-2"></div>
-          <span class="uzmanlik-ikon"><i class="bi bi-thermometer-half"></i></span>
-          <div class="uzmanlik-icerik">
-            <h3>FDM İlaveli Isı Alıcı</h3>
-            <p>Yüksek ısı depolama, hareketli parça yok, sessiz ve hafif.</p>
-          </div>
-        </article>
-      </div>
-      <div class="col-lg-4 col-md-6">
-        <article class="uzmanlik-kart">
-          <div class="uzmanlik-resim renk-3"></div>
-          <span class="uzmanlik-ikon"><i class="bi bi-flower2"></i></span>
-          <div class="uzmanlik-icerik">
-            <h3>Biyomimetik Isı Alıcı</h3>
-            <p>Doğadaki ısı ve kütle transferinden ilham alan tasarımlar.</p>
-          </div>
-        </article>
-      </div>
-      <div class="col-lg-4 col-md-6">
-        <article class="uzmanlik-kart">
-          <div class="uzmanlik-resim renk-4"></div>
-          <span class="uzmanlik-ikon"><i class="bi bi-wind"></i></span>
-          <div class="uzmanlik-icerik">
-            <h3>Hava Destekli Soğutma</h3>
-            <p>Düşük güçlü elektronikler için düşük maliyetli çözüm.</p>
-          </div>
-        </article>
-      </div>
-      <div class="col-lg-4 col-md-6">
-        <article class="uzmanlik-kart">
-          <div class="uzmanlik-resim renk-5"></div>
-          <span class="uzmanlik-ikon"><i class="bi bi-fire"></i></span>
-          <div class="uzmanlik-icerik">
-            <h3>Ön Isıtma Modülü</h3>
-            <p>Düşük sıcaklıkta performans kaybını en aza indirir.</p>
-          </div>
-        </article>
-      </div>
-      <div class="col-lg-4 col-md-6">
-        <article class="uzmanlik-kart">
-          <div class="uzmanlik-resim renk-6"></div>
-          <span class="uzmanlik-ikon"><i class="bi bi-layers"></i></span>
-          <div class="uzmanlik-icerik">
-            <h3>Soğuk Plaka Tasarımı</h3>
-            <p>Li-iyon batarya paketleri için yeni soğuk plaka çalışmaları.</p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </div>
-</section>
+  <main id="main">
 
-<!-- Projeler -->
-<section id="projeler" class="proje-bolumu">
-  <div class="container">
-    <div class="text-center mb-5">
-      <span class="bolum-etiket">Projelerimiz</span>
-      <h2 class="bolum-baslik">Firma Projeleri</h2>
-      <p class="bolum-aciklama">TÜBİTAK destekli Ar-Ge projelerimiz.</p>
-    </div>
-    <div class="row g-4 justify-content-center">
-      <div class="col-lg-4 col-md-6">
-        <article class="proje-kart">
-          <div class="proje-ust">2020<span class="proje-rozet rozet-tamam">TAMAMLANDI</span></div>
-          <div class="proje-bilgi">
-            <h3>FDM İlaveli Batarya Termal Kontrol Sistemi Üretimi</h3>
-            <p class="proje-program">TÜBİTAK 1512 BiGG Programı</p>
-            <p class="proje-not">Fennec Teknoloji'nin kuruluş projesi.</p>
-          </div>
-        </article>
-      </div>
-      <div class="col-lg-4 col-md-6">
-        <article class="proje-kart">
-          <div class="proje-ust">2021–2023<span class="proje-rozet rozet-tamam">TAMAMLANDI</span></div>
-          <div class="proje-bilgi">
-            <h3>FDM/Grafit Matris Kompozit Batarya Termal Yönetim Sisteminin Optimizasyonu</h3>
-            <p class="proje-program">TÜBİTAK 1507 KOBİ Ar-Ge Başlangıç Destek Programı</p>
-            <p class="proje-not">Faz değiştiren madde emdirilmiş grafit matris kompozitler.</p>
-          </div>
-        </article>
-      </div>
-      <div class="col-lg-4 col-md-6">
-        <article class="proje-kart">
-          <div class="proje-ust">2024–2026<span class="proje-rozet rozet-tamam">TAMAMLANDI</span></div>
-          <div class="proje-bilgi">
-            <h3>Li-iyon Batarya Modülü için Hibrit Termal Yönetim Sistemi Tasarımı</h3>
-            <p class="proje-program">TÜBİTAK 1501 Sanayi Ar-Ge Projeleri Destekleme Programı</p>
-            <p class="proje-not">Pasif ve aktif soğutmanın birleşimi.</p>
-          </div>
-        </article>
-      </div>
-    </div>
-
-    <h2 class="bolum-baslik text-center mt-5 pt-4">Ekibimizin Yer Aldığı Akademik Projeler</h2>
-    <div class="row justify-content-center mt-4">
-      <div class="col-lg-9">
-      <ul class="akademik-liste">
-        <li><b><span class="akademik-yil">2026–</span>Çevre Dostu ve Adaptif Termal Ayakkabı (Özbek yünü, FDM, gümüş kaplı astar)</b><span>TÜBİTAK 2518 Uluslararası İkili İşbirliği (Özbekistan) · Devam ediyor</span></li>
-        <li><b><span class="akademik-yil">2025</span>İklim Dostu Sanayi: Karbon Azaltımı ve Yeşil Dönüşüm Planı</b><span>TÜBİTAK 1831 Yeşil İnovasyon Teknoloji Mentörlük Programı</span></li>
-        <li><b><span class="akademik-yil">2024–2026</span>Faz Değişimi Esaslı Pasif Soğutmada Yeni Soğuk Plaka Tasarımı</b><span>Samsun Üniversitesi BAP</span></li>
-        <li><b><span class="akademik-yil">2024–2026</span>Al6063 Köpük/FDM Kompozit Yapısının Isıl Performansının İncelenmesi</b><span>Karadeniz Teknik Üniversitesi BAP</span></li>
-        <li><b><span class="akademik-yil">2023–2026</span>Li-iyon Batarya Paketleri için Yeni Bir Soğuk Plaka Tasarımı</b><span>TÜBİTAK 1001</span></li>
-        <li><b><span class="akademik-yil">2023–2024</span>FDM Katkılı Genişletilmiş Grafitte Ni-P-Cu Kaplamaların Etkisi</b><span>TÜBİTAK 2218</span></li>
-        <li><b><span class="akademik-yil">2022–2023</span>Biyomimetik Mikro Kanatçıklı İğne Kanatçıklı Isı Alıcı Tasarımı</b><span>TÜBİTAK 2219, University of Nottingham</span></li>
-      </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Patentler (radyo butonlu kayan kartlar) -->
-<section id="patentler" class="patent-bolumu">
-  <div class="container">
-    <h2 class="bolum-baslik text-center">Patentlerimiz</h2>
-
-    <div class="patent-slider">
-      <input type="radio" name="patent" id="p1" class="patent-radio" checked>
-      <input type="radio" name="patent" id="p2" class="patent-radio">
-      <input type="radio" name="patent" id="p3" class="patent-radio">
-      <input type="radio" name="patent" id="p4" class="patent-radio">
-      <input type="radio" name="patent" id="p5" class="patent-radio">
-
-      <div class="patent-pencere">
-        <div class="patent-ray">
-
-          <figure class="patent-kart">
-            <div class="patent-ic">
-              <span class="patent-etiket">Lisans Sahibi</span>
-              <p class="patent-no">TR 2022/015441</p>
-              <p class="patent-metin">Laboratuvar hayvanları için ped.</p>
-              <figcaption class="patent-yer"><span class="patent-simge"><i class="bi bi-flag"></i></span><strong>Türkiye</strong></figcaption>
+    <!-- ===================== HERO ===================== -->
+    <section class="nx-hero">
+      <div class="nx-hero__mesh" aria-hidden="true"></div>
+      <div class="nx-hero__grid" aria-hidden="true"></div>
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <span class="nx-pill">
+              <span class="nx-pill__dot" aria-hidden="true">↑</span>
+              Trusted by 120+ product teams
+            </span>
+            <h1>Engineering the software that <span class="nx-grad-text">moves your business</span></h1>
+            <p class="nx-hero__sub">Nexus is a full-stack technology partner. We design, build and run cloud platforms, secure infrastructure and data products — from first sprint to production scale.</p>
+            <div class="d-flex flex-wrap gap-3 mt-4">
+              <a class="nx-btn nx-btn--grad" href="#contact">
+                Start a project
+                <svg class="nx-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+              <a class="nx-btn nx-btn--ghost-inv" href="services.html">Explore services</a>
             </div>
-          </figure>
 
-          <figure class="patent-kart">
-            <div class="patent-ic">
-              <span class="patent-etiket">Buluşçu</span>
-              <p class="patent-no">TR 2020/20952</p>
-              <p class="patent-metin">Faz değiştiren madde ve grafit matris ile geliştirilen kompozit batarya termal yönetim sistemi: soğutma ve ön ısıtma için yeni bir tasarım.</p>
-              <figcaption class="patent-yer"><span class="patent-simge"><i class="bi bi-flag"></i></span><strong>Türkiye</strong></figcaption>
+            <div class="nx-hero__stats">
+              <div class="nx-hero__stat"><b>14</b><span>days to first release</span></div>
+              <div class="nx-hero__stat"><b>99.98%</b><span>platform uptime</span></div>
+              <div class="nx-hero__stat"><b>SOC&nbsp;2</b><span>security posture</span></div>
             </div>
-          </figure>
-
-          <figure class="patent-kart">
-            <div class="patent-ic">
-              <span class="patent-etiket">Buluşçu</span>
-              <p class="patent-no">PCT/TR2022/051488</p>
-              <p class="patent-metin">Sıvı soğutmalı ve soğutucu plakalı batarya termal yönetim sistemi.</p>
-              <figcaption class="patent-yer"><span class="patent-simge"><i class="bi bi-globe2"></i></span><strong>Uluslararası (PCT)</strong></figcaption>
-            </div>
-          </figure>
-
-          <figure class="patent-kart">
-            <div class="patent-ic">
-              <span class="patent-etiket">Buluşçu</span>
-              <p class="patent-no">TR 2017/22655</p>
-              <p class="patent-metin">Elektronik cihazlar ve akıllı telefonların termal kontrolü için faz değiştiren madde ilaveli yeni bir kılıf yapısı.</p>
-              <figcaption class="patent-yer"><span class="patent-simge"><i class="bi bi-phone"></i></span><strong>Türkiye, patent</strong></figcaption>
-            </div>
-          </figure>
-
-          <figure class="patent-kart">
-            <div class="patent-ic">
-              <span class="patent-etiket">Buluşçu · Faydalı Model</span>
-              <p class="patent-no">TR 2018/04048</p>
-              <p class="patent-metin">Faz değiştiren madde ilaveli dönel yapıda bir ısı depolama sistemi.</p>
-              <figcaption class="patent-yer"><span class="patent-simge"><i class="bi bi-arrow-repeat"></i></span><strong>Türkiye, faydalı model</strong></figcaption>
-            </div>
-          </figure>
-        </div>
-      </div>
-
-      <!-- Oklar -->
-      <div class="patent-oklar">
-        <div class="ok-grup ok-grup-1">
-          <label for="p5" class="ok-geri" aria-label="Önceki patent"><i class="bi bi-arrow-left"></i></label>
-          <label for="p2" class="ok-ileri" aria-label="Sonraki patent"><i class="bi bi-arrow-right"></i></label>
-        </div>
-        <div class="ok-grup ok-grup-2">
-          <label for="p1" class="ok-geri" aria-label="Önceki patent"><i class="bi bi-arrow-left"></i></label>
-          <label for="p3" class="ok-ileri" aria-label="Sonraki patent"><i class="bi bi-arrow-right"></i></label>
-        </div>
-        <div class="ok-grup ok-grup-3">
-          <label for="p2" class="ok-geri" aria-label="Önceki patent"><i class="bi bi-arrow-left"></i></label>
-          <label for="p4" class="ok-ileri" aria-label="Sonraki patent"><i class="bi bi-arrow-right"></i></label>
-        </div>
-        <div class="ok-grup ok-grup-4">
-          <label for="p3" class="ok-geri" aria-label="Önceki patent"><i class="bi bi-arrow-left"></i></label>
-          <label for="p5" class="ok-ileri" aria-label="Sonraki patent"><i class="bi bi-arrow-right"></i></label>
-        </div>
-        <div class="ok-grup ok-grup-5">
-          <label for="p4" class="ok-geri" aria-label="Önceki patent"><i class="bi bi-arrow-left"></i></label>
-          <label for="p1" class="ok-ileri" aria-label="Sonraki patent"><i class="bi bi-arrow-right"></i></label>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- İşbirlikleri -->
-<section id="isbirlikleri" class="isbirligi-bolumu">
-  <div class="container">
-    <div class="text-center mb-5">
-      <span class="bolum-etiket">İşbirlikleri</span>
-      <h2 class="bolum-baslik">Birlikte Çalıştığımız Kurumlar</h2>
-    </div>
-
-    <!-- Logolar img/isbirlikleri klasöründen gelir (dosya adları aşağıdaki src ile aynı olmalı) -->
-    <div class="isbirligi-satir">
-      <img src="img/isbirlikleri/bigg-itucekirdek.png" alt="TÜBİTAK BiGG ve İTÜÇEKİRDEK">
-      <img src="img/isbirlikleri/itu-ari-teknokent.png" alt="İTÜ ARI Teknokent">
-      <img src="img/isbirlikleri/teknopark-samsun.png" alt="Teknopark Samsun">
-      <img src="img/isbirlikleri/vawtturk.png" alt="VAWTTURK">
-      <img src="img/isbirlikleri/nottingham.png" alt="University of Nottingham">
-    </div>
-    <div class="isbirligi-satir">
-      <img src="img/isbirlikleri/ktu.png" alt="Karadeniz Teknik Üniversitesi">
-      <img src="img/isbirlikleri/rteu.png" alt="Recep Tayyip Erdoğan Üniversitesi">
-      <img src="img/isbirlikleri/tubitak.png" alt="TÜBİTAK">
-      <img src="img/isbirlikleri/tarsus.png" alt="Tarsus Üniversitesi">
-      <img src="img/isbirlikleri/itucekirdek-on-kulucka.png" alt="İTÜÇEKİRDEK Ön Kuluçka">
-      <img src="img/isbirlikleri/samsun-universitesi.png" alt="Samsun Üniversitesi">
-    </div>
-  </div>
-</section>
-
-<!-- İletişim -->
-<section id="iletisim" class="iletisim-bolumu">
-  <div class="container">
-    <div class="text-center">
-      <span class="bolum-etiket">İletişim</span>
-      <h2 class="bolum-baslik">Bizimle İletişime Geçin</h2>
-      <p class="bolum-aciklama iletisim-giris">Formu doldurun, ekibimiz en kısa sürede size dönüş yapsın.</p>
-    </div>
-
-    <div class="row g-4 mt-2">
-      <div class="col-lg-5">
-        <div class="iletisim-bilgi-kart"><span class="iletisim-ikon"><i class="bi bi-geo-alt-fill"></i></span><div><h3>Adres</h3><p>Samsun Teknopark, Aksu Mah. OMÜ No: 165/17-8, Atakum / Samsun</p></div></div>
-        <div class="iletisim-bilgi-kart"><span class="iletisim-ikon"><i class="bi bi-envelope-fill"></i></span><div><h3>E-posta</h3><p>info@fennectms.com.tr</p></div></div>
-        <div class="iletisim-bilgi-kart"><span class="iletisim-ikon"><i class="bi bi-linkedin"></i></span><div><h3>LinkedIn</h3><p>Fennec Teknoloji</p></div></div>
-      </div>
-
-      <div class="col-lg-7">
-        <form class="iletisim-form" action="#" method="post">
-          <div class="row g-3">
-            <div class="col-md-6"><input type="text" class="iletisim-girdi form-control" placeholder="Adınız Soyadınız" required></div>
-            <div class="col-md-6"><input type="email" class="iletisim-girdi form-control" placeholder="E-posta Adresiniz" required></div>
-            <div class="col-md-6"><input type="tel" class="iletisim-girdi form-control" placeholder="Telefon Numaranız"></div>
-            <div class="col-md-6">
-              <select class="iletisim-girdi form-select">
-                <option selected>Konu Seçin</option>
-                <option>Danışmanlık</option>
-                <option>Prototip Geliştirme</option>
-                <option>Termal Test</option>
-                <option>Ortak Ar-Ge</option>
-                <option>Diğer</option>
-              </select>
-            </div>
-            <div class="col-12"><textarea class="iletisim-girdi iletisim-mesaj form-control" rows="5" placeholder="Mesajınız"></textarea></div>
-            <div class="col-12"><button type="submit" class="iletisim-gonder btn">Mesajı Gönder <i class="bi bi-send"></i></button></div>
           </div>
-        </form>
-      </div>
-    </div>
 
-    <div class="iletisim-sektorler">
-      <h3>Hizmet Verdiğimiz Sektörler</h3>
-      <div class="sektor-listesi"><span>Savunma</span><span>Havacılık</span><span>Uzay</span><span>Medikal</span><span>Elektronik</span><span>Batarya</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- Alt kısım -->
-<footer class="alt-kisim">
-  <div class="container">
-    <div class="row gy-5">
-      <div class="col-lg-4 col-12">
-        <div class="alt-logo"><svg class="" viewBox="0 0 100 100" aria-hidden="true"><use href="#fox"/></svg><span>FENNEC</span></div>
-        <p class="alt-adres">Samsun Teknopark, Aksu Mah.<br>OMÜ No: 165/17-8, Atakum / Samsun</p>
-        <p class="alt-bilgi"><strong>E-posta:</strong> info@fennectms.com.tr</p>
-        <div class="alt-sosyal">
-          <a href="https://twitter.com/FennecTms" aria-label="X"><i class="bi bi-twitter-x"></i></a>
-          <a href="https://www.instagram.com/fennectms/" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
-          <a href="https://www.linkedin.com/in/fennec-tms-465563182/" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          <div class="col-lg-6">
+            <!-- Product UI mockup, pure HTML/CSS -->
+            <div class="nx-mock" role="img" aria-label="Illustration of the Nexus delivery dashboard showing deployment metrics and a growth chart">
+              <div class="nx-mock__bar" aria-hidden="true">
+                <span class="nx-mock__dot"></span><span class="nx-mock__dot"></span><span class="nx-mock__dot"></span>
+                <span class="nx-mock__url">app.nexus.dev/overview</span>
+              </div>
+              <div class="nx-mock__body" aria-hidden="true">
+                <div class="nx-mock__row">
+                  <div class="nx-mock__kpi"><small>Deploys / week</small><b>142</b> <i>▲ 12%</i></div>
+                  <div class="nx-mock__kpi"><small>p95 latency</small><b>84ms</b> <i>▲ stable</i></div>
+                  <div class="nx-mock__kpi"><small>Error rate</small><b>0.02%</b> <i>▲ -40%</i></div>
+                </div>
+                <div class="nx-mock__chart">
+                  <div class="nx-mock__bars">
+                    <span style="height:38%"></span><span style="height:56%"></span><span style="height:44%"></span>
+                    <span style="height:70%"></span><span style="height:60%"></span><span style="height:88%"></span>
+                    <span style="height:74%"></span><span style="height:96%"></span>
+                  </div>
+                </div>
+              </div>
+              <div class="nx-mock__float" aria-hidden="true">
+                <span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                Release 4.2 shipped
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="col-lg-2 col-md-6 col-6">
-        <h3 class="alt-baslik">Faydalı Linkler</h3>
-        <ul class="alt-liste"><li><a href="#ana-sayfa">Ana Sayfa</a></li><li><a href="#hakkimizda">Hakkımızda</a></li><li><a href="ekip.html">Ekip</a></li><li><a href="#iletisim">İletişim</a></li></ul>
+    </section>
+
+    <!-- ===================== TRUSTED BY ===================== -->
+    <section class="nx-trust" aria-label="Trusted by">
+      <div class="container">
+        <div class="row align-items-center g-3">
+          <div class="col-lg-3">
+            <p class="nx-trust__label mb-0">Trusted by teams at</p>
+          </div>
+          <div class="col-lg-9">
+            <div class="nx-trust__row justify-content-lg-end">
+              <span class="nx-chip-logo">Northwind</span>
+              <span class="nx-chip-logo">Volta Labs</span>
+              <span class="nx-chip-logo">Ardent Health</span>
+              <span class="nx-chip-logo">Payline</span>
+              <span class="nx-chip-logo">Corebit</span>
+              <span class="nx-chip-logo">Meridian</span>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="col-lg-3 col-md-6 col-6">
-        <h3 class="alt-baslik">Teknolojiler</h3>
-        <ul class="alt-liste"><li><a href="#teknoloji">FDM / Grafit Matris</a></li><li><a href="#teknoloji">FDM İlaveli Isı Alıcı</a></li><li><a href="#teknoloji">Biyomimetik Isı Alıcı</a></li></ul>
+    </section>
+
+    <!-- ===================== SERVICES ===================== -->
+    <section class="nx-section" id="services">
+      <div class="container">
+        <div class="row align-items-end mb-5">
+          <div class="col-lg-7 nx-reveal">
+            <span class="nx-eyebrow">What we do</span>
+            <h2 class="nx-title">Six practices, one accountable team</h2>
+          </div>
+          <div class="col-lg-5 nx-reveal" data-delay="1">
+            <p class="nx-lead mb-0">Product, platform and security specialists who ship together — no hand-offs between agencies, no finger-pointing when things break.</p>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <!-- Web & App Dev -->
+          <div class="col-md-6 col-lg-4 nx-reveal">
+            <article class="nx-card nx-svc">
+              <div class="nx-svc__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <h3>Web &amp; App Development</h3>
+              <p>Custom web platforms, SaaS products and native-grade mobile apps built with modern, testable, maintainable code.</p>
+              <ul class="nx-svc__tags mb-3"><li>React</li><li>Next.js</li><li>Flutter</li><li>Node</li></ul>
+              <a class="nx-svc__link" href="services.html">Details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </article>
+          </div>
+          <!-- Cloud & DevOps -->
+          <div class="col-md-6 col-lg-4 nx-reveal" data-delay="1">
+            <article class="nx-card nx-svc">
+              <div class="nx-svc__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 18a4 4 0 010-8 5 5 0 019.6-1.3A3.5 3.5 0 0117 18H7z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <h3>Cloud &amp; DevOps</h3>
+              <p>AWS, Azure and GCP landing zones, Kubernetes, Terraform and CI/CD pipelines that make releases boring and safe.</p>
+              <ul class="nx-svc__tags mb-3"><li>Kubernetes</li><li>Terraform</li><li>AWS</li><li>GitHub Actions</li></ul>
+              <a class="nx-svc__link" href="services.html">Details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </article>
+          </div>
+          <!-- Cybersecurity -->
+          <div class="col-md-6 col-lg-4 nx-reveal" data-delay="2">
+            <article class="nx-card nx-svc">
+              <div class="nx-svc__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <h3>Cybersecurity</h3>
+              <p>Penetration testing, threat modelling and 24/7 monitoring to keep your platform and customer data protected.</p>
+              <ul class="nx-svc__tags mb-3"><li>Pen testing</li><li>SOC 2</li><li>Zero trust</li><li>SIEM</li></ul>
+              <a class="nx-svc__link" href="services.html">Details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </article>
+          </div>
+          <!-- Data & AI -->
+          <div class="col-md-6 col-lg-4 nx-reveal">
+            <article class="nx-card nx-svc">
+              <div class="nx-svc__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="6" rx="7" ry="3" stroke="currentColor" stroke-width="2"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6" stroke="currentColor" stroke-width="2"/></svg></div>
+              <h3>Data &amp; AI</h3>
+              <p>Data pipelines, warehouses and production LLM features — retrieval, evaluation and guardrails, not just demos.</p>
+              <ul class="nx-svc__tags mb-3"><li>dbt</li><li>Snowflake</li><li>RAG</li><li>MLOps</li></ul>
+              <a class="nx-svc__link" href="services.html">Details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </article>
+          </div>
+          <!-- UI/UX -->
+          <div class="col-md-6 col-lg-4 nx-reveal" data-delay="1">
+            <article class="nx-card nx-svc">
+              <div class="nx-svc__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="14" rx="2" stroke="currentColor" stroke-width="2"/><path d="M3 9h18M8 4v5" stroke="currentColor" stroke-width="2"/></svg></div>
+              <h3>UI / UX Design</h3>
+              <p>Research-led product design and design systems that turn complex workflows into interfaces people actually enjoy.</p>
+              <ul class="nx-svc__tags mb-3"><li>Figma</li><li>Design systems</li><li>Prototyping</li><li>Research</li></ul>
+              <a class="nx-svc__link" href="services.html">Details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </article>
+          </div>
+          <!-- IT Consulting -->
+          <div class="col-md-6 col-lg-4 nx-reveal" data-delay="2">
+            <article class="nx-card nx-svc">
+              <div class="nx-svc__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M18 6l-2 2M8 16l-2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="3.5" stroke="currentColor" stroke-width="2"/></svg></div>
+              <h3>IT Consulting</h3>
+              <p>Architecture reviews, cloud cost audits and technology roadmaps that give your leadership clarity before you spend.</p>
+              <ul class="nx-svc__tags mb-3"><li>Architecture</li><li>FinOps</li><li>Roadmaps</li><li>Fractional CTO</li></ul>
+              <a class="nx-svc__link" href="services.html">Details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </article>
+          </div>
+        </div>
       </div>
-      <div class="col-lg-3 col-md-6 col-6">
-        <h3 class="alt-baslik">Kurumsal</h3>
-        <ul class="alt-liste"><li><a href="#projeler">Projeler</a></li><li><a href="#patentler">Patentler</a></li><li><a href="#isbirlikleri">İşbirlikleri</a></li><li><a href="#">KVKK Metni</a></li></ul>
+    </section>
+
+    <!-- ===================== HOW WE WORK ===================== -->
+    <section class="nx-section" style="background:var(--nx-surface);border-block:1px solid var(--nx-line);">
+      <div class="container">
+        <div class="text-center mb-5 nx-reveal">
+          <span class="nx-eyebrow">How we work</span>
+          <h2 class="nx-title">A delivery model built for momentum</h2>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3 nx-reveal">
+            <div class="nx-step">
+              <div class="nx-step__num">01</div>
+              <h3>Discovery</h3>
+              <p>We map goals, users and constraints, then agree on scope, success metrics and a fixed-price roadmap.</p>
+              <span class="nx-step__time">Week 1–2</span>
+              <span class="nx-step__arrow" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3 nx-reveal" data-delay="1">
+            <div class="nx-step">
+              <div class="nx-step__num">02</div>
+              <h3>Design &amp; architect</h3>
+              <p>Prototypes, technical architecture and a security plan are validated with your team before a line ships.</p>
+              <span class="nx-step__time">Week 2–4</span>
+              <span class="nx-step__arrow" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3 nx-reveal" data-delay="2">
+            <div class="nx-step">
+              <div class="nx-step__num">03</div>
+              <h3>Build in sprints</h3>
+              <p>Two-week sprints with working demos, automated tests and continuous deployment to a live staging environment.</p>
+              <span class="nx-step__time">Ongoing</span>
+              <span class="nx-step__arrow" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3 nx-reveal" data-delay="3">
+            <div class="nx-step">
+              <div class="nx-step__num">04</div>
+              <h3>Launch &amp; scale</h3>
+              <p>We handle go-live, monitoring and a support SLA — then keep optimising performance, cost and reliability.</p>
+              <span class="nx-step__time">Day 60+</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FEATURE SPLIT ===================== -->
+    <section class="nx-section">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6 nx-reveal">
+            <span class="nx-eyebrow">Platform engineering</span>
+            <h2 class="nx-title">Ship faster without breaking production</h2>
+            <p class="nx-lead">We build the delivery platform underneath your product — pipelines, environments and observability — so every engineer can release confidently, many times a day.</p>
+            <ul class="nx-feature__list">
+              <li>
+                <span class="nx-feature__check" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span><b>Automated CI/CD</b>Every commit is built, tested and deployed through a repeatable pipeline with one-click rollback.</span>
+              </li>
+              <li>
+                <span class="nx-feature__check" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span><b>Full observability</b>Metrics, traces and logs unified so you find and fix issues before customers notice them.</span>
+              </li>
+              <li>
+                <span class="nx-feature__check" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span><b>Infrastructure as code</b>Reproducible environments in Terraform mean no surprises between staging and production.</span>
+              </li>
+            </ul>
+            <a class="nx-btn nx-btn--dark mt-4" href="services.html">See how we deliver
+              <svg class="nx-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+
+          <div class="col-lg-6 nx-reveal" data-delay="1">
+            <!-- Inline pipeline mockup -->
+            <div class="nx-panel">
+              <div class="nx-panel__head">
+                <b>Deployment pipeline</b>
+                <span class="st st--ok">main · #4212</span>
+              </div>
+              <div class="nx-panel__pipe">
+                <div class="nx-pipe-row">
+                  <span class="ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  Build &amp; unit tests <span class="st st--ok">passed · 2m 14s</span>
+                </div>
+                <div class="nx-pipe-row">
+                  <span class="ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  Security scan <span class="st st--ok">passed · 48s</span>
+                </div>
+                <div class="nx-pipe-row">
+                  <span class="ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 8v4l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+                  Deploy to production <span class="st st--run">running · 71%</span>
+                </div>
+                <div class="nx-pipe-row">
+                  <span class="ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/></svg></span>
+                  Smoke tests <span class="st st--wait">queued</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== METRICS BAND ===================== -->
+    <section class="nx-section-tight nx-ink-section">
+      <div class="container">
+        <div class="row nx-metrics g-4">
+          <div class="col-6 col-md-3">
+            <div class="nx-metric">
+              <b><span class="nx-grad-text" data-count="380" data-suffix="+">0</span></b>
+              <span>Projects delivered</span>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="nx-metric">
+              <b><span data-count="99.98" data-suffix="%">0</span></b>
+              <span>Average uptime</span>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="nx-metric">
+              <b><span data-count="120" data-suffix="+">0</span></b>
+              <span>Active clients</span>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="nx-metric">
+              <b><span data-count="72" data-suffix="">0</span></b>
+              <span>Client NPS score</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CASE STUDIES ===================== -->
+    <section class="nx-section" id="work">
+      <div class="container">
+        <div class="row align-items-end mb-5">
+          <div class="col-lg-7 nx-reveal">
+            <span class="nx-eyebrow">Selected work</span>
+            <h2 class="nx-title">Outcomes we can prove</h2>
+          </div>
+          <div class="col-lg-5 text-lg-end nx-reveal" data-delay="1">
+            <a class="nx-btn nx-btn--ghost" href="services.html">View all case studies
+              <svg class="nx-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4 nx-reveal">
+            <a class="nx-case" href="index.html#contact">
+              <div class="nx-case__media">
+                <img src="img/case-1.jpg" width="800" height="600" loading="lazy" alt="Payments dashboard built for a fintech scale-up">
+                <span class="nx-case__tag">Fintech · Cloud</span>
+              </div>
+              <div class="nx-case__body">
+                <h3>Real-time payments platform</h3>
+                <p>Re-architected a monolith into event-driven microservices, cutting settlement time for a fast-growing payments company.</p>
+                <div class="nx-case__result">
+                  <div><b>-63%</b><span>settlement time</span></div>
+                  <div><b>4x</b><span>transaction volume</span></div>
+                </div>
+              </div>
+            </a>
+          </div>
+          <div class="col-md-6 col-lg-4 nx-reveal" data-delay="1">
+            <a class="nx-case" href="index.html#contact">
+              <div class="nx-case__media">
+                <img src="img/case-2.jpg" width="800" height="600" loading="lazy" alt="Healthcare scheduling application on a laptop screen">
+                <span class="nx-case__tag">Health · Data &amp; AI</span>
+              </div>
+              <div class="nx-case__body">
+                <h3>AI triage for a health network</h3>
+                <p>Built a HIPAA-compliant triage assistant with retrieval and human oversight, easing pressure on clinical call centres.</p>
+                <div class="nx-case__result">
+                  <div><b>-41%</b><span>call handle time</span></div>
+                  <div><b>92%</b><span>routing accuracy</span></div>
+                </div>
+              </div>
+            </a>
+          </div>
+          <div class="col-md-6 col-lg-4 nx-reveal" data-delay="2">
+            <a class="nx-case" href="index.html#contact">
+              <div class="nx-case__media">
+                <img src="img/case-3.jpg" width="800" height="600" loading="lazy" alt="Logistics tracking interface with a live map">
+                <span class="nx-case__tag">Logistics · Security</span>
+              </div>
+              <div class="nx-case__body">
+                <h3>Zero-trust logistics network</h3>
+                <p>Rolled out zero-trust access and 24/7 monitoring across a global fleet platform ahead of a SOC 2 Type II audit.</p>
+                <div class="nx-case__result">
+                  <div><b>0</b><span>breaches since</span></div>
+                  <div><b>SOC 2</b><span>certified</span></div>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TECH STACK ===================== -->
+    <section class="nx-section-tight" style="background:var(--nx-surface);border-block:1px solid var(--nx-line);">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-4 nx-reveal">
+            <span class="nx-eyebrow">Our toolkit</span>
+            <h2 style="font-size:1.6rem;" class="mb-2">A modern, proven stack</h2>
+            <p class="text-muted-nx mb-0">We pick boring, reliable technology where it counts and cutting-edge tools where they earn their place.</p>
+          </div>
+          <div class="col-lg-8 nx-reveal" data-delay="1">
+            <div class="nx-stack">
+              <span class="nx-stack__chip">TypeScript</span>
+              <span class="nx-stack__chip">React</span>
+              <span class="nx-stack__chip">Next.js</span>
+              <span class="nx-stack__chip">Node.js</span>
+              <span class="nx-stack__chip">Go</span>
+              <span class="nx-stack__chip">Python</span>
+              <span class="nx-stack__chip">PostgreSQL</span>
+              <span class="nx-stack__chip">Kubernetes</span>
+              <span class="nx-stack__chip">Terraform</span>
+              <span class="nx-stack__chip">AWS</span>
+              <span class="nx-stack__chip">Kafka</span>
+              <span class="nx-stack__chip">Snowflake</span>
+              <span class="nx-stack__chip">GraphQL</span>
+              <span class="nx-stack__chip">Flutter</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TEAM ===================== -->
+    <section class="nx-section" id="team">
+      <div class="container">
+        <div class="text-center mb-5 nx-reveal">
+          <span class="nx-eyebrow">The people</span>
+          <h2 class="nx-title">Senior engineers, not a rotating bench</h2>
+          <p class="nx-lead mx-auto mt-3" style="max-width:56ch;">You work directly with the specialists building your product — the same faces from kickoff to launch.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-6 col-lg-3 nx-reveal">
+            <div class="nx-team__card">
+              <div class="nx-team__photo">
+                <img src="img/team-1.jpg" width="400" height="400" loading="lazy" alt="Portrait of Elena Márquez, Chief Technology Officer">
+                <div class="nx-team__social">
+                  <a href="index.html#team" aria-label="Elena Márquez on LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 002.5 6 2.5 2.5 0 005 8.5 2.5 2.5 0 007.5 6 2.5 2.5 0 004.98 3.5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.4 8.65 22 10.6 22 14v7h-4v-6.2c0-1.5-.03-3.4-2.08-3.4-2.08 0-2.4 1.6-2.4 3.3V21H9z"/></svg></a>
+                  <a href="index.html#team" aria-label="Elena Márquez on X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7 8 8.2 12h-6.4l-5-7.3L6 22H2.9l7.5-8.6L2.5 2h6.6l4.5 6.6zm-1.1 18h1.7L7.3 3.8H5.5z"/></svg></a>
+                </div>
+              </div>
+              <h3>Elena Márquez</h3>
+              <p>Chief Technology Officer</p>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3 nx-reveal" data-delay="1">
+            <div class="nx-team__card">
+              <div class="nx-team__photo">
+                <img src="img/team-2.jpg" width="400" height="400" loading="lazy" alt="Portrait of David Osei, Head of Cloud Engineering">
+                <div class="nx-team__social">
+                  <a href="index.html#team" aria-label="David Osei on LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 002.5 6 2.5 2.5 0 005 8.5 2.5 2.5 0 007.5 6 2.5 2.5 0 004.98 3.5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.4 8.65 22 10.6 22 14v7h-4v-6.2c0-1.5-.03-3.4-2.08-3.4-2.08 0-2.4 1.6-2.4 3.3V21H9z"/></svg></a>
+                  <a href="index.html#team" aria-label="David Osei on X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7 8 8.2 12h-6.4l-5-7.3L6 22H2.9l7.5-8.6L2.5 2h6.6l4.5 6.6zm-1.1 18h1.7L7.3 3.8H5.5z"/></svg></a>
+                </div>
+              </div>
+              <h3>David Osei</h3>
+              <p>Head of Cloud Engineering</p>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3 nx-reveal" data-delay="2">
+            <div class="nx-team__card">
+              <div class="nx-team__photo">
+                <img src="img/team-3.jpg" width="400" height="400" loading="lazy" alt="Portrait of Priya Nair, Lead Product Designer">
+                <div class="nx-team__social">
+                  <a href="index.html#team" aria-label="Priya Nair on LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 002.5 6 2.5 2.5 0 005 8.5 2.5 2.5 0 007.5 6 2.5 2.5 0 004.98 3.5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.4 8.65 22 10.6 22 14v7h-4v-6.2c0-1.5-.03-3.4-2.08-3.4-2.08 0-2.4 1.6-2.4 3.3V21H9z"/></svg></a>
+                  <a href="index.html#team" aria-label="Priya Nair on X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7 8 8.2 12h-6.4l-5-7.3L6 22H2.9l7.5-8.6L2.5 2h6.6l4.5 6.6zm-1.1 18h1.7L7.3 3.8H5.5z"/></svg></a>
+                </div>
+              </div>
+              <h3>Priya Nair</h3>
+              <p>Lead Product Designer</p>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3 nx-reveal" data-delay="3">
+            <div class="nx-team__card">
+              <div class="nx-team__photo">
+                <img src="img/team-4.jpg" width="400" height="400" loading="lazy" alt="Portrait of Marcus Feld, Principal Security Engineer">
+                <div class="nx-team__social">
+                  <a href="index.html#team" aria-label="Marcus Feld on LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 002.5 6 2.5 2.5 0 005 8.5 2.5 2.5 0 007.5 6 2.5 2.5 0 004.98 3.5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.4 8.65 22 10.6 22 14v7h-4v-6.2c0-1.5-.03-3.4-2.08-3.4-2.08 0-2.4 1.6-2.4 3.3V21H9z"/></svg></a>
+                  <a href="index.html#team" aria-label="Marcus Feld on X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7 8 8.2 12h-6.4l-5-7.3L6 22H2.9l7.5-8.6L2.5 2h6.6l4.5 6.6zm-1.1 18h1.7L7.3 3.8H5.5z"/></svg></a>
+                </div>
+              </div>
+              <h3>Marcus Feld</h3>
+              <p>Principal Security Engineer</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PRICING ===================== -->
+    <section class="nx-section" id="pricing" style="background:var(--nx-surface);border-block:1px solid var(--nx-line);">
+      <div class="container">
+        <div class="text-center mb-5 nx-reveal">
+          <span class="nx-eyebrow">Engagement models</span>
+          <h2 class="nx-title">Simple ways to work together</h2>
+          <p class="nx-lead mx-auto mt-3" style="max-width:54ch;">Fixed scope or an embedded team — pick the model that fits your stage. No lock-in, transparent rates.</p>
+        </div>
+        <div class="row g-4 justify-content-center">
+          <div class="col-md-6 col-lg-4 nx-reveal">
+            <div class="nx-price">
+              <h3>Launch Sprint</h3>
+              <p class="nx-price__desc">A focused build to get a validated MVP into users' hands.</p>
+              <div><span class="nx-price__amt"><sup>$</sup>12k</span> <span class="nx-price__per">/ project</span></div>
+              <ul class="nx-price__list">
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> 4–6 week fixed timeline</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Product design + build</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Cloud deploy &amp; CI/CD</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> 30 days post-launch support</li>
+              </ul>
+              <a class="nx-btn nx-btn--ghost nx-btn--block" href="#contact">Get started</a>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4 nx-reveal" data-delay="1">
+            <div class="nx-price nx-price--featured">
+              <span class="nx-price__badge">Most popular</span>
+              <h3>Product Team</h3>
+              <p class="nx-price__desc">A dedicated cross-functional squad embedded with your business.</p>
+              <div><span class="nx-price__amt"><sup>$</sup>18k</span> <span class="nx-price__per">/ month</span></div>
+              <ul class="nx-price__list">
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Dedicated 4-person squad</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Design, engineering &amp; QA</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Fortnightly roadmap reviews</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Rolling monthly contract</li>
+              </ul>
+              <a class="nx-btn nx-btn--grad nx-btn--block" href="#contact">Book a call</a>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4 nx-reveal" data-delay="2">
+            <div class="nx-price">
+              <h3>Enterprise</h3>
+              <p class="nx-price__desc">Multi-team programmes, compliance and managed platforms.</p>
+              <div><span class="nx-price__amt">Custom</span></div>
+              <ul class="nx-price__list">
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Multiple parallel squads</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> SOC 2 &amp; compliance support</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> 24/7 managed operations</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Dedicated account director</li>
+              </ul>
+              <a class="nx-btn nx-btn--ghost nx-btn--block" href="#contact">Talk to sales</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TESTIMONIALS ===================== -->
+    <section class="nx-section nx-ink-section">
+      <div class="container">
+        <div class="text-center mb-4">
+          <span class="nx-eyebrow">Client voices</span>
+        </div>
+        <div class="nx-quotes" data-quotes tabindex="0" aria-roledescription="carousel" aria-label="Client testimonials">
+          <div class="nx-quote is-active" role="group" aria-roledescription="slide" aria-label="1 of 3">
+            <div class="nx-quote__stars" aria-hidden="true">★★★★★</div>
+            <blockquote>“Nexus rebuilt our payments core in four months. Releases went from monthly and terrifying to daily and dull — exactly what we wanted.”</blockquote>
+            <div class="nx-quote__author">
+              <img src="img/avatar-1.jpg" width="108" height="108" loading="lazy" alt="Sofia Lindqvist">
+              <div><b>Sofia Lindqvist</b><span>VP Engineering, Payline</span></div>
+            </div>
+          </div>
+          <div class="nx-quote" role="group" aria-roledescription="slide" aria-label="2 of 3" aria-hidden="true">
+            <div class="nx-quote__stars" aria-hidden="true">★★★★★</div>
+            <blockquote>“The team felt like our team. They embedded, understood the clinical constraints, and shipped an AI triage tool we actually trust in production.”</blockquote>
+            <div class="nx-quote__author">
+              <img src="img/avatar-2.jpg" width="108" height="108" loading="lazy" alt="Dr. James Whitfield">
+              <div><b>Dr. James Whitfield</b><span>CIO, Ardent Health</span></div>
+            </div>
+          </div>
+          <div class="nx-quote" role="group" aria-roledescription="slide" aria-label="3 of 3" aria-hidden="true">
+            <div class="nx-quote__stars" aria-hidden="true">★★★★★</div>
+            <blockquote>“We passed SOC 2 Type II on the first attempt. Nexus set up zero-trust access and monitoring that our auditors called best-in-class.”</blockquote>
+            <div class="nx-quote__author">
+              <img src="img/avatar-3.jpg" width="108" height="108" loading="lazy" alt="Amara Bello">
+              <div><b>Amara Bello</b><span>COO, Meridian Logistics</span></div>
+            </div>
+          </div>
+          <div class="nx-quotes__nav" role="tablist" aria-label="Choose testimonial">
+            <button class="nx-quotes__dot is-active" role="tab" aria-selected="true" aria-label="Testimonial 1"></button>
+            <button class="nx-quotes__dot" role="tab" aria-selected="false" aria-label="Testimonial 2"></button>
+            <button class="nx-quotes__dot" role="tab" aria-selected="false" aria-label="Testimonial 3"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT / CTA ===================== -->
+    <section class="nx-section nx-ink-section nx-cta" id="contact">
+      <div class="nx-cta__mesh" aria-hidden="true"></div>
+      <div class="container">
+        <div class="row g-5 align-items-center">
+          <div class="col-lg-5 nx-reveal">
+            <span class="nx-eyebrow">Let's talk</span>
+            <h2 class="nx-title">Book a free 30-minute scoping call</h2>
+            <p class="nx-lead">Tell us where you're stuck. We'll come back within one business day with honest options — even if the answer is that you don't need us.</p>
+            <ul class="nx-contact__list">
+              <li>
+                <span class="nx-contact__ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="2"/><path d="M4 7l8 6 8-6" stroke="currentColor" stroke-width="2"/></svg></span>
+                <div><small>Email us</small><b>hello@nexus.dev</b></div>
+              </li>
+              <li>
+                <span class="nx-contact__ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 4h4l2 5-3 2a12 12 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
+                <div><small>Call us</small><b>+1 (415) 555-0148</b></div>
+              </li>
+              <li>
+                <span class="nx-contact__ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 21s7-6.3 7-11a7 7 0 10-14 0c0 4.7 7 11 7 11z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="2"/></svg></span>
+                <div><small>Studio</small><b>500 Market St, San Francisco</b></div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="col-lg-7 nx-reveal" data-delay="1">
+            <form class="nx-form" data-contact-form novalidate>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <div class="nx-field">
+                    <label for="c-name">Full name</label>
+                    <input class="nx-input" type="text" id="c-name" name="name" placeholder="Jane Cooper" required>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="nx-field">
+                    <label for="c-email">Work email</label>
+                    <input class="nx-input" type="email" id="c-email" name="email" placeholder="jane@company.com" required>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="nx-field">
+                    <label for="c-company">Company</label>
+                    <input class="nx-input" type="text" id="c-company" name="company" placeholder="Company Inc.">
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="nx-field">
+                    <label for="c-budget">Estimated budget</label>
+                    <select class="nx-input" id="c-budget" name="budget">
+                      <option value="">Select a range</option>
+                      <option>Under $25k</option>
+                      <option>$25k – $75k</option>
+                      <option>$75k – $200k</option>
+                      <option>$200k+</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <div class="nx-field">
+                    <label for="c-msg">What are you building?</label>
+                    <textarea class="nx-input" id="c-msg" name="message" placeholder="A few sentences about your project, timeline and goals." required></textarea>
+                  </div>
+                </div>
+              </div>
+              <button class="nx-btn nx-btn--grad nx-btn--block" type="submit">
+                Send &amp; book my call
+                <svg class="nx-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <p class="nx-form__note">By submitting you agree to our privacy policy. We never share your details.</p>
+              <p class="nx-form__ok" data-form-ok>Thanks — your message is in. We'll reply within one business day.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="nx-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <a class="nx-brand" href="index.html" aria-label="Nexus home">
+            <span class="nx-brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18V6l8 6 8-6v12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            Nexus
+          </a>
+          <p class="mt-3">A full-stack technology partner for teams building ambitious software. Design, engineering, cloud and security under one roof.</p>
+          <div class="nx-footer__social">
+            <a href="index.html" aria-label="Nexus on X"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7 8 8.2 12h-6.4l-5-7.3L6 22H2.9l7.5-8.6L2.5 2h6.6l4.5 6.6zm-1.1 18h1.7L7.3 3.8H5.5z"/></svg></a>
+            <a href="index.html" aria-label="Nexus on LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 002.5 6 2.5 2.5 0 005 8.5 2.5 2.5 0 007.5 6 2.5 2.5 0 004.98 3.5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.4 8.65 22 10.6 22 14v7h-4v-6.2c0-1.5-.03-3.4-2.08-3.4-2.08 0-2.4 1.6-2.4 3.3V21H9z"/></svg></a>
+            <a href="index.html" aria-label="Nexus on GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 015 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0012 2z"/></svg></a>
+          </div>
+        </div>
+        <div class="col-6 col-lg-2 offset-lg-1">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="services.html">Web &amp; App Dev</a></li>
+            <li><a href="services.html">Cloud &amp; DevOps</a></li>
+            <li><a href="services.html">Cybersecurity</a></li>
+            <li><a href="services.html">Data &amp; AI</a></li>
+            <li><a href="services.html">UI / UX Design</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="index.html#team">Team</a></li>
+            <li><a href="index.html#work">Case studies</a></li>
+            <li><a href="index.html#pricing">Pricing</a></li>
+            <li><a href="services.html">Process</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h4>Get in touch</h4>
+          <ul>
+            <li><a href="mailto:hello@nexus.dev">hello@nexus.dev</a></li>
+            <li><a href="tel:+14155550148">+1 (415) 555-0148</a></li>
+            <li>500 Market St<br>San Francisco, CA</li>
+          </ul>
+        </div>
+      </div>
+      <div class="nx-footer__bottom">
+        <span>© 2026 Nexus Technologies. Built on Bootstrap 5.</span>
+        <nav aria-label="Legal">
+          <a href="index.html">Privacy</a>
+          <a href="index.html">Terms</a>
+          <a href="index.html">Security</a>
+        </nav>
       </div>
     </div>
-    <div class="alt-telif">
-      <p>© 2026 <strong>Fennec Teknoloji</strong> Tüm Hakları Saklıdır</p>
-      <p>Tasarım ve kodlama: Sinem TÜTÜNCÜ</p>
-    </div>
-  </div>
-</footer>
+  </footer>
 
-<!-- Yukarı çık butonu -->
-<a href="#ana-sayfa" class="yukari-cik" aria-label="Yukarı çık"><i class="bi bi-arrow-up"></i></a>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/vendor/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>
