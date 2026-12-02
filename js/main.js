@@ -1,205 +1,205 @@
 /* ==========================================================================
-   Nexus — main.js
-   Vanilla JS only. One function per feature, guard clauses,
-   IntersectionObserver for reveals & counters, honours prefers-reduced-motion.
+   Akademik Web Sitesi — main.js
+   Saf JavaScript (vanilla JS). Her özellik için ayrı fonksiyon,
+   IntersectionObserver ile görünürlük ve sayaç animasyonları.
    ========================================================================== */
 (function () {
   "use strict";
 
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var hareketiAzalt = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------------------------------------------------------------
-     Sticky-header state — add shadow/opacity once scrolled
+     Sayfa kaydırıldığında üst menüye gölge ve opaklık ekleme
      --------------------------------------------------------------- */
-  function initStickyNav() {
-    var nav = document.querySelector("[data-nav]");
-    if (!nav) return;
-    var onScroll = function () {
-      nav.classList.toggle("is-stuck", window.scrollY > 8);
+  function sabitMenuBaslat() {
+    var menu = document.querySelector("[data-nav]");
+    if (!menu) return;
+    var kaydirmaKontrol = function () {
+      menu.classList.toggle("kaydirildi", window.scrollY > 8);
     };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
+    kaydirmaKontrol();
+    window.addEventListener("scroll", kaydirmaKontrol, { passive: true });
   }
 
   /* ---------------------------------------------------------------
-     Mobile nav drawer
+     Mobil menü çekmecesi açma/kapama
      --------------------------------------------------------------- */
-  function initMobileNav() {
-    var toggle = document.querySelector("[data-nav-toggle]");
-    var drawer = document.querySelector("[data-drawer]");
-    if (!toggle || !drawer) return;
+  function mobilMenuBaslat() {
+    var buton = document.querySelector("[data-nav-toggle]");
+    var cekmece = document.querySelector("[data-drawer]");
+    if (!buton || !cekmece) return;
 
-    var setState = function (open) {
-      toggle.setAttribute("aria-expanded", String(open));
-      drawer.classList.toggle("is-open", open);
-      drawer.setAttribute("aria-hidden", String(!open));
-      document.body.style.overflow = open ? "hidden" : "";
+    var durumuAyarla = function (acikMi) {
+      buton.setAttribute("aria-expanded", String(acikMi));
+      cekmece.classList.toggle("acik", acikMi);
+      cekmece.setAttribute("aria-hidden", String(!acikMi));
+      document.body.style.overflow = acikMi ? "hidden" : "";
     };
-    setState(false);
+    durumuAyarla(false);
 
-    toggle.addEventListener("click", function () {
-      setState(toggle.getAttribute("aria-expanded") !== "true");
+    buton.addEventListener("click", function () {
+      durumuAyarla(buton.getAttribute("aria-expanded") !== "true");
     });
 
-    drawer.addEventListener("click", function (e) {
-      if (e.target.closest("a")) setState(false);
+    cekmece.addEventListener("click", function (e) {
+      if (e.target.closest("a")) durumuAyarla(false);
     });
 
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && drawer.classList.contains("is-open")) {
-        setState(false);
-        toggle.focus();
+      if (e.key === "Escape" && cekmece.classList.contains("acik")) {
+        durumuAyarla(false);
+        buton.focus();
       }
     });
   }
 
   /* ---------------------------------------------------------------
-     Smooth scroll for in-page anchors (respects reduced motion)
+     Sayfa içi bağlantılarda yumuşak kaydırma
      --------------------------------------------------------------- */
-  function initSmoothScroll() {
-    var navH = 76;
+  function yumusakKaydirmaBaslat() {
+    var menuYuksekligi = 76;
     document.addEventListener("click", function (e) {
-      var link = e.target.closest('a[href^="#"]');
-      if (!link) return;
-      var id = link.getAttribute("href");
-      if (id === "#" || id.length < 2) return;
-      var target = document.querySelector(id);
-      if (!target) return;
+      var baglanti = e.target.closest('a[href^="#"]');
+      if (!baglanti) return;
+      var hedefId = baglanti.getAttribute("href");
+      if (hedefId === "#" || hedefId.length < 2) return;
+      var hedef = document.querySelector(hedefId);
+      if (!hedef) return;
       e.preventDefault();
-      var top = target.getBoundingClientRect().top + window.scrollY - navH + 2;
-      window.scrollTo({ top: top, behavior: reduceMotion ? "auto" : "smooth" });
-      target.setAttribute("tabindex", "-1");
-      target.focus({ preventScroll: true });
+      var konum = hedef.getBoundingClientRect().top + window.scrollY - menuYuksekligi + 2;
+      window.scrollTo({ top: konum, behavior: hareketiAzalt ? "auto" : "smooth" });
+      hedef.setAttribute("tabindex", "-1");
+      hedef.focus({ preventScroll: true });
     });
   }
 
   /* ---------------------------------------------------------------
-     Reveal on scroll
+     Görünür oldukça elemanları ortaya çıkarma
      --------------------------------------------------------------- */
-  function initReveal() {
-    var items = document.querySelectorAll(".nx-reveal");
-    if (!items.length) return;
-    if (reduceMotion || !("IntersectionObserver" in window)) {
-      items.forEach(function (el) { el.classList.add("is-in"); });
+  function gorunurlukAnimasyonuBaslat() {
+    var ogeler = document.querySelectorAll(".gorunur-animasyon");
+    if (!ogeler.length) return;
+    if (hareketiAzalt || !("IntersectionObserver" in window)) {
+      ogeler.forEach(function (el) { el.classList.add("gorunur"); });
       return;
     }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-in");
-          io.unobserve(entry.target);
+    var gozlemci = new IntersectionObserver(function (girdiler) {
+      girdiler.forEach(function (girdi) {
+        if (girdi.isIntersecting) {
+          girdi.target.classList.add("gorunur");
+          gozlemci.unobserve(girdi.target);
         }
       });
     }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
-    items.forEach(function (el) { io.observe(el); });
+    ogeler.forEach(function (el) { gozlemci.observe(el); });
   }
 
   /* ---------------------------------------------------------------
-     Count-up metrics on scroll
+     Metrik sayaçlarını artan sayılarla gösterme
      --------------------------------------------------------------- */
-  function initCounters() {
-    var counters = document.querySelectorAll("[data-count]");
-    if (!counters.length) return;
+  function sayaclariBaslat() {
+    var sayaclar = document.querySelectorAll("[data-count]");
+    if (!sayaclar.length) return;
 
-    var format = function (value, decimals) {
-      return value.toLocaleString("en-US", {
-        minimumFractionDigits: decimals,
-        maximumFractionDigits: decimals
+    var bicimlendir = function (deger, ondalik) {
+      return deger.toLocaleString("tr-TR", {
+        minimumFractionDigits: ondalik,
+        maximumFractionDigits: ondalik
       });
     };
 
-    var run = function (el) {
-      var target = parseFloat(el.getAttribute("data-count"));
-      var decimals = (el.getAttribute("data-count").split(".")[1] || "").length;
-      var prefix = el.getAttribute("data-prefix") || "";
-      var suffix = el.getAttribute("data-suffix") || "";
-      if (reduceMotion) {
-        el.textContent = prefix + format(target, decimals) + suffix;
+    var calistir = function (el) {
+      var hedef = parseFloat(el.getAttribute("data-count"));
+      var ondalik = (el.getAttribute("data-count").split(".")[1] || "").length;
+      var onek = el.getAttribute("data-prefix") || "";
+      var sonek = el.getAttribute("data-suffix") || "";
+      if (hareketiAzalt) {
+        el.textContent = onek + bicimlendir(hedef, ondalik) + sonek;
         return;
       }
-      var duration = 1600;
-      var start = null;
-      var step = function (ts) {
-        if (start === null) start = ts;
-        var p = Math.min((ts - start) / duration, 1);
-        var eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = prefix + format(target * eased, decimals) + suffix;
-        if (p < 1) requestAnimationFrame(step);
-        else el.textContent = prefix + format(target, decimals) + suffix;
+      var sure = 1600;
+      var baslangic = null;
+      var adim = function (zaman) {
+        if (baslangic === null) baslangic = zaman;
+        var ilerleme = Math.min((zaman - baslangic) / sure, 1);
+        var yumusatilan = 1 - Math.pow(1 - ilerleme, 3);
+        el.textContent = onek + bicimlendir(hedef * yumusatilan, ondalik) + sonek;
+        if (ilerleme < 1) requestAnimationFrame(adim);
+        else el.textContent = onek + bicimlendir(hedef, ondalik) + sonek;
       };
-      requestAnimationFrame(step);
+      requestAnimationFrame(adim);
     };
 
     if (!("IntersectionObserver" in window)) {
-      counters.forEach(run);
+      sayaclar.forEach(calistir);
       return;
     }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          run(entry.target);
-          io.unobserve(entry.target);
+    var gozlemci = new IntersectionObserver(function (girdiler) {
+      girdiler.forEach(function (girdi) {
+        if (girdi.isIntersecting) {
+          calistir(girdi.target);
+          gozlemci.unobserve(girdi.target);
         }
       });
     }, { threshold: 0.5 });
-    counters.forEach(function (el) { io.observe(el); });
+    sayaclar.forEach(function (el) { gozlemci.observe(el); });
   }
 
   /* ---------------------------------------------------------------
-     Testimonial slider (auto + dots + keyboard)
+     Yorum / referans kaydırıcısı
      --------------------------------------------------------------- */
-  function initQuotes() {
-    var root = document.querySelector("[data-quotes]");
-    if (!root) return;
-    var slides = Array.prototype.slice.call(root.querySelectorAll(".nx-quote"));
-    var dots = Array.prototype.slice.call(root.querySelectorAll(".nx-quotes__dot"));
-    if (slides.length < 2) return;
-    var index = 0;
-    var timer = null;
+  function yorumKaydiriciBaslat() {
+    var kapsayici = document.querySelector("[data-quotes]");
+    if (!kapsayici) return;
+    var slaytlar = Array.prototype.slice.call(kapsayici.querySelectorAll(".yorum-oge"));
+    var noktalar = Array.prototype.slice.call(kapsayici.querySelectorAll(".yorum-kaydirici__nokta"));
+    if (slaytlar.length < 2) return;
+    var aktifIndeks = 0;
+    var zamanlayici = null;
 
-    var show = function (i) {
-      index = (i + slides.length) % slides.length;
-      slides.forEach(function (s, n) {
-        s.classList.toggle("is-active", n === index);
-        s.setAttribute("aria-hidden", String(n !== index));
+    var goster = function (i) {
+      aktifIndeks = (i + slaytlar.length) % slaytlar.length;
+      slaytlar.forEach(function (slayt, n) {
+        slayt.classList.toggle("aktif", n === aktifIndeks);
+        slayt.setAttribute("aria-hidden", String(n !== aktifIndeks));
       });
-      dots.forEach(function (d, n) {
-        d.classList.toggle("is-active", n === index);
-        d.setAttribute("aria-selected", String(n === index));
+      noktalar.forEach(function (nokta, n) {
+        nokta.classList.toggle("aktif", n === aktifIndeks);
+        nokta.setAttribute("aria-selected", String(n === aktifIndeks));
       });
     };
 
-    var start = function () {
-      if (reduceMotion) return;
-      stop();
-      timer = window.setInterval(function () { show(index + 1); }, 6000);
+    var baslat = function () {
+      if (hareketiAzalt) return;
+      durdur();
+      zamanlayici = window.setInterval(function () { goster(aktifIndeks + 1); }, 6000);
     };
-    var stop = function () { if (timer) window.clearInterval(timer); };
+    var durdur = function () { if (zamanlayici) window.clearInterval(zamanlayici); };
 
-    dots.forEach(function (d, n) {
-      d.addEventListener("click", function () { show(n); start(); });
+    noktalar.forEach(function (nokta, n) {
+      nokta.addEventListener("click", function () { goster(n); baslat(); });
     });
 
-    root.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowRight") { show(index + 1); start(); }
-      if (e.key === "ArrowLeft") { show(index - 1); start(); }
+    kapsayici.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { goster(aktifIndeks + 1); baslat(); }
+      if (e.key === "ArrowLeft") { goster(aktifIndeks - 1); baslat(); }
     });
-    root.addEventListener("mouseenter", stop);
-    root.addEventListener("mouseleave", start);
-    root.addEventListener("focusin", stop);
-    root.addEventListener("focusout", start);
+    kapsayici.addEventListener("mouseenter", durdur);
+    kapsayici.addEventListener("mouseleave", baslat);
+    kapsayici.addEventListener("focusin", durdur);
+    kapsayici.addEventListener("focusout", baslat);
 
-    show(0);
-    start();
+    goster(0);
+    baslat();
   }
 
   /* ---------------------------------------------------------------
-     Contact form — inline validation + success message (no backend)
+     İletişim formu doğrulama ve onay mesajı
      --------------------------------------------------------------- */
-  function initContactForm() {
+  function iletisimFormuBaslat() {
     var form = document.querySelector("[data-contact-form]");
     if (!form) return;
-    var ok = form.querySelector("[data-form-ok]");
+    var onayKutusu = form.querySelector("[data-form-ok]");
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -207,47 +207,47 @@
         form.reportValidity();
         return;
       }
-      if (ok) {
-        ok.classList.add("is-visible");
-        ok.setAttribute("role", "status");
+      if (onayKutusu) {
+        onayKutusu.classList.add("gorunur");
+        onayKutusu.setAttribute("role", "status");
       }
       form.reset();
       window.setTimeout(function () {
-        if (ok) ok.classList.remove("is-visible");
+        if (onayKutusu) onayKutusu.classList.remove("gorunur");
       }, 6000);
     });
   }
 
   /* ---------------------------------------------------------------
-     Active nav link based on current page/section
+     Aktif sayfa menü bağlantısını işaretleme
      --------------------------------------------------------------- */
-  function initActiveNav() {
-    var here = window.location.pathname.split("/").pop() || "index.html";
-    document.querySelectorAll("[data-nav-links] a").forEach(function (a) {
-      var href = a.getAttribute("href") || "";
-      if (href === here || (here === "index.html" && href === "index.html")) {
-        a.classList.add("is-active");
+  function aktifMenuyuIsaretle() {
+    var mevcutSayfa = window.location.pathname.split("/").pop() || "index.html";
+    document.querySelectorAll("[data-nav-links] a").forEach(function (baglanti) {
+      var hedef = baglanti.getAttribute("href") || "";
+      if (hedef === mevcutSayfa || (mevcutSayfa === "index.html" && hedef === "index.html")) {
+        baglanti.classList.add("aktif");
       }
     });
   }
 
   /* ---------------------------------------------------------------
-     Boot
+     Başlatma
      --------------------------------------------------------------- */
-  function boot() {
-    initStickyNav();
-    initMobileNav();
-    initSmoothScroll();
-    initReveal();
-    initCounters();
-    initQuotes();
-    initContactForm();
-    initActiveNav();
+  function baslat() {
+    sabitMenuBaslat();
+    mobilMenuBaslat();
+    yumusakKaydirmaBaslat();
+    gorunurlukAnimasyonuBaslat();
+    sayaclariBaslat();
+    yorumKaydiriciBaslat();
+    iletisimFormuBaslat();
+    aktifMenuyuIsaretle();
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", boot);
+    document.addEventListener("DOMContentLoaded", baslat);
   } else {
-    boot();
+    baslat();
   }
 })();
