@@ -1,332 +1,517 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Fennec Teknoloji - Termal yönetim ve enerji çözümleri">
   <title>Fennec Teknoloji | Termal Yönetim Çözümleri</title>
-  <meta name="description" content="Fennec Teknoloji: batarya, elektronik, savunma, havacılık ve uzay sistemleri için termal yönetim, tasarım, analiz, prototiplendirme ve test çözümleri.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/vendor/bootstrap.min.css">
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- İkonlar -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Jost:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Kendi CSS dosyamız -->
   <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
-  <a class="icerige-atla" href="#ana-icerik">İçeriğe atla</a>
 
-  <!-- ===================== UST MENU ===================== -->
-  <header class="ust-menu" data-nav>
-    <div class="container ust-menu__ic">
-      <a class="marka-logo" href="index.html" aria-label="Fennec Teknoloji ana sayfa">
-        <span class="marka-logo__simge" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none"><path d="M4 18V6l8 6 8-6v12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </span>
-        Fennec Teknoloji
-      </a>
+  <!-- ÜST MENÜ -->
+  <header id="ust-menu" class="ust-menu">
+    <nav class="navbar navbar-expand-lg">
+      <div class="container">
 
-      <nav aria-label="Ana menü">
-        <ul class="ust-menu__baglantilar" data-nav-links>
-          <li><a href="#hakkimizda">Hakkımızda</a></li>
-          <li><a href="#kabiliyetler">Kabiliyetler</a></li>
-          <li><a href="#teknoloji">Teknoloji</a></li>
-          <li><a href="#projeler">Projeler</a></li>
-          <li><a href="#iletisim">İletişim</a></li>
-        </ul>
-      </nav>
-
-      <div class="ust-menu__aksiyon">
-        <a class="buton buton--ana buton--kucuk" href="#iletisim">
-          Bize Ulaşın
-          <svg class="ok-simge" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <a class="navbar-brand logo" href="#anasayfa">
+          FENNEC<span>TECH</span>
         </a>
-        <button class="ust-menu__ac-kapa" data-nav-toggle aria-label="Menüyü aç" aria-expanded="false" aria-controls="mobil-cekmece">
-          <span aria-hidden="true"></span>
+
+        <button class="navbar-toggler menu-dugmesi" type="button"
+          data-bs-toggle="collapse" data-bs-target="#menuIcerigi"
+          aria-controls="menuIcerigi" aria-expanded="false"
+          aria-label="Menüyü aç">
+          <i class="bi bi-list"></i>
         </button>
+
+        <div class="collapse navbar-collapse" id="menuIcerigi">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="#anasayfa">Ana Sayfa</a></li>
+            <li class="nav-item"><a class="nav-link" href="#hakkimizda">Hakkımızda</a></li>
+            <li class="nav-item"><a class="nav-link" href="#kabiliyetler">Kabiliyetler</a></li>
+            <li class="nav-item"><a class="nav-link" href="#teknoloji">Teknoloji</a></li>
+            <li class="nav-item"><a class="nav-link" href="#projeler">Projeler</a></li>
+            <li class="nav-item"><a class="nav-link" href="#ekip">Ekip</a></li>
+            <li class="nav-item"><a class="nav-link" href="#iletisim">İletişim</a></li>
+          </ul>
+        </div>
+
       </div>
-    </div>
+    </nav>
   </header>
 
-  <!-- Mobil menü çekmecesi -->
-  <div class="mobil-menu" id="mobil-cekmece" data-drawer aria-label="Mobil menü">
-    <ul>
-      <li><a href="#hakkimizda">Hakkımızda</a></li>
-      <li><a href="#kabiliyetler">Kabiliyetler</a></li>
-      <li><a href="#teknoloji">Teknoloji</a></li>
-      <li><a href="#projeler">Projeler</a></li>
-      <li><a href="#iletisim">İletişim</a></li>
-    </ul>
-    <a class="buton buton--ana" href="#iletisim">Bize Ulaşın</a>
-  </div>
+  <main>
 
-  <main id="ana-icerik">
-
-    <!-- ===================== GIRIS ALANI ===================== -->
-    <section class="giris-alani">
-      <div class="giris-alani__arkaplan" aria-hidden="true"></div>
-      <div class="giris-alani__izgara" aria-hidden="true"></div>
+    <!-- ANA SAYFA -->
+    <section id="anasayfa" class="ana-bolum">
       <div class="container">
-        <div class="row align-items-center g-5">
+        <div class="row align-items-center">
+
+          <div class="col-lg-7 ana-yazi">
+            <span class="ust-baslik">FENNEC TEKNOLOJİ</span>
+            <h1>Geleceğin Teknolojisi İçin <span>Akıllı Termal Çözümler</span></h1>
+            <p>
+              Savunma, havacılık, uzay, medikal, elektronik ve batarya
+              sektörleri için yenilikçi termal yönetim çözümleri geliştiriyoruz.
+            </p>
+
+            <div class="ana-butonlar">
+              <a href="#hakkimizda" class="buton buton-acik">Bizi Tanıyın</a>
+              <a href="#teknoloji" class="buton buton-seffaf">Teknolojilerimiz</a>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="ana-gorsel">
+              <div class="teknoloji-sembol">
+                <i class="bi bi-cpu"></i>
+                <span>THERMAL MANAGEMENT</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- HAKKIMIZDA -->
+    <section id="hakkimizda" class="sayfa-bolumu">
+      <div class="container">
+
+        <div class="bolum-basligi">
+          <h2>Hakkımızda</h2>
+          <p>Fennec Teknoloji hakkında</p>
+        </div>
+
+        <div class="row align-items-center">
           <div class="col-lg-6">
-            <span class="rozet-etiket">
-              <span class="rozet-etiket__nokta" aria-hidden="true">↑</span>
-              2018 · İTÜ ARI Teknokent &amp; TÜBİTAK 1512
-            </span>
-            <h1>Fennec Teknoloji <span class="gradyan-metin">Termal Yönetim Çözümleri</span></h1>
-            <p class="giris-alani__aciklama">Savunma, havacılık, uzay, medikal, elektronik ve batarya sistemleri için katma değeri yüksek AR-GE, ısı transferi ve enerji geri kazanım çözümleri.</p>
-            <div class="d-flex flex-wrap gap-3 mt-4">
-              <a class="buton buton--gradyan" href="#hakkimizda">
-                Devam Et
-                <svg class="ok-simge" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <h3>Yenilikçi mühendislik, güçlü teknoloji</h3>
+            <p>
+              Fennec Teknoloji, 2018 yılında TÜBİTAK Teknogirişim desteği
+              kapsamında İTÜ ARI Teknokent Teknoloji Geliştirme Bölgesi'nde
+              kurulmuş bir AR-GE firmasıdır.
+            </p>
+            <p>
+              Müşterilerimizin savunma, havacılık, uzay, medikal, elektronik
+              ve batarya gibi çeşitli sektörlerde termal yönetim ve enerji
+              geri kazanım ihtiyaçlarına bilgi yoğunluğu ve katma değeri
+              yüksek ürün ve çözümler sunmak için çalışıyoruz.
+            </p>
+            <p>Sahip olduğumuz insan kaynağı en büyük gücümüzdür.</p>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="hakkimizda-kart">
+              <i class="bi bi-lightbulb"></i>
+              <h4>Ar-Ge Odaklı Yaklaşım</h4>
+              <p>
+                Isı transferi ve termal yönetim alanlarında yenilikçi
+                çözümler geliştirmeye odaklanıyoruz.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="row mt-5">
+          <div class="col-md-6 mb-3">
+            <div class="bilgi-kart">
+              <i class="bi bi-bullseye"></i>
+              <h4>Misyonumuz</h4>
+              <p>
+                Elektronik ve batarya endüstrisinin ihtiyacı olan termal
+                yönetim çözümlerini sağlamak.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <div class="bilgi-kart">
+              <i class="bi bi-eye"></i>
+              <h4>Vizyonumuz</h4>
+              <p>
+                Uluslararası alanda marka değeri yüksek ürün ve çözümler sunmak.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- KABİLİYETLER -->
+    <section id="kabiliyetler" class="sayfa-bolumu acik-bolum">
+      <div class="container">
+
+        <div class="bolum-basligi">
+          <h2>Kabiliyetlerimiz</h2>
+          <p>Farklı ihtiyaçlara yönelik mühendislik çözümleri</p>
+        </div>
+
+        <div class="row">
+
+          <div class="col-lg-3 col-md-6 mb-4">
+            <div class="hizmet-kart">
+              <i class="bi bi-thermometer-half"></i>
+              <h4>Termal Yönetim Danışmanlığı</h4>
+              <p>Sistemlerin termal ihtiyaçlarına yönelik mühendislik danışmanlığı.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6 mb-4">
+            <div class="hizmet-kart">
+              <i class="bi bi-rulers"></i>
+              <h4>Tasarım ve Analiz</h4>
+              <p>Termal tasarım, analiz ve optimizasyon çalışmaları.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6 mb-4">
+            <div class="hizmet-kart">
+              <i class="bi bi-box-seam"></i>
+              <h4>Prototiplendirme</h4>
+              <p>Geliştirilen çözümlerin prototip hâline getirilmesi.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6 mb-4">
+            <div class="hizmet-kart">
+              <i class="bi bi-clipboard-check"></i>
+              <h4>Ürün Testi</h4>
+              <p>Ürünlerin performans ve termal test süreçleri.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- TEKNOLOJİ -->
+    <section id="teknoloji" class="sayfa-bolumu">
+      <div class="container">
+
+        <div class="bolum-basligi">
+          <h2>Teknolojilerimiz</h2>
+          <p>Termal yönetim alanındaki çözümlerimiz</p>
+        </div>
+
+        <div class="teknoloji-giris">
+          <p>
+            Sıcaklık, Li-iyon bataryaların ve elektronik bileşenlerin
+            performansı ve güvenilirliği ile ilgili temel bir tasarım
+            parametresidir.
+          </p>
+          <p>
+            Uygun termal analizler ve optimum termal kontrol stratejileri
+            sayesinde fazla ısının sistemden etkin şekilde uzaklaştırılması
+            hedeflenmektedir.
+          </p>
+        </div>
+
+        <div class="teknoloji-kart">
+          <div class="row align-items-center">
+            <div class="col-lg-5">
+              <div class="teknoloji-resim">
+                <i class="bi bi-battery-charging"></i>
+              </div>
+            </div>
+            <div class="col-lg-7">
+              <span class="kart-etiketi">ENERJİ TEKNOLOJİSİ</span>
+              <h3>Li-iyon Batarya</h3>
+              <h5>Optimum performans, optimum çalışma sıcaklıkları.</h5>
+              <p>
+                Lityum-iyon bataryalar yüksek enerji yoğunluğu, uzun çevrim
+                ömrü ve hafiflik özellikleriyle elektrikli taşıtlar,
+                yenilenebilir enerji, savunma, uzay-havacılık ve robotik
+                uygulamalar için önemli bir potansiyele sahiptir.
+              </p>
+              <p>
+                Fennec Teknoloji, sıcaklığa bağlı problemlerin azaltılması
+                amacıyla FDM / Grafit Matris (PGM) yapısını geliştirmiştir.
+                Bu kompozit yapıda grafit ısının yayılımını, faz değiştiren
+                madde ise açığa çıkan ısının absorbe edilmesini sağlar.
+              </p>
+              <ul class="ozellik-listesi">
+                <li>Performans iyileşmesi</li>
+                <li>Isıl sürüklenmenin önlenmesine yönelik çözüm</li>
+                <li>Çevrim ömrünün artırılması</li>
+                <li>Ortam ısısının absorbe edilmesi</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="teknoloji-kart">
+          <div class="row align-items-center">
+            <div class="col-lg-7">
+              <span class="kart-etiketi">ELEKTRONİK</span>
+              <h3>Elektronik Sistemler</h3>
+              <p>
+                Elektronik cihazların minyatürleşmesi ve yüksek performans
+                ihtiyacı, devre elemanlarında sıcaklık artışına neden
+                olabilmektedir. Fennec Teknoloji, yüksek çalışma sıcaklıkları
+                kaynaklı problemlerin azaltılması için farklı soğutma
+                yöntemleriyle optimizasyon çalışmaları gerçekleştirmektedir.
+              </p>
+            </div>
+            <div class="col-lg-5">
+              <div class="teknoloji-resim">
+                <i class="bi bi-cpu"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row mt-4">
+
+          <div class="col-lg-4 col-md-6 mb-4">
+            <div class="teknoloji-mini-kart">
+              <i class="bi bi-box"></i>
+              <h4>FDM İlaveli Isı Alıcı</h4>
+              <p>Yüksek ısı depolama, hareketli parça içermeyen, sessiz ve hafif çözüm.</p>
+              <p><strong>Kullanım alanları:</strong> Güç elektroniği, medikal cihazlar, uzay-havacılık, radar sistemleri ve otomotiv elektroniği.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6 mb-4">
+            <div class="teknoloji-mini-kart">
+              <i class="bi bi-flower1"></i>
+              <h4>Biyomimetik Isı Alıcı</h4>
+              <p>Doğadaki ısı ve kütle transfer olaylarından ilham alan ısı alıcı ve ısı değiştirici tasarımı.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6 mb-4">
+            <div class="teknoloji-mini-kart">
+              <i class="bi bi-wind"></i>
+              <h4>Hava Destekli Soğutma</h4>
+              <p>Düşük güç üretimine sahip elektronik bileşenlerin termal kontrolünde kullanılan soğutma yaklaşımı.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- KULLANIM ALANLARI -->
+    <section class="kullanim-alanlari">
+      <div class="container">
+        <div class="bolum-basligi beyaz-baslik">
+          <h2>Çözüm Sunduğumuz Alanlar</h2>
+          <p>Farklı sektörler için termal yönetim teknolojileri</p>
+        </div>
+
+        <div class="row text-center">
+          <div class="col-6 col-md-4 col-lg mb-4">
+            <i class="bi bi-car-front"></i>
+            <h5>Elektrikli Araçlar</h5>
+          </div>
+          <div class="col-6 col-md-4 col-lg mb-4">
+            <i class="bi bi-robot"></i>
+            <h5>Robotik Sistemler</h5>
+          </div>
+          <div class="col-6 col-md-4 col-lg mb-4">
+            <i class="bi bi-airplane"></i>
+            <h5>Uzay ve Havacılık</h5>
+          </div>
+          <div class="col-6 col-md-4 col-lg mb-4">
+            <i class="bi bi-shield-check"></i>
+            <h5>Savunma Sanayi</h5>
+          </div>
+          <div class="col-6 col-md-4 col-lg mb-4">
+            <i class="bi bi-sun"></i>
+            <h5>Temiz Enerji</h5>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJELER -->
+    <section id="projeler" class="sayfa-bolumu">
+      <div class="container">
+
+        <div class="bolum-basligi">
+          <h2>Projelerimiz</h2>
+          <p>Ar-Ge ve teknoloji geliştirme çalışmalarımız</p>
+        </div>
+
+        <div class="row">
+
+          <div class="col-lg-6 mb-4">
+            <div class="proje-kart">
+              <div class="proje-ikon"><i class="bi bi-battery-full"></i></div>
+              <div class="proje-bilgi">
+                <span>TÜBİTAK 1512</span>
+                <h4>FDM / Grafit Kompozit Batarya Termal Kontrol Sistemi</h4>
+                <p>TÜBİTAK Teknogirişim Desteği kapsamında yürütülen çalışma.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6 mb-4">
+            <div class="proje-kart">
+              <div class="proje-ikon"><i class="bi bi-diagram-3"></i></div>
+              <div class="proje-bilgi">
+                <span>TÜBİTAK 2219</span>
+                <h4>Bio-Inspired Heat Sink Design</h4>
+                <p>Samsun Üniversitesi ve Nottingham Üniversitesi işbirliğiyle yürütülen çalışma.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ZAMAN ÇİZELGESİ -->
+    <section id="zaman-cizelgesi" class="sayfa-bolumu acik-bolum">
+      <div class="container">
+        <div class="bolum-basligi">
+          <h2>Zaman Çizelgesi</h2>
+          <p>Fennec Teknoloji'nin gelişim yolculuğu</p>
+        </div>
+
+        <div class="zaman-cizgisi">
+          <div class="zaman-ogesi">
+            <span>2018</span>
+            <div>
+              <h4>Fennec Teknoloji'nin Kuruluşu</h4>
+              <p>TÜBİTAK Teknogirişim desteği kapsamında kuruluş.</p>
+            </div>
+          </div>
+
+          <!-- Doğrulanmış yeni tarihler geldikçe buraya ekleyebilirsin. -->
+        </div>
+      </div>
+    </section>
+
+    <!-- EKİP -->
+    <section id="ekip" class="sayfa-bolumu">
+      <div class="container">
+        <div class="bolum-basligi">
+          <h2>Ekibimiz</h2>
+          <p>İnsan kaynağımız en büyük gücümüzdür</p>
+        </div>
+
+        <div class="ekip-bilgi">
+          <i class="bi bi-people"></i>
+          <h4>Uzmanlık ve işbirliği</h4>
+          <p>
+            Ekip üyelerinin güncel isim, görev ve fotoğrafları
+            doğrulandığında bu alana eklenecektir.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- İŞBİRLİKLERİ -->
+    <section id="isbirlikleri" class="sayfa-bolumu acik-bolum">
+      <div class="container">
+        <div class="bolum-basligi">
+          <h2>İşbirlikleri</h2>
+          <p>Üniversite ve araştırma kurumlarıyla çalışmalar</p>
+        </div>
+
+        <div class="row justify-content-center">
+          <div class="col-md-5 mb-3">
+            <div class="isbirligi-kart">
+              <i class="bi bi-mortarboard"></i>
+              <h4>Samsun Üniversitesi</h4>
+            </div>
+          </div>
+          <div class="col-md-5 mb-3">
+            <div class="isbirligi-kart">
+              <i class="bi bi-globe2"></i>
+              <h4>Nottingham Üniversitesi</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- İLETİŞİM -->
+    <section id="iletisim" class="sayfa-bolumu">
+      <div class="container">
+
+        <div class="bolum-basligi">
+          <h2>İletişim</h2>
+          <p>Bizimle iletişime geçin</p>
+        </div>
+
+        <div class="row">
+          <div class="col-lg-5">
+
+            <div class="iletisim-bilgi">
+              <i class="bi bi-geo-alt"></i>
+              <div>
+                <h4>Adres</h4>
+                <p>Samsun Teknopark, Aksu Mah. OMÜ No: 165/17-8, Atakum / Samsun</p>
+              </div>
+            </div>
+
+            <div class="iletisim-bilgi">
+              <i class="bi bi-envelope"></i>
+              <div>
+                <h4>E-posta</h4>
+                <p><a href="mailto:info@fennectms.com.tr">info@fennectms.com.tr</a></p>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="col-lg-7">
+            <div class="iletisim-kutu">
+              <h3>Fennec Teknoloji</h3>
+              <p>
+                Termal yönetim ve mühendislik çözümlerimiz hakkında
+                bilgi almak için e-posta yoluyla bizimle iletişime geçebilirsiniz.
+              </p>
+              <a class="buton buton-mavi" href="mailto:info@fennectms.com.tr">
+                <i class="bi bi-envelope"></i> E-posta Gönder
               </a>
-              <a class="buton buton--hayalet-acik" href="#projeler">Projeleri İncele</a>
-            </div>
-
-            <div class="giris-alani__istatistikler">
-              <div class="giris-alani__istatistik"><b>2018</b><span>kuruluş yılı</span></div>
-              <div class="giris-alani__istatistik"><b>4</b><span>temel kabiliyet</span></div>
-              <div class="giris-alani__istatistik"><b>FDM + Grafit</b><span>kompozit yapı</span></div>
             </div>
           </div>
 
-          <div class="col-lg-6">
-            <div class="arayuz-onizleme" role="img" aria-label="Termal yönetim ve batarya ısıl kontrol özet paneli">
-              <div class="arayuz-onizleme__ust" aria-hidden="true">
-                <span class="arayuz-onizleme__nokta"></span><span class="arayuz-onizleme__nokta"></span><span class="arayuz-onizleme__nokta"></span>
-                <span class="arayuz-onizleme__adres">fennectms.com.tr/termal-analiz</span>
-              </div>
-              <div class="arayuz-onizleme__govde" aria-hidden="true">
-                <div class="arayuz-onizleme__satir">
-                  <div class="arayuz-onizleme__veri"><small>Kompozit Yapı</small><b>FDM/Grafit</b> <i>▲ ısı yayılımı</i></div>
-                  <div class="arayuz-onizleme__veri"><small>Hücre Kontrolü</small><b>4 Avantaj</b> <i>▲ ısıl denge</i></div>
-                  <div class="arayuz-onizleme__veri"><small>Ön Isıtma</small><b>Entegre</b> <i>▲ düşük ısı</i></div>
-                </div>
-                <div class="arayuz-onizleme__grafik">
-                  <div class="arayuz-onizleme__cubuklar">
-                    <span style="height:42%"></span><span style="height:58%"></span><span style="height:49%"></span>
-                    <span style="height:74%"></span><span style="height:66%"></span><span style="height:86%"></span>
-                    <span style="height:78%"></span><span style="height:95%"></span>
-                  </div>
-                </div>
-              </div>
-              <div class="arayuz-onizleme__yuzen" aria-hidden="true">
-                <span class="simge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                Optimum çalışma sıcaklığı
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </section>
 
-    <!-- ===================== ISBIRLIKLERI BANDI ===================== -->
-    <section class="referans-bandi" aria-label="Uygulama alanları ve iş birlikleri">
-      <div class="container">
-        <div class="row align-items-center g-3">
-          <div class="col-lg-3">
-            <p class="referans-bandi__etiket mb-0">Sektörler &amp; İş Birlikleri</p>
-          </div>
-          <div class="col-lg-9">
-            <div class="referans-bandi__liste justify-content-lg-end">
-              <span class="kurum-etiketi">TÜBİTAK 1512 / 2219</span>
-              <span class="kurum-etiketi">İTÜ ARI Teknokent</span>
-              <span class="kurum-etiketi">Samsun Üniversitesi</span>
-              <span class="kurum-etiketi">Nottingham Üniversitesi</span>
-              <span class="kurum-etiketi">Savunma &amp; Uzay</span>
-              <span class="kurum-etiketi">Batarya &amp; Elektronik</span>
-            </div>
-          </div>
+  </main>
+
+  <!-- ALT BİLGİ -->
+  <footer class="alt-bilgi-alani">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-6">
+          <a class="footer-logo" href="#anasayfa">FENNEC TECH</a>
+          <p>Termal Yönetim Çözümleri</p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <p>© 2026 Fennec Teknoloji. Tüm hakları saklıdır.</p>
+          <a href="#anasayfa" class="yukari-cik">Yukarı çık <i class="bi bi-arrow-up"></i></a>
         </div>
       </div>
-    </section>
+    </div>
+  </footer>
 
-    <!-- ===================== HAKKIMIZDA / MISYON / VIZYON ===================== -->
-    <section class="bolum" id="hakkimizda">
-      <div class="container">
-        <div class="row align-items-end mb-5">
-          <div class="col-lg-7 gorunur-animasyon">
-            <span class="ust-baslik">Hakkımızda</span>
-            <h2 class="bolum-basligi">Bilgi yoğunluğu yüksek AR-GE çözümleri</h2>
-          </div>
-          <div class="col-lg-5 gorunur-animasyon" data-delay="1">
-            <p class="aciklama-metni mb-0">2018 yılında TÜBİTAK Teknogirişim desteği kapsamında İTÜ ARI Teknokent'te kurulan AR-GE firmamızda en büyük gücümüz insan kaynağımızdır.</p>
-          </div>
-        </div>
+  <!-- Bootstrap JavaScript -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-        <div class="row g-4">
-          <div class="col-md-6 gorunur-animasyon">
-            <article class="kart hizmet-karti">
-              <div class="hizmet-karti__simge" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-              </div>
-              <h3>Misyonumuz</h3>
-              <p>Isı transfer teknolojilerinin önemli uygulama alanları içerisinde yer alan elektronik ve batarya endüstrisinin ihtiyacı olan termal yönetim çözümlerini bilgi yoğunluğu ve katma değeri yüksek ürünlerle sunmak.</p>
-            </article>
-          </div>
-          <div class="col-md-6 gorunur-animasyon" data-delay="1">
-            <article class="kart hizmet-karti">
-              <div class="hizmet-karti__simge" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-              </div>
-              <h3>Vizyonumuz</h3>
-              <p>Uluslararası alanda marka değeri yüksek termal yönetim ve enerji geri kazanım ürünleri ile çözümleri sunan öncü bir AR-GE firması olmak.</p>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
+  <!-- Kendi JavaScript dosyamız -->
+  <script src="js/main.js"></script>
 
-    <!-- ===================== KABILIYETLER ===================== -->
-    <section class="bolum" id="kabiliyetler" style="background:var(--ak-yuzey);border-block:1px solid var(--ak-cizgi);">
-      <div class="container">
-        <div class="text-center mb-5 gorunur-animasyon">
-          <span class="ust-baslik">Kabiliyetler</span>
-          <h2 class="bolum-basligi">Tasarım, analiz, prototip ve test</h2>
-          <p class="aciklama-metni mx-auto mt-3" style="max-width:58ch;">Termal kontrol stratejisinin belirlenmesinden fazla ısının sistemden uzaklaştırılmasına kadar bütüncül mühendislik yaklaşımı.</p>
-        </div>
-        <div class="row g-4">
-          <div class="col-md-6 col-lg-3 gorunur-animasyon">
-            <div class="adim-karti">
-              <div class="adim-karti__no">01</div>
-              <h3>Termal Yönetim Danışmanlığı</h3>
-              <p>Batarya ve elektronik bileşenlerde çalışma sıcaklıklarına bağlı risklerin analizi ve optimum kontrol stratejileri.</p>
-              <span class="adim-karti__sure">Danışmanlık</span>
-              <span class="adim-karti__ok" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </div>
-          </div>
-          <div class="col-md-6 col-lg-3 gorunur-animasyon" data-delay="1">
-            <div class="adim-karti">
-              <div class="adim-karti__no">02</div>
-              <h3>Prototiplendirme</h3>
-              <p>FDM/Grafit kompozit yapılar, ısı alıcılar ve entegre ön ısıtma modülleri için hızlı ve işlevsel prototip üretimi.</p>
-              <span class="adim-karti__sure">Prototip</span>
-              <span class="adim-karti__ok" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </div>
-          </div>
-          <div class="col-md-6 col-lg-3 gorunur-animasyon" data-delay="2">
-            <div class="adim-karti">
-              <div class="adim-karti__no">03</div>
-              <h3>Tasarım ve Analiz</h3>
-              <p>Homojen sıcaklık dağılımı, ısıl gerilmeler ve ısı yayılımı için detaylı termal tasarım ve mühendislik analizleri.</p>
-              <span class="adim-karti__sure">Analiz</span>
-              <span class="adim-karti__ok" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </div>
-          </div>
-          <div class="col-md-6 col-lg-3 gorunur-animasyon" data-delay="3">
-            <div class="adim-karti">
-              <div class="adim-karti__no">04</div>
-              <h3>Ürün Testi</h3>
-              <p>Farklı yük ve sıcaklık senaryolarında performans kaybı, güvenlik ve kararlılığın testlerle doğrulanması.</p>
-              <span class="adim-karti__sure">Doğrulama</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== TEKNOLOJI ===================== -->
-    <section class="bolum" id="teknoloji">
-      <div class="container">
-        <div class="row align-items-center g-5">
-          <div class="col-lg-6 gorunur-animasyon">
-            <span class="ust-baslik">Teknoloji</span>
-            <h2 class="bolum-basligi">Li-iyon batarya ve elektronikte ısıl kontrol</h2>
-            <p class="aciklama-metni">Geliştirdiğimiz <strong>FDM / Grafit Matris (PGM)</strong> kompozit yapısında grafit matris ısının hızlı yayılımını, faz değiştiren madde (FDM) ise açığa çıkan ısının absorbe edilmesini sağlar.</p>
-            <ul class="ozellik-listesi">
-              <li>
-                <span class="ozellik-listesi__isaret" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                <span><b>PGM Hücre Paketlemenin 4 Avantajı</b>Performans iyileşmesi, ısıl sürüklenmenin (runaway) önlenmesi, çevrim ömrünün artırılması ve ortam ısısının absorbe edilmesi.</span>
-              </li>
-              <li>
-                <span class="ozellik-listesi__isaret" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                <span><b>Entegre Ön Isıtma Modülü</b>Düşük sıcaklık koşullarındaki performans kayıplarını en aza indiren yapısal bütünlük.</span>
-              </li>
-              <li>
-                <span class="ozellik-listesi__isaret" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                <span><b>Elektronik Soğutma Stratejileri</b>FDM-ilaveli ısı alıcılar, doğadan ilham alan biyomimetik ısı alıcılar ve düşük maliyetli hava destekli soğutma çözümleri.</span>
-              </li>
-            </ul>
-          </div>
-
-          <div class="col-lg-6 gorunur-animasyon" data-delay="1">
-            <div class="surec-paneli">
-              <div class="surec-paneli__baslik">
-                <b>Termal Çözüm Matrisi</b>
-                <span class="durum durum--tamam">AR-GE Aktif</span>
-              </div>
-              <div class="surec-paneli__adimlar">
-                <div class="hat-satiri">
-                  <span class="simge" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                  FDM / Grafit Matris (PGM) <span class="durum durum--tamam">Batarya</span>
-                </div>
-                <div class="hat-satiri">
-                  <span class="simge" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                  FDM-İlaveli Isı Alıcı <span class="durum durum--tamam">Sessiz &amp; Hafif</span>
-                </div>
-                <div class="hat-satiri">
-                  <span class="simge" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 8v4l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
-                  Biyomimetik Isı Alıcı <span class="durum durum--calisiyor">Doğadan İlham</span>
-                </div>
-                <div class="hat-satiri">
-                  <span class="simge" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/></svg></span>
-                  Hava Destekli Soğutma <span class="durum durum--bekliyor">Düşük Maliyet</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== PROJELER ===================== -->
-    <section class="bolum" id="projeler" style="background:var(--ak-yuzey);border-block:1px solid var(--ak-cizgi);">
-      <div class="container">
-        <div class="row align-items-end mb-5">
-          <div class="col-lg-7 gorunur-animasyon">
-            <span class="ust-baslik">Projeler</span>
-            <h2 class="bolum-basligi">Desteklenen ve yürütülen çalışmalar</h2>
-          </div>
-          <div class="col-lg-5 gorunur-animasyon" data-delay="1">
-            <p class="aciklama-metni mb-0">Ulusal ve uluslararası akademik iş birlikleriyle geliştirilen termal yönetim projeleri.</p>
-          </div>
-        </div>
-
-        <div class="row g-4">
-          <div class="col-md-6 gorunur-animasyon">
-            <article class="proje-karti">
-              <div class="proje-karti__gorsel">
-                <img src="img/case-1.jpg" width="800" height="600" loading="lazy" alt="FDM/Grafit kompozit batarya termal kontrol sistemi projesi">
-                <span class="proje-karti__etiket">TÜBİTAK 1512</span>
-              </div>
-              <div class="proje-karti__icerik">
-                <h3>TÜBİTAK Teknogirişim Desteği (1512)</h3>
-                <p>FDM/Grafit Kompozit Batarya Termal Kontrol Sistemi — Fennec Teknoloji kapsamında batarya hücrelerinin ısıl kontrolüne yönelik geliştirilen çalışma.</p>
-                <div class="proje-karti__sonuc">
-                  <div><b>1512</b><span>Teknogirişim</span></div>
-                  <div><b>Fennec</b><span>Teknoloji</span></div>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <div class="col-md-6 gorunur-animasyon" data-delay="1">
-            <article class="proje-karti">
-              <div class="proje-karti__gorsel">
-                <img src="img/case-2.jpg" width="800" height="600" loading="lazy" alt="Bio-Inspired Heat Sink Design araştırma projesi">
-                <span class="proje-karti__etiket">TÜBİTAK 2219</span>
-              </div>
-              <div class="proje-karti__icerik">
-                <h3>TÜBİTAK Araştırma Bursu (2219)</h3>
-                <p>Bio-Inspired Heat Sink Design — Samsun Üniversitesi ve Nottingham Üniversitesi iş birliğiyle yürütülen doğadan ilham alan ısı alıcı tasarımı çalışması.</p>
-                <div class="proje-karti__sonuc">
-                  <div><b>2219</b><span>Araştırma Bursu</span></div>
-                  <div><b>Samsun &amp; Nottingham</b><span>Üniversiteleri</span></div>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== ILETISIM & BULTEN ===================== -->
-    <section class="bolum koyu-bolum cagri-bandi" id="ilet
+</body>
+</html>
