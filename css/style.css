@@ -1275,3 +1275,218 @@ img, svg { max-width: 100%; display: block; }
   transition: transform 0.18s ease-out, box-shadow 0.3s ease;
   transform-style: preserve-3d;
 }
+/* ==========================================================================
+   18. SAYFA AÇILIŞ EKRANI (PRELOADER / SPLASH SCREEN)
+   ========================================================================== */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--bg-body);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.preloader.fade-out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.preloader-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 24px;
+}
+
+.preloader-logo {
+  margin-bottom: 18px;
+  filter: drop-shadow(0 8px 20px rgba(232, 93, 26, 0.22));
+  animation: preloaderFloat 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes preloaderFloat {
+  0% { transform: translateY(0) scale(0.97); }
+  100% { transform: translateY(-6px) scale(1.03); }
+}
+
+.preloader-title {
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--color-primary);
+}
+
+.preloader-title span {
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.preloader-sub {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--text-secondary);
+  margin-top: 6px;
+  margin-bottom: 22px;
+}
+
+.preloader-bar {
+  width: 210px;
+  height: 4px;
+  background: var(--border-color);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.preloader-progress {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #0284c7, #ea580c);
+  border-radius: 999px;
+  animation: loadFill 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes loadFill {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+
+/* ==========================================================================
+   19. PROJELER VE PATENTLER PORTFÖY SEKMELERİ
+   ========================================================================== */
+.cols-1 { grid-template-columns: 1fr; }
+.cols-2 { grid-template-columns: repeat(2, 1fr); }
+
+.portfolio-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.ptab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.ptab-btn:hover {
+  border-color: var(--color-accent);
+  color: var(--text-primary);
+}
+
+.ptab-btn.active {
+  background: var(--color-primary);
+  color: #ffffff;
+  border-color: var(--color-primary);
+}
+
+[data-theme="dark"] .ptab-btn.active {
+  color: #0b1220;
+}
+
+.project-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.project-top-row .project-tag {
+  margin-bottom: 0;
+}
+
+.status-pill {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.status-pill.done {
+  background: rgba(22, 163, 74, 0.12);
+  color: #15803d;
+}
+
+[data-theme="dark"] .status-pill.done {
+  color: #4ade80;
+}
+
+.status-pill.ongoing {
+  background: rgba(2, 132, 199, 0.14);
+  color: #0284c7;
+}
+
+[data-theme="dark"] .status-pill.ongoing {
+  color: #38bdf8;
+}
+
+.patent-group-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.15rem;
+  color: var(--color-primary);
+  margin-bottom: 16px;
+}
+
+.patent-group-title i {
+  color: var(--color-accent);
+}
+
+.patent-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.featured-patent {
+  border-left: 4px solid var(--color-accent);
+}
+
+.patent-no {
+  flex-shrink: 0;
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border-color);
+  color: var(--color-accent);
+}
+
+.patent-card h4 {
+  font-size: 1rem;
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+
+.patent-meta {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .cols-2 { grid-template-columns: 1fr; }
+  .patent-card { flex-direction: column; gap: 10px; }
+}
