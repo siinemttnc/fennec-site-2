@@ -1,0 +1,450 @@
+
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Fennec Teknoloji'nin gelişim yolculuğu.">
+  <title>Zaman Çizelgesi | Fennec Teknoloji</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+
+  <style>
+    .history-hero {
+      background: linear-gradient(120deg, #101d32, #183c60);
+      color: white;
+      padding: 100px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .history-hero::after {
+      content: "";
+      position: absolute;
+      width: 350px;
+      height: 350px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 50%;
+      right: -80px;
+      top: -100px;
+      box-shadow: 0 0 0 35px rgba(255,255,255,.03),
+                  0 0 0 70px rgba(255,255,255,.02);
+    }
+
+    .history-hero .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .history-hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    .history-hero p {
+      max-width: 650px;
+      color: #d0ddeb;
+      font-size: 1.1rem;
+      line-height: 1.8;
+    }
+
+    .history-label {
+      color: #69b5ff;
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+    }
+
+    .history-stats {
+      margin-top: -40px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .history-stat {
+      background: white;
+      padding: 28px 20px;
+      border-radius: 14px;
+      text-align: center;
+      height: 100%;
+      box-shadow: 0 8px 30px rgba(0,0,0,.08);
+      border: 1px solid #edf0f4;
+    }
+
+    .history-stat h3 {
+      color: #1769aa;
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    .history-stat p {
+      color: #657080;
+      margin: 0;
+      font-size: .9rem;
+    }
+
+    .history-section {
+      padding: 90px 0;
+    }
+
+    .history-heading {
+      text-align: center;
+      margin-bottom: 65px;
+    }
+
+    .history-heading h2 {
+      font-size: 2.3rem;
+      font-weight: 800;
+      margin: 12px 0;
+    }
+
+    .history-heading p {
+      color: #748092;
+    }
+
+    .history-timeline {
+      max-width: 850px;
+      margin: auto;
+      position: relative;
+    }
+
+    .history-timeline::before {
+      content: "";
+      position: absolute;
+      left: 115px;
+      top: 15px;
+      bottom: 15px;
+      width: 2px;
+      background: linear-gradient(#1d80c9, #b7d9f5);
+    }
+
+    .history-item {
+      display: grid;
+      grid-template-columns: 90px 50px 1fr;
+      gap: 15px;
+      margin-bottom: 45px;
+      position: relative;
+      align-items: start;
+    }
+
+    .history-year {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #1769aa;
+      padding-top: 17px;
+    }
+
+    .history-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: #e6f3ff;
+      color: #1769aa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      border: 4px solid white;
+      box-shadow: 0 0 0 2px #9bc9ee;
+      position: relative;
+      z-index: 1;
+    }
+
+    .history-card {
+      background: white;
+      padding: 25px;
+      border: 1px solid #e8edf3;
+      border-radius: 14px;
+      box-shadow: 0 5px 20px rgba(0,0,0,.04);
+      transition: .3s;
+    }
+
+    .history-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(0,0,0,.09);
+      border-color: #9bc9ee;
+    }
+
+    .history-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .history-card p {
+      color: #687586;
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    .history-card .history-tag {
+      display: inline-block;
+      background: #eaf4fd;
+      color: #1769aa;
+      padding: 5px 12px;
+      border-radius: 30px;
+      font-size: .75rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .history-bottom {
+      background: linear-gradient(120deg, #101d32, #1b4266);
+      color: white;
+      border-radius: 18px;
+      padding: 50px 35px;
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .history-bottom h2 {
+      font-weight: 800;
+      margin-bottom: 15px;
+    }
+
+    .history-bottom p {
+      color: #d0ddeb;
+      max-width: 650px;
+      margin: auto;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 576px) {
+      .history-hero {
+        padding: 75px 0;
+      }
+
+      .history-section {
+        padding: 65px 0;
+      }
+
+      .history-timeline::before {
+        left: 17px;
+      }
+
+      .history-item {
+        grid-template-columns: 35px 1fr;
+        gap: 15px;
+      }
+
+      .history-year {
+        grid-column: 2;
+        grid-row: 1;
+        padding: 0;
+        font-size: 1.2rem;
+      }
+
+      .history-icon {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+      }
+
+      .history-card {
+        grid-column: 2;
+        padding: 20px;
+      }
+
+      .history-bottom {
+        padding: 35px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="site-header sticky-top">
+  <nav class="navbar navbar-expand-lg navbar-dark container py-3">
+    <a class="navbar-brand fw-bold" href="index.html">
+      FENNEC <span>TEKNOLOJİ</span>
+    </a>
+
+    <button class="navbar-toggler" type="button"
+      data-bs-toggle="collapse" data-bs-target="#anaMenu"
+      aria-controls="anaMenu" aria-expanded="false"
+      aria-label="Menüyü aç/kapat">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="anaMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="index.html#hakkimizda">Hakkımızda</a></li>
+        <li class="nav-item"><a class="nav-link active" href="zaman-cizelgesi.html">Zaman Çizelgesi</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#kabiliyetler">Kabiliyetler</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#teknoloji">Teknoloji</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#projeler">Projeler</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#patentler">Patentler</a></li>
+        <li class="nav-item"><a class="nav-link" href="ekip.html">Ekibimiz</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#isbirlikleri">İşbirlikleri</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#iletisim">İletişim</a></li>
+        <li class="nav-item ms-lg-2"><a class="nav-link language-link" href="index-en.html">EN</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+  <section class="history-hero">
+    <div class="container">
+      <span class="history-label">FENNEC TEKNOLOJİ · TARİHÇEMİZ</span>
+      <h1>Geçmişten<br>Geleceğe</h1>
+      <p>
+        Bilim, mühendislik ve yenilikçi düşünceyle şekillenen
+        gelişim yolculuğumuz. Termal yönetim teknolojilerinde
+        daha iyi çözümler üretmek için çalışıyoruz.
+      </p>
+      <a href="#gelisim" class="btn btn-primary mt-3">
+        Yolculuğumuzu Keşfedin <i class="bi bi-arrow-down ms-2"></i>
+      </a>
+    </div>
+  </section>
+
+  <section class="history-stats">
+    <div class="container">
+      <div class="row g-3">
+        <div class="col-4">
+          <div class="history-stat">
+            <h3>2005</h3>
+            <p>İlk kilometre taşı</p>
+          </div>
+        </div>
+        <div class="col-4">
+          <div class="history-stat">
+            <h3>2018</h3>
+            <p>Firma kuruluşu</p>
+          </div>
+        </div>
+        <div class="col-4">
+          <div class="history-stat">
+            <h3>2020</h3>
+            <p>Gelişim süreci</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="history-section" id="gelisim">
+    <div class="container">
+
+      <div class="history-heading">
+        <span class="history-label">GELİŞİM YOLCULUĞUMUZ</span>
+        <h2>Önemli Kilometre Taşları</h2>
+        <p>Fennec Teknoloji'nin tarihsel gelişiminden önemli aşamalar.</p>
+      </div>
+
+      <div class="history-timeline">
+
+        <article class="history-item">
+          <div class="history-year">2005</div>
+          <div class="history-icon">
+            <i class="bi bi-lightbulb"></i>
+          </div>
+          <div class="history-card">
+            <span class="history-tag">İlk Adım</span>
+            <h3>TFL Ar-Ge Grubu</h3>
+            <p>
+              Fennec Teknoloji'nin mevcut zaman çizelgesinde
+              yer alan başlangıç kilometre taşı.
+            </p>
+          </div>
+        </article>
+
+        <article class="history-item">
+          <div class="history-year">2018</div>
+          <div class="history-icon">
+            <i class="bi bi-building"></i>
+          </div>
+          <div class="history-card">
+            <span class="history-tag">Kuruluş</span>
+            <h3>Fennec Teknoloji Kuruldu</h3>
+            <p>
+              Fennec Teknoloji, TÜBİTAK Teknogirişim desteği
+              kapsamında İTÜ ARI Teknokent Teknoloji Geliştirme
+              Bölgesi'nde kuruldu.
+            </p>
+          </div>
+        </article>
+
+        <article class="history-item">
+          <div class="history-year">2018</div>
+          <div class="history-icon">
+            <i class="bi bi-gear"></i>
+          </div>
+          <div class="history-card">
+            <span class="history-tag">Gelişim</span>
+            <h3>Gelişim Süreci</h3>
+            <p>
+              Eski zaman çizelgesinde bu yıla ait ek bir görsel
+              bulunmaktadır. Olayın açıklaması henüz doğrulanmamıştır.
+            </p>
+          </div>
+        </article>
+
+        <article class="history-item">
+          <div class="history-year">2019</div>
+          <div class="history-icon">
+            <i class="bi bi-cpu"></i>
+          </div>
+          <div class="history-card">
+            <span class="history-tag">Teknoloji</span>
+            <h3>Gelişim Süreci</h3>
+            <p>
+              Eski zaman çizelgesinde 2019 yılına ait görsel
+              bulunmaktadır. Olay başlığı doğrulanmayı beklemektedir.
+            </p>
+          </div>
+        </article>
+
+        <article class="history-item">
+          <div class="history-year">2020</div>
+          <div class="history-icon">
+            <i class="bi bi-rocket-takeoff"></i>
+          </div>
+          <div class="history-card">
+            <span class="history-tag">Ar-Ge</span>
+            <h3>Gelişim Süreci</h3>
+            <p>
+              Eski zaman çizelgesinde 2020 yılına ait görsel
+              bulunmaktadır. Olay başlığı doğrulanmayı beklemektedir.
+            </p>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="history-bottom">
+        <i class="bi bi-thermometer-half fs-1 mb-3 d-block"></i>
+        <h2>Geleceği Birlikte Şekillendiriyoruz</h2>
+        <p>
+          Termal yönetim, batarya teknolojileri ve elektronik
+          soğutma alanlarında yenilikçi çözümler geliştirmeye
+          devam ediyoruz.
+        </p>
+        <a href="index.html#teknoloji" class="btn btn-outline-light mt-4">
+          Teknolojilerimizi İnceleyin
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+    <span>© <span id="yil"></span> Fennec Teknoloji. Tüm hakları saklıdır.</span>
+    <a href="#">Yukarı çık ↑</a>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+
+</body>
+</html>
