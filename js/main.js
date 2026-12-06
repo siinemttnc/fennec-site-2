@@ -425,3 +425,36 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('current-year').textContent = new Date().getFullYear();
 });
+
+/* ========================================================================
+     9. KIZILÖTESİ TERMAL SPOTLIGHT VE 3D TILT KART ETKİLEŞİMİ
+     ======================================================================== */
+  const heroSection = document.getElementById('hero');
+  const irGlow = document.getElementById('ir-cursor-glow');
+  const tiltCard = document.getElementById('hero-tilt-card');
+
+  if (heroSection && irGlow) {
+    heroSection.addEventListener('mousemove', (e) => {
+      const rect = heroSection.getBoundingClientRect();
+      irGlow.style.opacity = '1';
+      irGlow.style.left = `${e.clientX - rect.left}px`;
+      irGlow.style.top = `${e.clientY - rect.top}px`;
+    });
+
+    heroSection.addEventListener('mouseleave', () => {
+      irGlow.style.opacity = '0';
+    });
+  }
+
+  if (tiltCard) {
+    tiltCard.addEventListener('mousemove', (e) => {
+      const rect = tiltCard.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      tiltCard.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`;
+    });
+
+    tiltCard.addEventListener('mouseleave', () => {
+      tiltCard.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg)';
+    });
+  }

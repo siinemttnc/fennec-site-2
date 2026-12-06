@@ -809,3 +809,469 @@ img, svg { max-width: 100%; display: block; }
     height: 230px;
   }
 }
+/* ==========================================================================
+   15. HAREKETLİ, GÖSTERİŞLİ HERO VE LOGO ALANI
+   ========================================================================== */
+.cinematic-hero {
+  position: relative;
+  background: radial-gradient(circle at 10% 20%, rgba(15, 41, 66, 0.95) 0%, rgba(11, 18, 32, 1) 90%);
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.cinematic-hero .hero-title {
+  color: #ffffff !important;
+  font-size: clamp(2.2rem, 5.5vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.glow-text {
+  background: linear-gradient(135deg, var(--color-accent) 0%, #fb923c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 15px rgba(232, 93, 26, 0.35));
+}
+
+.cinematic-hero .hero-subtitle {
+  color: rgba(241, 245, 249, 0.82) !important;
+  font-size: 1.12rem;
+  max-width: 610px;
+}
+
+/* Hareketli Arka Plan Mesh (Parçacık Efekti) */
+.animated-mesh-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+  opacity: 0.45;
+}
+
+.mesh-point {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  background: radial-gradient(circle, rgba(232, 93, 26, 0.12) 0%, rgba(0,0,0,0) 70%);
+  border-radius: 50%;
+  filter: blur(40px);
+  animation: moveRandom 18s infinite linear alternate;
+}
+
+.mesh-point:nth-child(1) { top: 10%; left: 15%; background: radial-gradient(circle, rgba(14,165,233,0.12) 0%, rgba(0,0,0,0) 70%); animation-duration: 24s; }
+.mesh-point:nth-child(2) { top: 60%; left: 75%; animation-duration: 16s; }
+.mesh-point:nth-child(3) { top: 30%; left: 50%; background: radial-gradient(circle, rgba(232, 93, 26, 0.08) 0%, rgba(0,0,0,0) 70%); animation-duration: 22s; }
+.mesh-point:nth-child(4) { top: 80%; left: 20%; animation-duration: 20s; }
+.mesh-point:nth-child(5) { top: 5%; left: 85%; animation-duration: 14s; }
+
+@keyframes moveRandom {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(50px, -50px) scale(1.2); }
+  100% { transform: translate(-30px, 60px) scale(0.9); }
+}
+
+/* Pulsing Badge & Interactive Buttons */
+.pulse-pill {
+  animation: pillPulse 2.5s infinite ease-in-out;
+}
+
+@keyframes pillPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(232, 93, 26, 0.3); }
+  50% { transform: scale(1.02); box-shadow: 0 0 12px 3px rgba(232, 93, 26, 0.1); }
+}
+
+.btn-interactive {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-interactive::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 150%;
+  height: 150%;
+  background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 60%);
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.5s ease-out;
+}
+
+.btn-interactive:hover::after {
+  transform: translate(-50%, -50%) scale(1.2);
+}
+
+.hover-glow:hover {
+  box-shadow: 0 0 20px rgba(14, 165, 233, 0.25);
+  border-color: var(--color-primary);
+  color: var(--color-primary) !important;
+}
+
+/* Hareketli Termal Görsel Kartı */
+.thermal-visual-card {
+  background: rgba(11, 26, 47, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55), 0 0 20px rgba(232, 93, 26, 0.08);
+  backdrop-filter: blur(12px);
+  overflow: hidden;
+}
+
+.interactive-glow:hover {
+  border-color: rgba(232, 93, 26, 0.25);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55), 0 0 30px rgba(232, 93, 26, 0.15);
+}
+
+.circuit-nodes {
+  display: flex;
+  gap: 6px;
+}
+
+.pulse-node {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ef4444;
+  position: relative;
+}
+
+.pulse-node::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 1.5px solid inherit;
+  animation: rippleNode 1.5s infinite ease-out;
+}
+
+.pulse-node.orange { background: #ea580c; }
+.pulse-node.teal { background: #14b8a6; }
+
+@keyframes rippleNode {
+  0% { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+
+/* Canlı Simülasyon ve Isı Hub Efekti */
+.live-simulation-box {
+  position: relative;
+  min-height: 330px;
+  background: linear-gradient(135deg, #091321 0%, #0d1e34 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-end;
+  padding: 24px;
+}
+
+/* Termal Hub (Dinamik Kaynak) */
+.dynamic-heat-hub {
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 54px;
+  height: 54px;
+  background: radial-gradient(circle, #f97316 0%, #ea580c 70%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 30px #ea580c;
+  z-index: 5;
+}
+
+.icon-heat {
+  font-size: 1.3rem;
+  color: #ffffff;
+  animation: heatScale 1s infinite alternate ease-in-out;
+}
+
+@keyframes heatScale {
+  0% { transform: scale(0.9); }
+  100% { transform: scale(1.1); }
+}
+
+.heat-ripple {
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  border: 1px solid rgba(234, 88, 12, 0.4);
+  animation: rippleHeat 3s infinite linear;
+}
+
+.heat-ripple.delay-1 { animation-delay: 1s; }
+.heat-ripple.delay-2 { animation-delay: 2s; }
+
+@keyframes rippleHeat {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(3.2); opacity: 0; }
+}
+
+/* Isı Akış Kanalları & Hareket Eden Partiküller */
+.heat-flow-lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.flow-particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #ea580c;
+  box-shadow: 0 0 6px #f97316;
+}
+
+.flow-particle.p1 { top: 30%; left: 50%; animation: runRight 2.5s infinite linear; }
+.flow-particle.p2 { top: 30%; left: 50%; animation: runLeft 3s infinite linear; }
+.flow-particle.p3 { top: 30%; left: 50%; animation: runDown 2.2s infinite linear; }
+.flow-particle.p4 { top: 30%; left: 50%; animation: runUp 2.8s infinite linear; }
+
+@keyframes runRight { 0% { transform: translate(0,0) scale(1); opacity: 1; } 100% { transform: translate(140px, 30px) scale(0.4); opacity: 0; } }
+@keyframes runLeft { 0% { transform: translate(0,0) scale(1); opacity: 1; } 100% { transform: translate(-140px, -20px) scale(0.4); opacity: 0; } }
+@keyframes runDown { 0% { transform: translate(0,0) scale(1); opacity: 1; } 100% { transform: translate(40px, 110px) scale(0.4); opacity: 0; } }
+@keyframes runUp { 0% { transform: translate(0,0) scale(1); opacity: 1; } 100% { transform: translate(-60px, -90px) scale(0.4); opacity: 0; } }
+
+/* Blurry Veri Kartları */
+.blur-card {
+  background: rgba(11, 26, 47, 0.45) !important;
+  backdrop-filter: blur(8px) !important;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.thermal-metrics-v2 {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: auto;
+  z-index: 4;
+}
+
+.metric-block {
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+}
+
+.metric-block .tag {
+  display: block;
+  font-weight: 700;
+  font-size: 0.72rem;
+  margin-bottom: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.metric-block .tag.orange { color: #f97316; }
+.metric-block .tag.blue { color: #0284c7; }
+
+.thermal-status-overlay {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.status-badge.live {
+  background: #dc2626;
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.08em;
+  animation: pulseFade 1.2s infinite alternate;
+}
+
+@keyframes pulseFade { 0% { opacity: 0.4; } 100% { opacity: 1; } }
+
+.status-gauge {
+  background: rgba(15, 23, 42, 0.75);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.status-gauge span { color: #94a3b8; font-size: 0.65rem; }
+.status-gauge strong { color: #10b981; }
+
+/* ==========================================================================
+   17. POLİGON FENNEC LOGOSU & TERMAL İZOTERM HERO TASARIMI
+   ========================================================================== */
+.fennec-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.fennec-svg-logo {
+  transition: transform 0.35s ease;
+  filter: drop-shadow(0 2px 6px rgba(15, 41, 66, 0.15));
+}
+
+.fennec-brand:hover .fennec-svg-logo {
+  transform: scale(1.06);
+}
+
+.brand-wordmark {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.brand-name {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.32rem;
+  letter-spacing: 0.12em;
+  color: var(--color-primary);
+}
+
+.brand-sub {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--color-accent);
+  margin-top: 2px;
+}
+
+/* Termal İzoterm Arka Planlı Hero */
+.thermal-ir-hero {
+  position: relative;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(232, 93, 26, 0.09) 0%, transparent 45%),
+    radial-gradient(circle at 12% 85%, rgba(14, 165, 233, 0.09) 0%, transparent 50%),
+    linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%) !important;
+  color: var(--text-primary) !important;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-color);
+}
+
+[data-theme="dark"] .thermal-ir-hero {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(249, 115, 22, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 12% 85%, rgba(56, 189, 248, 0.12) 0%, transparent 50%),
+    linear-gradient(180deg, #0b1220 0%, #0f172a 100%) !important;
+}
+
+.thermal-ir-hero .hero-grid {
+  position: relative;
+  z-index: 3;
+}
+
+.thermal-ir-hero .hero-title {
+  color: var(--text-primary) !important;
+  font-size: clamp(2.1rem, 4.6vw, 3.35rem);
+}
+
+.thermal-ir-hero .hero-subtitle {
+  color: var(--text-secondary) !important;
+}
+
+/* Fareyi Takip Eden Kızılötesi Termal Işık */
+.ir-cursor-glow {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232, 93, 26, 0.14) 0%, rgba(14, 165, 233, 0.06) 45%, transparent 70%);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  transition: opacity 0.3s ease;
+  opacity: 0;
+}
+
+/* Hareketli Topografik İzoterm (Sıcaklık Eğrileri) */
+.isotherm-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.55;
+}
+
+.isotherm-bg svg {
+  width: 100%;
+  height: 100%;
+}
+
+.iso-line {
+  fill: none;
+  stroke-width: 1.5;
+  stroke-dasharray: 12 10;
+  animation: isoFlow 22s linear infinite;
+}
+
+.iso-line.line-1 { stroke: rgba(232, 93, 26, 0.25); }
+.iso-line.line-2 { stroke: rgba(14, 165, 233, 0.25); animation-duration: 28s; animation-direction: reverse; }
+.iso-line.line-3 { stroke: rgba(15, 41, 66, 0.16); animation-duration: 34s; }
+
+[data-theme="dark"] .iso-line.line-3 { stroke: rgba(148, 163, 184, 0.16); }
+
+.iso-ring {
+  fill: none;
+  stroke: rgba(232, 93, 26, 0.18);
+  stroke-width: 1.2;
+  transform-origin: 920px 260px;
+  animation: ringBreathe 6s ease-in-out infinite alternate;
+}
+.iso-ring.ring-2 { animation-delay: 1.5s; stroke: rgba(14, 165, 233, 0.16); }
+.iso-ring.ring-3 { animation-delay: 3s; }
+
+@keyframes isoFlow {
+  to { stroke-dashoffset: -440; }
+}
+
+@keyframes ringBreathe {
+  0% { transform: scale(0.95); opacity: 0.4; }
+  100% { transform: scale(1.06); opacity: 0.9; }
+}
+
+/* Üst Rozet + Mini Termal Renk Skalası */
+.hero-eyebrow-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.hero-eyebrow-row .badge-pill {
+  margin-bottom: 0;
+}
+
+.thermal-scale-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+
+.spectrum-gradient {
+  display: inline-block;
+  width: 48px;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0284c7, #14b8a6, #f59e0b, #ea580c);
+}
+
+/* 3D Eğimli Kart Geçişi */
+.tilt-card {
+  transition: transform 0.18s ease-out, box-shadow 0.3s ease;
+  transform-style: preserve-3d;
+}
