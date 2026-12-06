@@ -1,0 +1,20 @@
+FENNEC TEKNOLOJİ - İÇERİK TAMAMLAMA PAKETİ
+
+Bu pakette güncellenen dosyalar:
+- index.html: Türkçe ana sayfa ve tüm içerik bölümleri
+- css/style.css: İçerik öncelikli temel görünüm
+- js/main.js: Mobil menü ve dinamik yıl
+- img/isbirlikleri/: Önceki projedeki işbirliği logoları korunmuştur
+
+KURULUM
+1. Projenin bir yedeğini alın.
+2. ZIP içindeki index.html, css/style.css ve js/main.js dosyalarını kendi projenizde aynı konumlara kopyalayın ve eskilerinin üzerine yazın.
+3. img/isbirlikleri klasörünü silmeyin; logolar bu klasörden çağrılır.
+4. index.html dosyasını tarayıcıda açıp tüm bölümleri kontrol edin.
+
+ÖNEMLİ İÇERİK NOTLARI
+- Zaman çizelgesinde eski sitede 2005 ve 2018 başlıkları okunabiliyor. 2018, 2019 ve 2020 için görsel var ancak açıklamalar metin olarak alınamadığından bunlar açıkça not edildi. Bu yılların gerçek olay başlıkları firma tarafından doğrulanmalı.
+- Ekip bilgileri eski sitede yayımlanan kadroya göre aktarıldı; isim, görev ve unvanların güncelliği yayından önce doğrulanmalı.
+- İşbirlikleri bölümünde eski proje klasöründeki logo dosyaları korunup listelendi. Her kurumla güncel işbirliği durumunu ve logo kullanım iznini doğrulayın.
+- İletişim formu eklenmedi; çünkü çalışan bir form için sunucu/API bağlantısı gerekir. Mevcut e-posta bağlantıları çalışır.
+- index-en.html ve ekip-en.html eski İngilizce sayfalarıdır; bu pakette bilerek değiştirilmemiştir.

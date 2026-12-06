@@ -20,14 +20,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Bootstrap Icons (Sadece İkon Kütüphanesi) -->
+  <!-- Bootstrap Icons -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
   <!-- Özel Stil Dosyası -->
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <!-- Erişilebilirlik: İçeriğe Atla -->
   <a href="#main-content" class="skip-link" data-i18n="skip_link">Ana içeriğe atla</a>
 
   <!-- Üst Navigasyon (Sticky Navbar) -->
@@ -212,7 +211,7 @@
       </div>
     </section>
 
-    <!-- 5. TEKNOLOJİ (SEKMELİ YAPI + PGM ŞEMASI) -->
+    <!-- 5. TEKNOLOJİ (4 SEKME - TÜM GÖRSELLER MODERN VİTRİN KARTI TASARIMINDA) -->
     <section id="teknoloji" class="section">
       <div class="container">
         <div class="section-header reveal">
@@ -220,160 +219,253 @@
           <h2 class="section-title" data-i18n="tech_title">Termal Yönetim Teknolojilerimiz</h2>
         </div>
 
-        <!-- Sekme Butonları -->
+        <!-- 4 Sekme Butonu -->
         <div class="tech-tabs reveal" role="tablist" aria-label="Teknoloji Kategorileri">
           <button type="button" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-liion" id="tab-liion" data-i18n="tab_liion">Li-iyon Batarya</button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-elektronik" id="tab-elektronik" data-i18n="tab_elec">Elektronik Soğutma</button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-fdm" id="tab-fdm" data-i18n="tab_fdm">FDM'li Isı Alıcı (PGM)</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-elektronik" id="tab-elektronik" data-i18n="tab_elec">Elektronik &amp; FDM Isı Alıcı</button>
           <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-biyo" id="tab-biyo" data-i18n="tab_bio">Biyomimetik Isı Alıcı</button>
           <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-hava" id="tab-hava" data-i18n="tab_air">Hava Destekli Soğutma</button>
         </div>
 
-        <!-- Sekme İçerikleri -->
         <div class="tech-panels reveal">
-          <!-- Panel 1: Li-iyon Batarya -->
+
+          <!-- 1. SEKME: LI-İYON BATARYA -->
           <div class="tab-panel active" role="tabpanel" id="panel-liion" aria-labelledby="tab-liion">
             <div class="panel-grid">
               <div class="panel-text">
-                <h3 data-i18n="panel1_title">Li-iyon Batarya Termal Yönetimi</h3>
-                <p data-i18n="panel1_desc">
-                  Yüksek akım altında şarj/deşarj edilen lityum-iyon batarya paketlerinde hücreler arası sıcaklık farkını minimize eden pasif ve hibrit termal kontrol çözümleri geliştiriyoruz.
+                <h3>Li-iyon Batarya</h3>
+                <p class="tech-motto">Optimum performans, optimum çalışma sıcaklıkları.</p>
+                <p>
+                  Lityum-iyon (Li-iyon) bataryalar yüksek enerji yoğunluğu, uzun çevrim ömrü ve hafiflik özellikleriyle elektrikli taşıtlarda, yenilenebilir enerji sistemlerinde, savunma sanayi, uzay-havacılık ve robotik uygulamalarda tercih edilmektedir. Ancak sıcaklık faktörüne bağlı olarak düşük/yüksek sıcaklıklarda performans kaybı, ısıl sürüklenme (runaway) ve uniform olmayan sıcaklık dağılımı gibi problemlerin çözülmesi gerekir.
+                </p>
+                <p>
+                  Fennec Teknoloji tarafından geliştirilen <strong>FDM / Grafit Matris (PGM)</strong> kompozit yapısında; grafit matris ısının hızlı yayılımını sağlarken, Faz Değiştiren Malzeme (FDM) açığa çıkan ısıyı absorbe eder. Li-iyon hücrelerin PGM yapısı içerisine paketlenmesi 4 temel avantaj sağlar:
                 </p>
                 <ul class="feature-list">
-                  <li><i class="bi bi-check2-circle"></i> <span data-i18n="panel1_li1">Hücreler arası homojen sıcaklık dağılımı</span></li>
-                  <li><i class="bi bi-check2-circle"></i> <span data-i18n="panel1_li2">Termal kaçak (thermal runaway) riskinin azaltılması</span></li>
-                  <li><i class="bi bi-check2-circle"></i> <span data-i18n="panel1_li3">Batarya çevrim ömrü ve güvenlik performansının artırılması</span></li>
+                  <li><i class="bi bi-check2-circle"></i> <span>Performans iyileşmesi</span></li>
+                  <li><i class="bi bi-check2-circle"></i> <span>Isıl sürüklenmenin (thermal runaway) önlenmesi</span></li>
+                  <li><i class="bi bi-check2-circle"></i> <span>Çevrim ömrünün arttırılması</span></li>
+                  <li><i class="bi bi-check2-circle"></i> <span>Ortam ısısının absorbe edilmesi</span></li>
                 </ul>
               </div>
-              <div class="panel-diagram-card">
-                <div class="mini-spec">
-                  <span class="spec-label">Çalışma Prensibi</span>
-                  <p>Hücre çevresini saran yüksek ısı kapasiteli arayüz ile ani pik sıcaklıkların sönümlenmesi.</p>
+
+              <!-- Sağ Büyük Vitrin Kartı -->
+              <figure class="showcase-card hero-product-card">
+                <span class="showcase-badge">3D Modül Mimarisi</span>
+                <div class="showcase-img-wrap contain-mode">
+                  <img src="img/teknoloji/li-iyon-batarya.png" alt="PGM Yapısı İçerisine Yerleştirilmiş Li-iyon Batarya Paketi" loading="lazy">
                 </div>
-              </div>
+                <figcaption class="showcase-caption">
+                  <strong>PGM Entegre Batarya Modülü</strong>
+                  <span>Silindirik Li-iyon hücrelerin grafit matris ve FDM bloğu içine yerleşimi</span>
+                </figcaption>
+              </figure>
+            </div>
+
+            <!-- Alt Satır: 2 Geniş Vitrin Kartı -->
+            <div class="showcase-bottom-grid">
+              <figure class="showcase-card">
+                <span class="showcase-badge">Kompozit Yapı</span>
+                <div class="showcase-img-wrap contain-mode">
+                  <img src="img/teknoloji/li-iyon-batarya-2.png" alt="PGM ve Li-iyon Batarya Hücre Yerleşim Şeması" loading="lazy">
+                </div>
+                <figcaption class="showcase-caption">
+                  <strong>PGM Hücre Paketleme Mimarisi</strong>
+                  <span>Isıyı emen FDM ve ısıyı hızla yayan gözenekli grafit matris katmanları</span>
+                </figcaption>
+              </figure>
+
+              <figure class="showcase-card">
+                <span class="showcase-badge">Deneysel Doğrulama</span>
+                <div class="showcase-img-wrap cover-mode">
+                  <img src="img/teknoloji/li-iyon-batarya-3.png" alt="Termal Kamera ve Batarya Laboratuvar Test Düzeneği" loading="lazy">
+                </div>
+                <figcaption class="showcase-caption">
+                  <strong>Laboratuvar Termal Test Düzeneği</strong>
+                  <span>Kızılötesi termal kamera ve çok kanallı veri toplama sistemiyle sıcaklık analizi</span>
+                </figcaption>
+              </figure>
             </div>
           </div>
 
-          <!-- Panel 2: Elektronik Soğutma -->
+          <!-- 2. SEKME: ELEKTRONİK + FAZ DEĞİŞTİREN MADDE (FDM) İLAVELİ ISI ALICI (BİRLEŞİK) -->
           <div class="tab-panel" role="tabpanel" id="panel-elektronik" aria-labelledby="tab-elektronik" hidden>
-            <div class="panel-grid">
-              <div class="panel-text">
-                <h3 data-i18n="panel2_title">Yüksek Güçlü Elektronik Soğutma</h3>
-                <p data-i18n="panel2_desc">
-                  Savunma ve havacılık elektroniğinde dar hacimlerde ortaya çıkan yüksek ısı akılarını yönetmek için düşük termal dirençli soğutma modülleri tasarlıyoruz.
-                </p>
-                <ul class="feature-list">
-                  <li><i class="bi bi-check2-circle"></i> <span data-i18n="panel2_li1">Kesintili (transient) yüksek güç darbelerine karşı termal tamponlama</span></li>
-                  <li><i class="bi bi-check2-circle"></i> <span data-i18n="panel2_li2">Kompakt ve hafif mekanik entegrasyon</span></li>
-                  <li><i class="bi bi-check2-circle"></i> <span data-i18n="panel2_li3">Zorlu çevresel koşullara uygun güvenilir yapı</span></li>
-                </ul>
+            <div class="elec-intro">
+              <h3>Elektronik</h3>
+              <p>
+                Mikroelektronik endüstrisindeki gelişmeler ise, elektronik cihazların daha minyatürize, fonksiyonel ve yüksek performansa sahip olmasına imkan verirken; yüksek güç yoğunlukları devre elemanlarında yüksek sıcaklık artışına sebep olmaktadır. İlgili sıcaklık düzeylerinin belirli limitlerin altında tutulması ve yapı içerisinde homojen bir sıcaklık dağılımının sağlanması, elektronik ekipmanların performansını ve güvenilirliğini kısıtlayan/belirleyen temel unsurlardır.
+              </p>
+              <p>
+                Yüksek çalışma sıcaklıklarına bağlı olarak ortaya çıkabilecek hata mekanizmaları elektronik sistemin paketleme seviyesine göre farklılıklar göstermektedir. Isıl yoğunluğun yüksek olduğu işlemci (seviye 0) ve işlemci paketi (seviye 1) seviyelerindeki sıcaklığa bağlı hata mekanizmaları; elektriksel iletkenlikte azalma (düşük devre hızları), sıcak elektron (hot electron), elektriksel aşırı gerilim, termal gerilme ve devre elemanları bağlantı noktalarının kötüleşmesi şeklindedir.
+              </p>
+              <div class="highlight-callout">
+                <i class="bi bi-cpu"></i>
+                <p><strong>Fennec Teknoloji:</strong> Yüksek çalışma sıcaklıkları kaynaklı hataların giderilmesine/minimize edilmesine yönelik olarak farklı soğutma yöntemleri kullanarak optimizasyon çalışmaları gerçekleştirmektedir.</p>
               </div>
-              <div class="panel-diagram-card">
-                <div class="mini-spec">
-                  <span class="spec-label">Odak Noktası</span>
-                  <p>Yarı iletken ve güç elektroniği bileşenlerinin bağlantı (junction) sıcaklığının güvenli sınırlar içinde tutulması.</p>
+            </div>
+
+            <hr class="section-divider">
+
+            <!-- Alt Kısım: Faz Değiştiren Madde (FDM) – İlaveli Isı Alıcı -->
+            <div class="sub-tech-block">
+              <div class="panel-grid">
+                <div class="panel-text">
+                  <span class="sub-tech-badge">Pasif Termal Depolama</span>
+                  <h4>Faz Değiştiren Madde (FDM) – İlaveli Isı Alıcı</h4>
+                  <p class="tech-motto">Yüksek ısı depolama, hareketli parça yok, sessiz ve hafif.</p>
+                  <p>
+                    Saf Faz Değiştiren Malzemelerin (FDM) düşük ısı iletkenliği sorununu yüksek iletkenliğe sahip gözenekli grafit matris yapısıyla (PGM) birleştirerek yüksek gizli ısı depolama ve hızlı ısı transferini sağlıyoruz.
+                  </p>
+                  <ul class="feature-list">
+                    <li><i class="bi bi-check2-circle"></i> <span>FDM: Katı-sıvı faz geçişi sırasında yüksek gizli ısı emer</span></li>
+                    <li><i class="bi bi-check2-circle"></i> <span>Grafit Matris: Emilen ısıyı tüm hacme hızla yayar</span></li>
+                  </ul>
+                </div>
+
+                <!-- Sağ Büyük Vitrin Kartı -->
+                <figure class="showcase-card hero-product-card">
+                  <span class="showcase-badge">Prototip &amp; Test</span>
+                  <div class="showcase-img-wrap cover-mode">
+                    <img src="img/teknoloji/elektronik-sogutma.png" alt="Faz Değiştiren Madde (FDM) İlaveli Isı Alıcı Test Düzeneği" loading="lazy">
+                  </div>
+                  <figcaption class="showcase-caption">
+                    <strong>FDM – İlaveli Isı Alıcı Düzeneği</strong>
+                    <span>Darbeli güç yükleri altında yüksek gizli ısı emilimi ve pasif sıcaklık dengeleme</span>
+                  </figcaption>
+                </figure>
+              </div>
+
+              <!-- Alt Satır: PGM Çalışma Şeması + Kullanım Alanları -->
+              <div class="showcase-bottom-grid">
+                <div class="showcase-card">
+                  <span class="showcase-badge">Çalışma Prensibi</span>
+                  <div class="showcase-img-wrap contain-mode">
+                    <svg viewBox="0 0 420 230" class="pgm-svg" role="img" aria-label="PGM Çalışma Prensibi Şeması: FDM ısıyı emer, Grafit Matris ısıyı yayar">
+                      <rect x="10" y="10" width="400" height="210" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                      <text x="210" y="36" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="700">PGM (Faz Değiştiren Malzeme + Grafit Matris)</text>
+
+                      <rect x="30" y="65" width="95" height="95" rx="8" fill="rgba(234, 88, 12, 0.14)" stroke="#ea580c" stroke-width="1.5"/>
+                      <text x="77" y="108" text-anchor="middle" fill="#ea580c" font-size="12" font-weight="700">ISI KAYNAĞI</text>
+                      <text x="77" y="126" text-anchor="middle" fill="#475569" font-size="10">Batarya / Çip</text>
+
+                      <line x1="130" y1="112" x2="158" y2="112" stroke="#ea580c" stroke-width="2.5"/>
+                      <polygon points="158,107 168,112 158,117" fill="#ea580c"/>
+
+                      <rect x="172" y="55" width="105" height="115" rx="8" fill="rgba(14, 165, 233, 0.12)" stroke="#0284c7" stroke-width="1.5"/>
+                      <text x="224" y="92" text-anchor="middle" fill="#0284c7" font-size="12" font-weight="700">FDM</text>
+                      <text x="224" y="110" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="600">Isıyı Emer</text>
+                      <text x="224" y="128" text-anchor="middle" fill="#475569" font-size="9.5">(Gizli Isı Depolama)</text>
+                      <text x="224" y="144" text-anchor="middle" fill="#475569" font-size="9.5">Sabit Sıcaklık Tutumu</text>
+
+                      <line x1="281" y1="112" x2="305" y2="112" stroke="#0284c7" stroke-width="2.5"/>
+                      <polygon points="305,107 315,112 305,117" fill="#0284c7"/>
+
+                      <rect x="318" y="55" width="80" height="115" rx="8" fill="rgba(15, 41, 66, 0.08)" stroke="#0f2942" stroke-width="1.5"/>
+                      <text x="358" y="92" text-anchor="middle" fill="#0f2942" font-size="11.5" font-weight="700">GRAFİT</text>
+                      <text x="358" y="110" text-anchor="middle" fill="#ea580c" font-size="11" font-weight="700">Isıyı Yayar</text>
+                      <text x="358" y="128" text-anchor="middle" fill="#475569" font-size="9.5">Yüksek İletkenlik</text>
+                      <text x="358" y="144" text-anchor="middle" fill="#475569" font-size="9.5">Termal Denge</text>
+
+                      <text x="210" y="198" text-anchor="middle" fill="#475569" font-size="10.5">Sonuç: Noktasal aşırı ısınma engellenir, sistem termal kararlılığa ulaşır.</text>
+                    </svg>
+                  </div>
+                  <div class="showcase-caption">
+                    <strong>PGM Isı Transfer Mekanizması</strong>
+                    <span>FDM ile gizli ısı depolama ve grafit matris ile hızlı termal yayılım döngüsü</span>
+                  </div>
+                </div>
+
+                <!-- Kullanım Alanları Kartı -->
+                <div class="usage-areas-box" style="margin-top: 0;">
+                  <h5>Kullanım Alanları</h5>
+                  <ul class="usage-list">
+                    <li>Darbeli yüke maruz kalan elektronik bileşenler / pulsed electronics</li>
+                    <li>Güç elektroniği ve medikal cihazlar</li>
+                    <li>
+                      Kısa süreli enerji depolama / short term-one time use
+                      <small>*Füze sistemlerine ait elektronik bileşenler</small>
+                    </li>
+                    <li>
+                      Uzay/havacılık
+                      <small>*Uzay araçları sürücü kontrol elektroniği (Apollo 15, 16, 17)</small>
+                    </li>
+                    <li>Radar sistemleri ve ikincil soğutucu sistem / secondary coolant</li>
+                    <li>
+                      Otomotiv elektroniği
+                      <small>*Elektronik bileşenlerin yüksek motor ısısından korunması (hot-soak)</small>
+                    </li>
+                    <li>
+                      Sistem kontrol ve dinamiği
+                      <small>*Eyleyici ve kontrolcü güç modülü</small>
+                    </li>
+                  </ul>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Panel 3: FDM'li Isı Alıcı (PGM) + SVG Şema -->
-          <div class="tab-panel" role="tabpanel" id="panel-fdm" aria-labelledby="tab-fdm" hidden>
-            <div class="panel-grid">
-              <div class="panel-text">
-                <h3 data-i18n="panel3_title">Faz Değiştiren Malzeme / Grafit Matris (PGM)</h3>
-                <p data-i18n="panel3_desc">
-                  Saf Faz Değiştiren Malzemelerin (FDM) düşük ısı iletkenliği sorununu yüksek iletkenliğe sahip gözenekli grafit matris yapısıyla çözerek yüksek enerji depolama ve hızlı ısı transferini birleştiriyoruz.
-                </p>
-                <ul class="feature-list">
-                  <li><i class="bi bi-check2-circle"></i> <span data-i18n="panel3_li1">FDM: Katı-sıvı faz geçişi sırasında yüksek gizli ısı emer</span></li>
-                  <li><i class="bi bi-check2-circle"></i> <span data-i18n="panel3_li2">Grafit Matris: Emilen ısıyı tüm hacme hızla yayar ve sızdırmazlık sağlar</span></li>
-                </ul>
-              </div>
-
-              <!-- PGM Çalışma Mantığı Şeması -->
-              <div class="panel-diagram-card">
-                <svg viewBox="0 0 420 230" class="pgm-svg" role="img" aria-label="PGM Çalışma Prensibi Şeması: FDM ısıyı emer, Grafit Matris ısıyı yayar">
-                  <rect x="10" y="10" width="400" height="210" rx="12" fill="var(--bg-surface)" stroke="var(--border-color)" stroke-width="1.5"/>
-                  <text x="210" y="36" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="700">PGM (Faz Değiştiren Malzeme + Grafit Matris)</text>
-
-                  <!-- Isı Kaynağı -->
-                  <rect x="30" y="65" width="95" height="95" rx="8" fill="rgba(234, 88, 12, 0.14)" stroke="#ea580c" stroke-width="1.5"/>
-                  <text x="77" y="108" text-anchor="middle" fill="#ea580c" font-size="12" font-weight="700">ISI KAYNAĞI</text>
-                  <text x="77" y="126" text-anchor="middle" fill="var(--text-secondary)" font-size="10">Batarya / Çip</text>
-
-                  <!-- Ok 1 -->
-                  <line x1="130" y1="112" x2="158" y2="112" stroke="#ea580c" stroke-width="2.5"/>
-                  <polygon points="158,107 168,112 158,117" fill="#ea580c"/>
-
-                  <!-- FDM Kutusu -->
-                  <rect x="172" y="55" width="105" height="115" rx="8" fill="rgba(14, 165, 233, 0.12)" stroke="#0284c7" stroke-width="1.5"/>
-                  <text x="224" y="92" text-anchor="middle" fill="#0284c7" font-size="12" font-weight="700">FDM</text>
-                  <text x="224" y="110" text-anchor="middle" fill="var(--text-primary)" font-size="11" font-weight="600">Isıyı Emer</text>
-                  <text x="224" y="128" text-anchor="middle" fill="var(--text-secondary)" font-size="9.5">(Gizli Isı Depolama)</text>
-                  <text x="224" y="144" text-anchor="middle" fill="var(--text-secondary)" font-size="9.5">Sabit Sıcaklık Tutumu</text>
-
-                  <!-- Ok 2 -->
-                  <line x1="281" y1="112" x2="305" y2="112" stroke="#0284c7" stroke-width="2.5"/>
-                  <polygon points="305,107 315,112 305,117" fill="#0284c7"/>
-
-                  <!-- Grafit Matris Kutusu -->
-                  <rect x="318" y="55" width="80" height="115" rx="8" fill="rgba(15, 23, 42, 0.08)" stroke="var(--color-primary)" stroke-width="1.5"/>
-                  <text x="358" y="92" text-anchor="middle" fill="var(--text-primary)" font-size="11.5" font-weight="700">GRAFİT</text>
-                  <text x="358" y="110" text-anchor="middle" fill="#ea580c" font-size="11" font-weight="700">Isıyı Yayar</text>
-                  <text x="358" y="128" text-anchor="middle" fill="var(--text-secondary)" font-size="9.5">Yüksek İletkenlik</text>
-                  <text x="358" y="144" text-anchor="middle" fill="var(--text-secondary)" font-size="9.5">Termal Denge</text>
-
-                  <!-- Alt Açıklama -->
-                  <text x="210" y="198" text-anchor="middle" fill="var(--text-secondary)" font-size="10.5">Sonuç: Noktasal aşırı ısınma engellenir, sistem termal kararlılığa ulaşır.</text>
-                </svg>
-              </div>
-            </div>
-          </div>
-
-          <!-- Panel 4: Biyomimetik Isı Alıcı -->
+          <!-- 3. SEKME: BİYOMİMETİK ISI ALICI -->
           <div class="tab-panel" role="tabpanel" id="panel-biyo" aria-labelledby="tab-biyo" hidden>
             <div class="panel-grid">
               <div class="panel-text">
-                <h3 data-i18n="panel4_title">Biyomimetik Isı Alıcı Tasarımları</h3>
-                <p data-i18n="panel4_desc">
-                  Doğadaki dallanma ve akış ağlarından ilham alan kanatçık ve kanal geometrileriyle basınç düşümünü artırmadan ısı transfer yüzey alanını ve verimliliğini maksimize ediyoruz.
+                <span class="sub-tech-badge">Topoloji Optimizasyonu</span>
+                <h3>Biyomimetik Isı Alıcı</h3>
+                <p class="tech-motto">Doğadan ilham alan.</p>
+                <p>
+                  Isı alıcı / ısı değiştirici tasarımı, doğadaki ısı ve kütle transferi olaylarının mühendislik sistemlerine adapte edilmeye çalışıldığı temel araştırma alanlarımızdan birisidir.
                 </p>
                 <ul class="feature-list">
-                  <li><i class="bi bi-check2-circle"></i> <span data-i18n="panel4_li1">Geleneksel düz kanatçıklara kıyasla daha yüksek ısı atım kapasitesi</span></li>
-                  <li><i class="bi bi-check2-circle"></i> <span data-i18n="panel4_li2">Ağırlık ve hacim kısıtı olan platformlar için optimize edilmiş yapı</span></li>
+                  <li><i class="bi bi-check2-circle"></i> <span>Doğal yüzey ve dallanma yapılarından ilham alan geometriler</span></li>
+                  <li><i class="bi bi-check2-circle"></i> <span>Düşük basınç kaybı ile yüksek ısı transfer verimliliği</span></li>
+                  <li><i class="bi bi-check2-circle"></i> <span>Ağırlık ve hacim kısıtlı sistemler için yüksek yüzey yoğunluğu</span></li>
                 </ul>
               </div>
-              <div class="panel-diagram-card">
-                <div class="mini-spec">
-                  <span class="spec-label">Mühendislik Yaklaşımı</span>
-                  <p>Doğal ısı dağılım topolojilerinin akışkanlar mekaniği ve termodinamik optimizasyonu ile üretime uyarlanması.</p>
+
+              <!-- Sağ Büyük Vitrin Kartı -->
+              <figure class="showcase-card hero-product-card">
+                <span class="showcase-badge">Biyomimetik Tasarım</span>
+                <div class="showcase-img-wrap contain-mode">
+                  <img src="img/teknoloji/fdm-isi-alici.png" alt="Doğadan İlham Alan Biyomimetik Isı Alıcı Tasarımı" loading="lazy">
                 </div>
-              </div>
+                <figcaption class="showcase-caption">
+                  <strong>Doğadan İlham Alan Isı Transfer Yüzeyleri</strong>
+                  <span>Doğadaki ısı ve kütle transferi mekanizmalarının mühendislik çözümlerine uyarlanması</span>
+                </figcaption>
+              </figure>
             </div>
           </div>
 
-          <!-- Panel 5: Hava Destekli Soğutma -->
+          <!-- 4. SEKME: HAVA DESTEKLİ SOĞUTMA -->
           <div class="tab-panel" role="tabpanel" id="panel-hava" aria-labelledby="tab-hava" hidden>
             <div class="panel-grid">
               <div class="panel-text">
-                <h3 data-i18n="panel5_title">Hava Destekli Hibrit Soğutma</h3>
-                <p data-i18n="panel5_desc">
-                  Pasif termal depolama çözümlerini kontrollü hava akışı ile birleştirerek hem pik yüklerde yüksek emilim hem de sürekli çalışmada hızlı rejenerasyon sağlıyoruz.
+                <span class="sub-tech-badge">Aktif / Hibrit Soğutma</span>
+                <h3>Hava Destekli Soğutma</h3>
+                <p class="tech-motto">Düşük maliyet.</p>
+                <p>
+                  Düşük güç üretimine sahip elektronik bileşenlerin termal kontrolünde tercih edilmektedir. Farklı soğutma stratejilerine yönelik çalışmalarımız devam etmektedir.
                 </p>
                 <ul class="feature-list">
-                  <li><i class="bi bi-check2-circle"></i> <span data-i18n="panel5_li1">Düşük fan enerjisi tüketimi ile yüksek soğutma performansı</span></li>
-                  <li><i class="bi bi-check2-circle"></i> <span data-i18n="panel5_li2">Modüler kanal tasarımı sayesinde kolay bakım ve entegrasyon</span></li>
+                  <li><i class="bi bi-check2-circle"></i> <span>Düşük maliyetli ve güvenilir soğutma mimarisi</span></li>
+                  <li><i class="bi bi-check2-circle"></i> <span>Kanal geometrisi ve hava akışı optimizasyonu</span></li>
+                  <li><i class="bi bi-check2-circle"></i> <span>Düşük enerji tüketimiyle kararlı çalışma sıcaklığı</span></li>
                 </ul>
               </div>
-              <div class="panel-diagram-card">
-                <div class="mini-spec">
-                  <span class="spec-label">Hibrit Avantaj</span>
-                  <p>FDM'nin katılaşma süresini kısaltarak ardışık yüksek güç çevrimlerine hazır hale getirme.</p>
+
+              <!-- Sağ Büyük Vitrin Kartı -->
+              <figure class="showcase-card hero-product-card">
+                <span class="showcase-badge">Deneysel Altyapı</span>
+                <div class="showcase-img-wrap cover-mode">
+                  <img src="img/teknoloji/hava-destekli-sogutma.png" alt="Hava Destekli Soğutma Deney Kanalı" loading="lazy">
                 </div>
-              </div>
+                <figcaption class="showcase-caption">
+                  <strong>Hava Destekli Soğutma Test Kanalı</strong>
+                  <span>Kontrollü hava akışı altında kanal geometrisi ve ısı transferi optimizasyon testleri</span>
+                </figcaption>
+              </figure>
             </div>
           </div>
+
         </div>
       </div>
     </section>
@@ -594,7 +686,6 @@
         </div>
 
         <div class="contact-grid">
-          <!-- Sol: İletişim Bilgileri ve Harita -->
           <div class="contact-info reveal">
             <div class="info-item">
               <div class="card-icon"><i class="bi bi-geo-alt"></i></div>
@@ -630,7 +721,6 @@
             </div>
           </div>
 
-          <!-- Sağ: Çalışan İletişim Formu -->
           <form class="card contact-form reveal" id="contact-form" novalidate>
             <div class="form-group">
               <label for="contact-name" data-i18n="form_name">Ad Soyad *</label>
@@ -737,6 +827,6 @@
     </div>
   </aside>
 
- <script src="js/main.js" defer></script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>
