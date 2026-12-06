@@ -607,48 +607,127 @@
       </div>
     </section>
 
-    <!-- 6. UYGULAMA ALANLARI -->
+    <!-- 6. UYGULAMA ALANLARI (MODERN-KLASİK BENTO TASARIMI & ÖZEL SVG İKONLAR) -->
     <section id="uygulama-alanlari" class="section section-alt">
       <div class="container">
         <div class="section-header reveal">
           <span class="section-eyebrow" data-i18n="app_eyebrow">Sektörel Çözümler</span>
           <h2 class="section-title" data-i18n="app_title">Uygulama Alanları</h2>
+          <p class="section-desc">Yüksek ısı yoğunluğu ve güvenilirlik gerektiren kritik mühendislik sektörlerine özel termal mimariler.</p>
         </div>
 
-        <div class="cards-grid cols-5">
-          <article class="card app-card reveal">
-            <div class="card-icon"><i class="bi bi-ev-front"></i></div>
+        <div class="sector-bento-grid">
+          <!-- Kart 1: Elektrikli Araçlar (Geniş Üst Sol Kart) -->
+          <article class="sector-card featured-sector reveal">
+            <div class="sector-card-header">
+              <div class="sector-svg-badge">
+                <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="22" height="12" rx="3" fill="rgba(232,93,26,0.14)"/>
+                  <path d="M25 15h3a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-3"/>
+                  <path d="M14 14l-2.5 3.5H15L12.5 21" stroke="#ea580c" stroke-width="2"/>
+                  <path d="M7 8h10" opacity="0.5"/>
+                </svg>
+              </div>
+              <span class="sector-code">SEC // 01</span>
+            </div>
             <h3 data-i18n="app1_title">Elektrikli Araçlar</h3>
-            <p data-i18n="app1_desc">Batarya paketleri ve güç elektroniği için pasif/hibrit termal dengeleme çözümleri.</p>
+            <p data-i18n="app1_desc">Batarya paketleri ve güç elektroniği için pasif/hibrit termal dengeleme çözümleri; hızlı şarjda hücreler arası sıcaklık eşitliği ve ısıl kaçak koruması.</p>
+            <div class="sector-tags">
+              <span>Batarya Paketleri</span>
+              <span>Hızlı Şarj Termal Kontrol</span>
+            </div>
+            <i class="bi bi-ev-front sector-bg-watermark" aria-hidden="true"></i>
           </article>
 
-          <article class="card app-card reveal">
-            <div class="card-icon"><i class="bi bi-robot"></i></div>
-            <h3 data-i18n="app2_title">Robotik</h3>
-            <p data-i18n="app2_desc">Otonom sistemler ve yüksek torklu eyleyiciler için kompakt ısı yönetimi.</p>
-          </article>
-
-          <article class="card app-card reveal">
-            <div class="card-icon"><i class="bi bi-rocket-takeoff"></i></div>
+          <!-- Kart 2: Uzay - Havacılık (Geniş Üst Sağ Kart) -->
+          <article class="sector-card featured-sector reveal">
+            <div class="sector-card-header">
+              <div class="sector-svg-badge">
+                <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 4c4.5 3.5 7 9.5 7 15H9c0-5.5 2.5-11.5 7-15Z" fill="rgba(14,165,233,0.15)"/>
+                  <circle cx="16" cy="13" r="2.2" stroke="#ea580c"/>
+                  <path d="M9 17l-4 4v3h5M23 17l4 4v3h-5"/>
+                  <path d="M13 23c1 2.5 2 4 3 5 1-1 2-2.5 3-5" stroke="#ea580c"/>
+                </svg>
+              </div>
+              <span class="sector-code">SEC // 02</span>
+            </div>
             <h3 data-i18n="app3_title">Uzay - Havacılık</h3>
-            <p data-i18n="app3_desc">Hafif, güvenilir ve zorlu irtifa/vakum koşullarına uyumlu termal kontrol birimleri.</p>
+            <p data-i18n="app3_desc">Hafif, güvenilir ve zorlu irtifa/vakum koşullarına uyumlu termal kontrol birimleri; hareketli parça gerektirmeyen yüksek enerjili pasif soğutma.</p>
+            <div class="sector-tags">
+              <span>Aviyonik Sistemler</span>
+              <span>Vakum &amp; İrtifa Uyumu</span>
+            </div>
+            <i class="bi bi-rocket-takeoff sector-bg-watermark" aria-hidden="true"></i>
           </article>
 
-          <article class="card app-card reveal">
-            <div class="card-icon"><i class="bi bi-shield-check"></i></div>
+          <!-- Kart 3: Savunma -->
+          <article class="sector-card reveal">
+            <div class="sector-card-header">
+              <div class="sector-svg-badge">
+                <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 4l10 4v7c0 6.5-4.3 11.4-10 13-5.7-1.6-10-6.5-10-13V8l10-4Z" fill="rgba(232,93,26,0.14)"/>
+                  <circle cx="16" cy="15" r="4" stroke="#ea580c"/>
+                  <path d="M16 9v2M16 19v2M10 15h2M20 15h2"/>
+                </svg>
+              </div>
+              <span class="sector-code">SEC // 03</span>
+            </div>
             <h3 data-i18n="app4_title">Savunma</h3>
-            <p data-i18n="app4_desc">Radar, elektro-optik ve görev bilgisayarları için yüksek ısı akısı yönetimi.</p>
+            <p data-i18n="app4_desc">Radar, elektro-optik ve görev bilgisayarları için yüksek ısı akısı ve darbeli güç yükü yönetimi.</p>
+            <div class="sector-tags">
+              <span>Radar &amp; EO</span>
+              <span>Darbeli Yük (Pulsed)</span>
+            </div>
+            <i class="bi bi-shield-check sector-bg-watermark" aria-hidden="true"></i>
           </article>
 
-          <article class="card app-card reveal">
-            <div class="card-icon"><i class="bi bi-lightning-charge"></i></div>
+          <!-- Kart 4: Robotik -->
+          <article class="sector-card reveal">
+            <div class="sector-card-header">
+              <div class="sector-svg-badge">
+                <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="6" y="24" width="20" height="4" rx="2" fill="rgba(14,165,233,0.15)"/>
+                  <path d="M11 24l3-9 7-5"/>
+                  <circle cx="14" cy="15" r="2.5" fill="#fff" stroke="#ea580c"/>
+                  <circle cx="21" cy="10" r="2.2" fill="#fff" stroke="currentColor"/>
+                  <path d="M23 8l3-2M23 12l3 2"/>
+                </svg>
+              </div>
+              <span class="sector-code">SEC // 04</span>
+            </div>
+            <h3 data-i18n="app2_title">Robotik</h3>
+            <p data-i18n="app2_desc">Otonom sistemler ve yüksek torklu eyleyiciler için kompakt, sessiz ve hafif ısı yönetimi.</p>
+            <div class="sector-tags">
+              <span>Eyleyici Modülleri</span>
+              <span>Otonom Platformlar</span>
+            </div>
+            <i class="bi bi-robot sector-bg-watermark" aria-hidden="true"></i>
+          </article>
+
+          <!-- Kart 5: Temiz Enerji -->
+          <article class="sector-card reveal">
+            <div class="sector-card-header">
+              <div class="sector-svg-badge">
+                <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="16" cy="16" r="10" fill="rgba(232,93,26,0.12)"/>
+                  <path d="M17 9l-5 8h5l-1 6 5-8h-5l1-6Z" fill="rgba(232,93,26,0.25)" stroke="#ea580c"/>
+                </svg>
+              </div>
+              <span class="sector-code">SEC // 05</span>
+            </div>
             <h3 data-i18n="app5_title">Temiz Enerji</h3>
-            <p data-i18n="app5_desc">Enerji depolama sistemleri (ESS) ve invertörler için verimlilik artırıcı soğutma.</p>
+            <p data-i18n="app5_desc">Enerji depolama sistemleri (ESS) ve güç invertörleri için verimlilik artırıcı termal depolama.</p>
+            <div class="sector-tags">
+              <span>ESS Depolama</span>
+              <span>Güç İnvertörleri</span>
+            </div>
+            <i class="bi bi-lightning-charge sector-bg-watermark" aria-hidden="true"></i>
           </article>
         </div>
       </div>
     </section>
-
+    
    <!-- 7. PROJELER VE PATENTLER (3 SEKMELİ PORTFÖY) -->
     <section id="projeler" class="section">
       <div class="container">

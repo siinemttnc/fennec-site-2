@@ -1655,3 +1655,164 @@ img, svg { max-width: 100%; display: block; }
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   21. UYGULAMA ALANLARI (MODERN-KLASİK BENTO & DUOTONE İKON TASARIMI)
+   ========================================================================== */
+.sector-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 24px;
+}
+
+/* Üstteki 2 amiral sektör kartı yarı yarıya geniş (3 + 3 kolon) */
+.sector-card.featured-sector {
+  grid-column: span 3;
+}
+
+/* Alttaki 3 sektör kartı üçte bir genişlikte (2 + 2 + 2 kolon) */
+.sector-card:not(.featured-sector) {
+  grid-column: span 2;
+}
+
+.sector-card {
+  position: relative;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.sector-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 24px;
+  right: 24px;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.sector-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(232, 93, 26, 0.45);
+}
+
+.sector-card:hover::after {
+  opacity: 1;
+}
+
+.sector-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.sector-svg-badge {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border-color);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.sector-card:hover .sector-svg-badge {
+  transform: scale(1.06);
+  border-color: var(--color-accent);
+  background: rgba(232, 93, 26, 0.06);
+}
+
+.sector-code {
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-secondary);
+  opacity: 0.7;
+}
+
+.sector-card h3 {
+  font-size: 1.22rem;
+  margin-bottom: 10px;
+}
+
+.sector-card p {
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 22px;
+  flex-grow: 1;
+  position: relative;
+  z-index: 1;
+}
+
+.sector-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  position: relative;
+  z-index: 1;
+}
+
+.sector-tags span {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg-alt);
+  border: 1px solid var(--border-color);
+  padding: 4px 11px;
+  border-radius: 999px;
+}
+
+/* Sağ alt köşede büyük filigran ikon */
+.sector-bg-watermark {
+  position: absolute;
+  right: -10px;
+  bottom: -16px;
+  font-size: 5.5rem;
+  color: var(--color-primary);
+  opacity: 0.035;
+  pointer-events: none;
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+.sector-card:hover .sector-bg-watermark {
+  transform: scale(1.08) rotate(-6deg);
+  opacity: 0.065;
+}
+
+@media (max-width: 1024px) {
+  .sector-card.featured-sector,
+  .sector-card:not(.featured-sector) {
+    grid-column: span 3;
+  }
+  .sector-card:last-child {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 640px) {
+  .sector-bento-grid {
+    grid-template-columns: 1fr;
+  }
+  .sector-card.featured-sector,
+  .sector-card:not(.featured-sector),
+  .sector-card:last-child {
+    grid-column: span 1;
+  }
+}
