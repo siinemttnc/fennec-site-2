@@ -1816,3 +1816,649 @@ img, svg { max-width: 100%; display: block; }
     grid-column: span 1;
   }
 }
+
+/* ==========================================================================
+   23. MODERN ZİKZAK ZAMAN ÇİZELGESİ (MERKEZİ TERMAL EKSEN)
+   ========================================================================== */
+.modern-timeline {
+  position: relative;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 16px 0;
+}
+
+/* Ortadaki dikey soğuk-sıcak termal omurga çizgisi */
+.modern-timeline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 3px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #0284c7 0%, #38bdf8 35%, #f59e0b 70%, #ea580c 100%);
+  border-radius: 999px;
+  opacity: 0.35;
+}
+
+.mt-row {
+  position: relative;
+  width: 50%;
+  padding: 12px 42px;
+  margin-bottom: 24px;
+}
+
+.mt-row.left {
+  left: 0;
+}
+
+.mt-row.right {
+  left: 50%;
+}
+
+/* Merkez çizgisi üzerindeki yuvarlak ikon düğümleri */
+.mt-node {
+  position: absolute;
+  top: 34px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--bg-surface);
+  border: 2.5px solid var(--color-accent);
+  color: var(--color-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  box-shadow: 0 0 0 6px var(--bg-alt), var(--shadow-sm);
+  z-index: 2;
+  transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+.mt-row.left .mt-node {
+  right: -22px;
+}
+
+.mt-row.right .mt-node {
+  left: -22px;
+}
+
+.mt-row:hover .mt-node {
+  transform: scale(1.12);
+  background: var(--color-accent);
+  color: #ffffff;
+}
+
+.mt-node.pulse-era {
+  background: var(--color-accent);
+  color: #ffffff;
+  box-shadow: 0 0 0 6px var(--bg-alt), 0 0 20px rgba(232, 93, 26, 0.45);
+}
+
+/* Zaman Çizelgesi Kartları */
+.mt-card {
+  position: relative;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 26px 28px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.mt-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(232, 93, 26, 0.45);
+}
+
+.mt-card.current-card {
+  border: 1.5px solid rgba(232, 93, 26, 0.45);
+  background: linear-gradient(135deg, var(--bg-surface) 0%, rgba(232, 93, 26, 0.04) 100%);
+}
+
+/* Karttan merkez düğüme uzanan yatay bağlantı oku */
+.mt-card::before {
+  content: '';
+  position: absolute;
+  top: 42px;
+  width: 14px;
+  height: 14px;
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-color);
+  border-right: 1px solid var(--border-color);
+  transform: rotate(45deg);
+}
+
+.mt-row.left .mt-card::before {
+  right: -8px;
+}
+
+.mt-row.right .mt-card::before {
+  left: -8px;
+  transform: rotate(-135deg);
+}
+
+.mt-watermark {
+  position: absolute;
+  right: 16px;
+  bottom: 4px;
+  font-family: var(--font-heading);
+  font-size: 3.6rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--color-primary);
+  opacity: 0.045;
+  pointer-events: none;
+}
+
+.mt-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.mt-year-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 800;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(232, 93, 26, 0.12);
+  color: var(--color-accent);
+}
+
+.mt-year-pill.active {
+  background: var(--color-accent);
+  color: #ffffff;
+}
+
+.live-dot-white {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffffff;
+  animation: pulseFade 1s infinite alternate;
+}
+
+.mt-loc-tag {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.mt-loc-tag i {
+  color: var(--color-primary);
+}
+
+.mt-card h3 {
+  font-size: 1.12rem;
+  margin-bottom: 10px;
+  line-height: 1.35;
+}
+
+.mt-card p {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.mt-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  position: relative;
+  z-index: 1;
+}
+
+.mt-tags span {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  background: var(--bg-alt);
+  border: 1px solid var(--border-color);
+  padding: 3px 10px;
+  border-radius: 6px;
+}
+
+/* Tablet ve Mobil Görünüm (Sol Eksenli Tek Sütun) */
+@media (max-width: 860px) {
+  .modern-timeline::before {
+    left: 22px;
+    transform: none;
+  }
+  .mt-row,
+  .mt-row.left,
+  .mt-row.right {
+    width: 100%;
+    left: 0;
+    padding: 10px 0 10px 58px;
+  }
+  .mt-row.left .mt-node,
+  .mt-row.right .mt-node {
+    left: 0;
+    right: auto;
+  }
+  .mt-row.left .mt-card::before,
+  .mt-row.right .mt-card::before {
+    left: -8px;
+    right: auto;
+    transform: rotate(-135deg);
+  }
+}
+
+/* ==========================================================================
+   24. ÖZEL EKİP SAYFASI (ekip.html) TASARIMI
+   ========================================================================== */
+.team-page-hero {
+  position: relative;
+  padding: 64px 0 72px;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(232, 93, 26, 0.1) 0%, transparent 45%),
+    radial-gradient(circle at 15% 85%, rgba(14, 165, 233, 0.1) 0%, transparent 50%),
+    var(--bg-alt);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.back-home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+  transition: color var(--transition);
+}
+
+.back-home-link:hover {
+  color: var(--color-accent);
+}
+
+.team-hero-content {
+  max-width: 760px;
+}
+
+.team-hero-content h1 {
+  font-size: clamp(2rem, 4vw, 2.85rem);
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+.team-hero-content p {
+  font-size: 1.08rem;
+  color: var(--text-secondary);
+}
+
+/* Liderlik / Kurucu Kartları (2 Geniş Kart) */
+.leadership-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+
+.leader-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.leader-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(232, 93, 26, 0.45);
+}
+
+.leader-card-banner {
+  height: 84px;
+  background: linear-gradient(135deg, #0f2942 0%, #1e4e79 65%, #ea580c 100%);
+}
+
+.leader-card-banner.alt {
+  background: linear-gradient(135deg, #0f2942 0%, #0284c7 65%, #f97316 100%);
+}
+
+.leader-body {
+  padding: 0 28px 28px;
+}
+
+.leader-avatar-wrap {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-top: -42px;
+  margin-bottom: 18px;
+}
+
+.leader-avatar {
+  width: 84px;
+  height: 84px;
+  border-radius: 20px;
+  background: var(--bg-surface);
+  border: 4px solid var(--bg-surface);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  color: var(--color-primary);
+  overflow: hidden;
+}
+
+.leader-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.leader-status-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(232, 93, 26, 0.12);
+  color: var(--color-accent);
+}
+
+.leader-info h3 {
+  font-size: 1.25rem;
+  margin-bottom: 4px;
+}
+
+.leader-title {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  margin-bottom: 14px;
+}
+
+.leader-info p {
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+  margin-bottom: 18px;
+}
+
+.skill-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.skill-chips span {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  background: var(--bg-alt);
+  border: 1px solid var(--border-color);
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.member-socials {
+  display: flex;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-color);
+}
+
+.member-socials a {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+}
+
+.member-socials a:hover {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #ffffff;
+}
+
+/* AR-GE & Mühendislik Kadrosu (3 Sütun) */
+.engineer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.eng-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.eng-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-accent);
+}
+
+.eng-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.eng-avatar {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  background: rgba(232, 93, 26, 0.1);
+  color: var(--color-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.45rem;
+}
+
+.eng-socials a {
+  color: var(--text-secondary);
+  font-size: 1.15rem;
+  transition: color var(--transition);
+}
+
+.eng-socials a:hover {
+  color: var(--color-accent);
+}
+
+.eng-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 4px;
+}
+
+.eng-role {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  margin-bottom: 12px;
+}
+
+.eng-card p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: 18px;
+  flex-grow: 1;
+}
+
+.eng-card .skill-chips {
+  margin-bottom: 0;
+}
+
+/* Alt İşbirliği Banner'ı */
+.team-cta-banner {
+  margin-top: 48px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--color-accent);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.team-cta-banner h3 {
+  font-size: 1.22rem;
+  margin-bottom: 6px;
+}
+
+.team-cta-banner p {
+  color: var(--text-secondary);
+  font-size: 0.94rem;
+}
+
+@media (max-width: 900px) {
+  .leadership-grid,
+  .engineer-grid {
+    grid-template-columns: 1fr;
+  }
+  .team-cta-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+/* ==========================================================================
+   25. EKİP SAYFASI PROFİL FOTOĞRAFLARI VE AKADEMİK KART DÜZENİ
+   ========================================================================== */
+.founder-featured {
+  max-width: 760px;
+}
+
+.academic-affil {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.95rem;
+  color: var(--text-primary) !important;
+  background: var(--bg-alt);
+  border: 1px solid var(--border-color);
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 18px;
+}
+
+.academic-affil i {
+  color: var(--color-accent);
+  font-size: 1.15rem;
+  margin-top: 2px;
+}
+
+.team-members-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.member-photo-box {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: var(--bg-alt);
+  border: 2.5px solid var(--color-accent);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.member-photo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar-initials {
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.5rem;
+  color: #ffffff;
+  background: linear-gradient(135deg, #0f2942, #ea580c);
+}
+
+.avatar-initials.sm {
+  font-size: 1.25rem;
+}
+
+.role-pill {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(232, 93, 26, 0.12);
+  color: var(--color-accent);
+}
+
+.role-pill.advisor {
+  background: rgba(2, 132, 199, 0.12);
+  color: #0284c7;
+}
+
+[data-theme="dark"] .role-pill.advisor {
+  color: #38bdf8;
+}
+
+.member-affiliation {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border-color);
+  margin-bottom: 16px;
+  flex-grow: 1;
+}
+
+.member-affiliation strong {
+  color: var(--text-primary);
+}
+
+.advisor-card {
+  border-top: 3px solid #0284c7;
+}
+
+@media (max-width: 768px) {
+  .team-members-grid {
+    grid-template-columns: 1fr;
+  }
+}
