@@ -1,13 +1,13 @@
 document.addEventListener('DOMContentLoaded', () => {
   /* ========================================================================
-     1. SAYFA AÇILIŞ EKRANI (PRELOADER)
+     1. SAYFA AÇILIŞ EKRANI (PRELOADER - HIZLANDIRILMIŞ)
      ======================================================================== */
   const preloader = document.getElementById('preloader');
   if (preloader) {
     setTimeout(() => {
       preloader.classList.add('fade-out');
-      setTimeout(() => preloader.remove(), 650);
-    }, 1500);
+      setTimeout(() => preloader.remove(), 350);
+    }, 800);
   }
 
   /* ========================================================================
@@ -47,7 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
       nav_technology: 'Teknoloji',
       nav_applications: 'Uygulama Alanları',
       nav_projects: 'Projeler',
-      nav_timeline: 'Tarihçe',
+      nav_timeline: 'Zaman Çizelgesi',
       nav_team: 'Ekip',
       nav_contact: 'İletişim',
       hero_badge: 'Samsun Teknopark • AR-GE & Mühendislik',
@@ -153,7 +153,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ========================================================================
-     4. MOBİL MENÜ & AKTİF MENÜ & SAYFA ÜSTÜNE DÖN
+     4. MOBİL MENÜ & SAYFA ÜSTÜNE DÖN
      ======================================================================== */
   const mobileMenuBtn = document.getElementById('mobile-menu-btn');
   const mainNav = document.getElementById('main-nav');
@@ -201,7 +201,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const animateCounter = (el) => {
     const target = Number(el.getAttribute('data-target'));
     const noPlus = el.hasAttribute('data-no-plus');
-    const duration = 1300;
+    const duration = 1200;
     const startVal = target > 100 ? target - 18 : 0;
     const startTime = performance.now();
 
@@ -253,7 +253,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ========================================================================
-     7. PROJELER VE PATENTLER SEKMELERİ (DÜZELTİLDİ)
+     7. PROJELER VE PATENTLER SEKMELERİ
      ======================================================================== */
   const ptabBtns = document.querySelectorAll('.ptab-btn');
   const ptabPanels = document.querySelectorAll('.ptab-panel');
@@ -314,7 +314,71 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ========================================================================
-     9. FORM DOĞRULAMA, KVKK MODALI VE ÇEREZ BİLDİRİMİ
+     9. BÖLÜM & SAYFA GEÇİŞ YÜKLENME EKRANI (HIZLI & AKICI)
+     ======================================================================== */
+  const sectionLoader = document.getElementById('section-loader');
+  const loaderLabel = document.getElementById('loader-target-label');
+
+  const triggerSectionLoader = (labelText, callback) => {
+    if (!sectionLoader) {
+      if (callback) callback();
+      return;
+    }
+    if (loaderLabel) loaderLabel.textContent = labelText || 'Yükleniyor...';
+
+    const fill = sectionLoader.querySelector('.loader-fill');
+    if (fill) {
+      fill.style.animation = 'none';
+      void fill.offsetWidth;
+      fill.style.animation = '';
+    }
+
+    sectionLoader.classList.add('active');
+
+    setTimeout(() => {
+      if (callback) callback();
+      setTimeout(() => {
+        sectionLoader.classList.remove('active');
+      }, 140);
+    }, 220);
+  };
+
+  document.querySelectorAll('a[href^="#"], a[href="ekip.html"], a[href="index.html"]').forEach((anchor) => {
+    anchor.addEventListener('click', (e) => {
+      const href = anchor.getAttribute('href');
+      if (!href || href === '#') return;
+
+      const label = anchor.textContent.trim() || 'Fennec Teknoloji';
+
+      if (href.startsWith('#')) {
+        const targetEl = document.querySelector(href);
+        if (targetEl) {
+          e.preventDefault();
+          triggerSectionLoader(label, () => {
+            targetEl.scrollIntoView({ behavior: 'instant' });
+          });
+        }
+      } else if (href === 'ekip.html' || href === 'index.html') {
+        e.preventDefault();
+        triggerSectionLoader(label, () => {
+          window.location.href = href;
+        });
+      }
+    });
+  });
+
+  const sectionLineObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('section-entered');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.section').forEach((sec) => sectionLineObserver.observe(sec));
+
+  /* ========================================================================
+     10. FORM DOĞRULAMA, KVKK MODALI VE ÇEREZ BİLDİRİMİ
      ======================================================================== */
   const contactForm = document.getElementById('contact-form');
   const contactFeedback = document.getElementById('contact-feedback');
