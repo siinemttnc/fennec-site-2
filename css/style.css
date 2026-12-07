@@ -1109,38 +1109,23 @@ img, svg { max-width: 100%; display: block; }
 .fennec-brand {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
 }
 
-.fennec-svg-logo {
+.fennec-brand .brand-logo {
+  height: 54px;
+  width: auto;
+  border-radius: 3px;
   transition: transform 0.35s ease;
-  filter: drop-shadow(0 2px 6px rgba(15, 41, 66, 0.15));
 }
 
-.fennec-brand:hover .fennec-svg-logo {
+.fennec-brand:hover .brand-logo {
   transform: scale(1.06);
 }
 
-.brand-wordmark {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.05;
-}
-
-.brand-name {
-  font-family: var(--font-heading);
-  font-weight: 800;
-  font-size: 1.32rem;
-  letter-spacing: 0.12em;
-  color: var(--color-primary);
-}
-
-.brand-sub {
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  color: var(--color-accent);
-  margin-top: 2px;
+.footer-brand .brand-logo {
+  width: 158px;
+  height: auto;
+  border-radius: 3px;
 }
 
 /* Termal İzoterm Arka Planlı Hero */
@@ -2459,6 +2444,234 @@ img, svg { max-width: 100%; display: block; }
 
 @media (max-width: 768px) {
   .team-members-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* ==========================================================================
+   27. MODERN BİYO-TERMAL VİTRİN KARTI (3. ALTERNATİF)
+   ========================================================================== */
+.biyo-thermal-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 4px;
+}
+
+.fox-sim-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: center;
+}
+
+/* 3D Siber Tilki Görseli ve Parlama (Glow) Efekti */
+.modern-fox-sim-img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0 28px rgba(232, 93, 26, 0.28)) drop-shadow(0 0 16px rgba(14, 165, 233, 0.15));
+  animation: siberFoxBreathe 3s ease-in-out infinite alternate;
+}
+
+@keyframes siberFoxBreathe {
+  0% { transform: scale(0.97) translateY(0); }
+  100% { transform: scale(1.03) translateY(-4px); }
+}
+
+.biyo-metrics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  width: 100%;
+}
+
+.biyo-badge {
+  background: rgba(15, 23, 42, 0.7);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(8px);
+}
+
+.biyo-badge-title {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 0.84rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.biyo-badge p {
+  font-size: 0.76rem !important;
+  color: var(--text-secondary) !important;
+  margin: 0 !important;
+  line-height: 1.35 !important;
+}
+
+/* Soğuk & Sıcak Enerji Rozet Vurguları */
+.blur-card-cool {
+  border: 1px solid rgba(14, 165, 233, 0.35);
+  border-top: 3px solid #0284c7;
+}
+
+.blur-card-cool .biyo-badge-title {
+  color: #38bdf8;
+}
+
+.blur-card-hot {
+  border: 1px solid rgba(232, 93, 26, 0.35);
+  border-top: 3px solid #ea580c;
+}
+
+.blur-card-hot .biyo-badge-title {
+  color: #fb923c;
+}
+
+@media (max-width: 480px) {
+  .biyo-metrics-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* ==========================================================================
+   TEMİZ FENNEC BİYO-TERMAL HERO KARTI
+   ========================================================================== */
+.hero-grid {
+  display: grid !important;
+  grid-template-columns: 1.15fr 0.85fr !important;
+  align-items: center !important;
+  gap: 48px !important;
+}
+
+.fennec-showcase-card {
+  background: linear-gradient(160deg, #0b1628 0%, #13233d 100%);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 22px;
+  padding: 24px;
+  color: #f8fafc;
+  box-shadow: 0 24px 50px rgba(15, 41, 66, 0.22);
+}
+
+.fsc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.fsc-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.fsc-dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #38bdf8;
+}
+
+.fsc-dots i:nth-child(2) { background: #fb923c; }
+.fsc-dots i:nth-child(3) { background: #64748b; }
+
+.fsc-tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #94a3b8;
+}
+
+.fsc-center {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 8px 0 18px;
+}
+
+.fsc-glow {
+  position: absolute;
+  top: 10px;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 50%, rgba(56, 189, 248, 0.3), transparent 60%),
+              radial-gradient(circle at 70% 50%, rgba(234, 88, 12, 0.32), transparent 60%);
+  filter: blur(16px);
+  pointer-events: none;
+}
+
+.fsc-fox {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 12px;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.4));
+}
+
+.fsc-center h3 {
+  font-size: 1.08rem;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.fsc-center p {
+  font-size: 0.82rem;
+  color: #94a3b8;
+  max-width: 320px;
+}
+
+.fsc-bottom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.fsc-pill {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.fsc-pill strong {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  margin-bottom: 4px;
+}
+
+.fsc-pill span {
+  display: block;
+  font-size: 0.74rem;
+  color: #cbd5e1;
+  line-height: 1.35;
+}
+
+.fsc-pill.cool {
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-top: 3px solid #38bdf8;
+}
+.fsc-pill.cool strong { color: #38bdf8; }
+
+.fsc-pill.hot {
+  border: 1px solid rgba(251, 146, 60, 0.3);
+  border-top: 3px solid #fb923c;
+}
+.fsc-pill.hot strong { color: #fb923c; }
+
+@media (max-width: 960px) {
+  .hero-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .fsc-bottom {
     grid-template-columns: 1fr;
   }
 }

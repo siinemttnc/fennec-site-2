@@ -61,34 +61,7 @@
   <header class="site-header" id="header">
     <div class="container nav-container">
       <a href="#hero" class="brand fennec-brand" aria-label="Fennec Teknoloji Ana Sayfa">
-        <!-- Özel Poligon Çöl Tilkisi Logosu (Soğuk Mavi + Sıcak Termal Turuncu) -->
-        <svg class="fennec-svg-logo" viewBox="0 0 64 64" width="44" height="44" role="img" aria-label="Fennec Poligon Çöl Tilkisi Logosu">
-          <!-- Sol Kulak (Soğuk Mavi Poligonlar) -->
-          <polygon points="8,6 24,22 14,32" fill="#0f2942"/>
-          <polygon points="8,6 14,32 6,24" fill="#1e4e79"/>
-          <polygon points="12,13 21,22 15,28" fill="#38bdf8" opacity="0.85"/>
-          <!-- Sağ Kulak (Sıcak Termal Turuncu Poligonlar) -->
-          <polygon points="56,6 40,22 50,32" fill="#c2410c"/>
-          <polygon points="56,6 50,32 58,24" fill="#ea580c"/>
-          <polygon points="52,13 43,22 49,28" fill="#fb923c"/>
-          <!-- Alın ve Yüz Üstü -->
-          <polygon points="24,22 32,20 32,34 14,32" fill="#1e3a5f"/>
-          <polygon points="40,22 32,20 32,34 50,32" fill="#ea580c"/>
-          <!-- Yanaklar -->
-          <polygon points="14,32 32,34 22,46 10,38" fill="#0f2942"/>
-          <polygon points="50,32 32,34 42,46 54,38" fill="#f97316"/>
-          <!-- Burun ve Çene -->
-          <polygon points="22,46 32,34 32,56" fill="#0284c7"/>
-          <polygon points="42,46 32,34 32,56" fill="#c2410c"/>
-          <polygon points="28,50 36,50 32,57" fill="#0f172a"/>
-          <!-- Gözler -->
-          <polygon points="20,35 27,36 24,39" fill="#38bdf8"/>
-          <polygon points="44,35 37,36 40,39" fill="#fef08a"/>
-        </svg>
-        <div class="brand-wordmark">
-          <span class="brand-name">FENNEC</span>
-          <span class="brand-sub">THERMAL SOLUTIONS</span>
-        </div>
+        <img class="brand-logo" src="img/logo2.png" alt="Fennec Teknoloji">
       </a>
 
       <nav class="main-nav" id="main-nav" aria-label="Ana Menü">
@@ -116,29 +89,28 @@
     </div>
   </header>
 
-  <main id="main-content">
-    <!-- 1. TERMAL KAMERA & İZOTERM EFEKTLİ MODERN HERO BÖLÜMÜ -->
+<main id="main-content">
+    <!-- 1. HERO (GİRİŞ) BÖLÜMÜ -->
     <section id="hero" class="hero-section thermal-ir-hero">
-      <!-- Fareyi Takip Eden Kızılötesi Termal Işık -->
+      <!-- Fareyi Takip Eden Kızılötesi Işık -->
       <div class="ir-cursor-glow" id="ir-cursor-glow" aria-hidden="true"></div>
 
-      <!-- Arka Plan Hareketli Topografik İzoterm (Sıcaklık Eğrisi) Halkaları -->
+      <!-- Arka Plan İzoterm Çizgileri -->
       <div class="isotherm-bg" aria-hidden="true">
         <svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice">
           <path class="iso-line line-1" d="M-100,450 C200,320 420,560 720,380 C980,220 1120,420 1350,280" />
           <path class="iso-line line-2" d="M-100,360 C240,210 460,490 760,290 C1020,120 1140,340 1350,190" />
-          <path class="iso-line line-3" d="M-100,530 C180,410 410,610 700,460 C950,330 1100,500 1350,370" />
-          <circle class="iso-ring ring-1" cx="920" cy="260" r="140" />
-          <circle class="iso-ring ring-2" cx="920" cy="260" r="220" />
-          <circle class="iso-ring ring-3" cx="920" cy="260" r="300" />
+          <circle class="iso-ring ring-1" cx="920" cy="260" r="160" />
+          <circle class="iso-ring ring-2" cx="920" cy="260" r="250" />
         </svg>
       </div>
 
       <div class="container hero-grid">
+        <!-- SOL TARAF: BAŞLIK VE BUTONLAR -->
         <div class="hero-content reveal">
           <div class="hero-eyebrow-row">
-            <span class="badge-pill pulse-pill" data-i18n="hero_badge">Samsun Teknopark • AR-GE &amp; Mühendislik</span>
-            <span class="thermal-scale-bar" title="Termal Spektrum: Soğuktan Sıcağa Isı Yönetimi">
+            <span class="badge-pill" data-i18n="hero_badge">Samsun Teknopark • AR-GE &amp; Mühendislik</span>
+            <span class="thermal-scale-bar">
               <span>25°C</span>
               <i class="spectrum-gradient"></i>
               <span>120°C</span>
@@ -152,58 +124,68 @@
             İsmini termal dayanıklılığın sembolü olan çöl tilkisinden alan <strong>Fennec</strong>; Li-iyon bataryalar, savunma elektroniği ve havacılık için gelişmiş Faz Değiştiren Malzeme (FDM) ve biyomimetik soğutma teknolojileri geliştirir.
           </p>
           <div class="hero-cta-group">
-            <a href="#kabiliyetler" class="btn btn-primary btn-interactive" data-i18n="hero_cta_primary">
+            <a href="#kabiliyetler" class="btn btn-primary" data-i18n="hero_cta_primary">
               <span>Kabiliyetlerimiz</span>
               <i class="bi bi-arrow-right"></i>
             </a>
-            <a href="#iletisim" class="btn btn-outline hover-glow" data-i18n="hero_cta_secondary">İletişime Geç</a>
+            <a href="#iletisim" class="btn btn-outline" data-i18n="hero_cta_secondary">İletişime Geç</a>
           </div>
         </div>
 
-        <!-- Sağ Taraf: 3D Eğimli ve Hareketli PGM Termal Dengeleme Kartı -->
+        <!-- SAĞ TARAF: MODERN FENNEC BİYO-TERMAL KARTI -->
         <div class="hero-visual reveal">
-          <div class="thermal-visual-card tilt-card" id="hero-tilt-card">
-            <div class="thermal-card-header">
-              <div class="circuit-nodes">
-                <span class="pulse-node"></span>
-                <span class="pulse-node orange"></span>
-                <span class="pulse-node teal"></span>
-              </div>
-              <span class="thermal-card-label">PGM Termal Dengeleme Simülasyonu</span>
+          <div class="fennec-showcase-card tilt-card" id="hero-tilt-card">
+            <div class="fsc-top">
+              <span class="fsc-dots"><i></i><i></i><i></i></span>
+              <span class="fsc-tag">FENNEC BİYO-TERMAL MİMARİ</span>
             </div>
 
-            <div class="live-simulation-box">
-              <div class="dynamic-heat-hub">
-                <span class="heat-ripple"></span>
-                <span class="heat-ripple delay-1"></span>
-                <span class="heat-ripple delay-2"></span>
-                <i class="bi bi-fire icon-heat"></i>
-              </div>
+            <div class="fsc-center">
+              <div class="fsc-glow"></div>
+              <svg class="fsc-fox" viewBox="0 0 200 200" width="175" height="175" aria-hidden="true">
+                <defs>
+                  <linearGradient id="fCold" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#38bdf8"/>
+                    <stop offset="100%" stop-color="#0284c7"/>
+                  </linearGradient>
+                  <linearGradient id="fHot" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#fb923c"/>
+                    <stop offset="100%" stop-color="#ea580c"/>
+                  </linearGradient>
+                </defs>
+                <!-- Sol Kulak (Soğutma) -->
+                <polygon points="26,20 76,68 44,98" fill="#0f2942" stroke="#38bdf8" stroke-width="1"/>
+                <polygon points="26,20 44,98 18,74" fill="url(#fCold)"/>
+                <polygon points="38,38 66,68 48,86" fill="#7dd3fc" opacity="0.85"/>
+                <!-- Sağ Kulak (Isı Emilimi) -->
+                <polygon points="174,20 124,68 156,98" fill="#7c2d12" stroke="#fb923c" stroke-width="1"/>
+                <polygon points="174,20 156,98 182,74" fill="url(#fHot)"/>
+                <polygon points="162,38 134,68 152,86" fill="#fed7aa" opacity="0.9"/>
+                <!-- Yüz -->
+                <polygon points="76,68 100,62 100,106 44,98" fill="#1e3a5f"/>
+                <polygon points="124,68 100,62 100,106 156,98" fill="#ea580c"/>
+                <polygon points="44,98 100,106 68,144 32,118" fill="#0f2942"/>
+                <polygon points="156,98 100,106 132,144 168,118" fill="#c2410c"/>
+                <polygon points="68,144 100,106 100,172" fill="url(#fCold)"/>
+                <polygon points="132,144 100,106 100,172" fill="url(#fHot)"/>
+                <polygon points="88,154 112,154 100,174" fill="#090d16"/>
+                <!-- Gözler -->
+                <polygon points="64,108 86,112 76,121" fill="#7dd3fc"/>
+                <polygon points="136,108 114,112 124,121" fill="#fef08a"/>
+              </svg>
 
-              <div class="heat-flow-lines">
-                <div class="flow-particle p1"></div>
-                <div class="flow-particle p2"></div>
-                <div class="flow-particle p3"></div>
-                <div class="flow-particle p4"></div>
-              </div>
+              <h3>Fennec Termal Denge Prensibi</h3>
+              <p>Çöl tilkisinin ısıyı hızla dağıtan yapısından ilham alan pasif/hibrit soğutma</p>
+            </div>
 
-              <div class="thermal-status-overlay">
-                <div class="status-badge live">AKTİF</div>
-                <div class="status-gauge">
-                  <span>Termal Denge</span>
-                  <strong>PGM Kompozit</strong>
-                </div>
+            <div class="fsc-bottom">
+              <div class="fsc-pill cool">
+                <strong><i class="bi bi-snow2"></i> Soğutma &amp; Koruma</strong>
+                <span>Kritik limit altı kararlı sıcaklık</span>
               </div>
-
-              <div class="thermal-metrics-v2">
-                <div class="metric-block blur-card">
-                  <span class="tag orange">FDM Faz Geçişi</span>
-                  <strong>Gizli Isı Emilimi</strong>
-                </div>
-                <div class="metric-block blur-card">
-                  <span class="tag blue">Grafit Matris</span>
-                  <strong>Homojen Isı Yayılımı</strong>
-                </div>
+              <div class="fsc-pill hot">
+                <strong><i class="bi bi-fire"></i> Isı Emilimi &amp; Yayılım</strong>
+                <span>FDM + Grafit Matris kompozit</span>
               </div>
             </div>
           </div>
@@ -1135,7 +1117,7 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <strong>FENNEC TEKNOLOJİ</strong>
+        <img class="brand-logo" src="img/logo2.png" alt="Fennec Teknoloji">
         <p data-i18n="footer_desc">Savunma, havacılık, uzay, medikal ve enerji sistemleri için yenilikçi termal yönetim çözümleri.</p>
       </div>
 
