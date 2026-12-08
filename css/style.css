@@ -1896,3 +1896,73 @@ html[lang="en"] .nav-list {
   .newsletter-form,
   .cookie-inner { flex-direction: column; align-items: stretch; }
 }
+/* ==========================================================================
+   19. TAM BOYUTLU BAYRAK DİL DEĞİŞTİRME BUTONU
+   ========================================================================== */
+/* ==========================================================================
+   19. EŞİT BOYUTLU, SAYDAM BAYRAKLI VE TR/EN YAZILI DİL BUTONU
+   ========================================================================== */
+.icon-btn.lang-toggle {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background: var(--bg-alt);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+}
+
+.icon-btn.lang-toggle:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.icon-btn.lang-toggle .lang-flag-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.34;
+  pointer-events: none;
+  transition: opacity var(--transition);
+}
+
+.icon-btn.lang-toggle:hover .lang-flag-bg {
+  opacity: 0.45;
+}
+
+.icon-btn.lang-toggle .lang-flag-bg svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.icon-btn.lang-toggle .lang-code-text {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--text-secondary);
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.95);
+  transition: color 0.2s ease;
+}
+
+.icon-btn.lang-toggle:hover .lang-code-text {
+  color: var(--color-primary);
+}
+
+[data-theme="dark"] .icon-btn.lang-toggle .lang-code-text {
+  color: var(--text-secondary);
+  text-shadow: 0 1px 8px rgba(11, 18, 32, 0.95);
+}
+
+[data-theme="dark"] .icon-btn.lang-toggle:hover .lang-code-text {
+  color: #ffffff;
+}

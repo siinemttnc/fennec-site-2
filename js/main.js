@@ -552,11 +552,48 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
+const flagIcons = {
+    en: `
+      <svg viewBox="0 0 60 36" preserveAspectRatio="none" aria-hidden="true">
+        <rect width="60" height="36" fill="#012169"/>
+        <path d="M0,0 L60,36 M60,0 L0,36" stroke="#ffffff" stroke-width="7.2"/>
+        <path d="M0,0 L60,36 M60,0 L0,36" stroke="#C8102E" stroke-width="3.6"/>
+        <path d="M30,0 V36 M0,18 H60" stroke="#ffffff" stroke-width="11"/>
+        <path d="M30,0 V36 M0,18 H60" stroke="#C8102E" stroke-width="6.6"/>
+      </svg>
+    `,
+    tr: `
+      <svg viewBox="0 0 60 40" preserveAspectRatio="none" aria-hidden="true">
+        <rect width="60" height="40" fill="#E30A17"/>
+        <circle cx="22.5" cy="20" r="10" fill="#ffffff"/>
+        <circle cx="25" cy="20" r="8" fill="#E30A17"/>
+        <polygon points="34.5,15.2 35.6,18.5 39.1,18.5 36.3,20.5 37.3,23.8 34.5,21.8 31.7,23.8 32.7,20.5 29.9,18.5 33.4,18.5" fill="#ffffff" transform="rotate(-18 34.5 20)"/>
+      </svg>
+    `
+  };
+
   const applyLanguage = (lang) => {
     currentLang = lang;
     localStorage.setItem('fennec_lang', lang);
     htmlEl.setAttribute('lang', lang);
-    if (langToggleBtn) langToggleBtn.textContent = lang === 'tr' ? 'EN' : 'TR';
+
+   if (langToggleBtn) {
+      const nextCode = lang === 'tr' ? 'EN' : 'TR';
+      const nextFlag = lang === 'tr' ? flagIcons.en : flagIcons.tr;
+      langToggleBtn.innerHTML = `
+        <span class="lang-flag-bg" aria-hidden="true">${nextFlag}</span>
+        <span class="lang-code-text">${nextCode}</span>
+      `;
+      langToggleBtn.setAttribute(
+        'aria-label',
+        lang === 'tr' ? 'Switch to English' : 'Türkçeye Geç'
+      );
+      langToggleBtn.setAttribute(
+        'title',
+        lang === 'tr' ? 'English' : 'Türkçe'
+      );
+    }
+
     translateDomTree(lang);
     translateShowcaseCard(lang);
     updateValidationMessages(lang);
