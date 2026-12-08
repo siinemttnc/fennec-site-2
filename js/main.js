@@ -1,13 +1,17 @@
 document.addEventListener('DOMContentLoaded', () => {
-  /* ========================================================================
-     1. SAYFA AÇILIŞ EKRANI (PRELOADER - HIZLANDIRILMIŞ)
+/* ========================================================================
+     1. SAYFA AÇILIŞ EKRANI (PRELOADER)
      ======================================================================== */
   const preloader = document.getElementById('preloader');
   if (preloader) {
-    setTimeout(() => {
-      preloader.classList.add('fade-out');
-      setTimeout(() => preloader.remove(), 350);
-    }, 800);
+    if (window.location.hash) {
+      preloader.remove();
+    } else {
+      setTimeout(() => {
+        preloader.classList.add('fade-out');
+        setTimeout(() => preloader.remove(), 350);
+      }, 800);
+    }
   }
 
   /* ========================================================================
@@ -37,7 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ========================================================================
-     3. TAM KAPSAMLI TR / EN ÇEVİRİ, FORM VE TARAYICI UYARI SİSTEMİ
+     3. TAM KAPSAMLI TR / EN ÇEVİRİ, VİTRİN KARTI, HARİTA VE FORM UYARI SİSTEMİ
      ======================================================================== */
   const fullPhraseMap = {
     // Menü & Üst Alan
@@ -113,7 +117,7 @@ document.addEventListener('DOMContentLoaded', () => {
     "Biyomimetik Isı Alıcı": "Biomimetic Heat Sink",
     "Hava Destekli Soğutma": "Air-Assisted Cooling",
 
-    // Sekme 1: Li-iyon Batarya (Satır içi <strong> parçaları dahil)
+    // Sekme 1: Li-iyon Batarya
     "Optimum performans, optimum çalışma sıcaklıkları.": "Optimum performance, optimum operating temperatures.",
     "Lityum-iyon (Li-iyon) bataryalar yüksek enerji yoğunluğu, uzun çevrim ömrü ve hafiflik özellikleriyle elektrikli taşıtlarda, yenilenebilir enerji sistemlerinde, savunma sanayi, uzay-havacılık ve robotik uygulamalarda tercih edilmektedir. Ancak sıcaklık faktörüne bağlı olarak düşük/yüksek sıcaklıklarda performans kaybı, ısıl sürüklenme (runaway) ve uniform olmayan sıcaklık dağılımı gibi problemlerin çözülmesi gerekir.": "Lithium-ion (Li-ion) batteries are widely used in electric vehicles, renewable energy systems, defense, aerospace, and robotics due to their high energy density, long cycle life, and lightweight profile. However, temperature-dependent issues such as performance degradation at low/high temperatures, thermal runaway, and non-uniform temperature distribution must be addressed.",
     "Fennec Teknoloji tarafından geliştirilen": "In the",
@@ -133,7 +137,7 @@ document.addEventListener('DOMContentLoaded', () => {
     "Laboratuvar Termal Test Düzeneği": "Laboratory Thermal Test Bench",
     "Kızılötesi termal kamera ve çok kanallı veri toplama sistemiyle sıcaklık analizi": "Temperature analysis via infrared thermal camera and multi-channel data acquisition system",
 
-    // Sekme 2: Elektronik & FDM Isı Alıcı (Birebir index.html metinleri + SVG şeması)
+    // Sekme 2: Elektronik & FDM Isı Alıcı
     "Elektronik": "Electronics",
     "Mikroelektronik endüstrisindeki gelişmeler ise, elektronik cihazların daha minyatürize, fonksiyonel ve yüksek performansa sahip olmasına imkan verirken; yüksek güç yoğunlukları devre elemanlarında yüksek sıcaklık artışına sebep olmaktadır. İlgili sıcaklık düzeylerinin belirli limitlerin altında tutulması ve yapı içerisinde homojen bir sıcaklık dağılımının sağlanması, elektronik ekipmanların performansını ve güvenilirliğini kısıtlayan/belirleyen temel unsurlardır.": "While advances in the microelectronics industry have enabled electronic devices to become more miniaturized, functional, and high-performing, high power densities cause significant temperature increases in circuit components. Keeping temperatures below specified limits and maintaining uniform temperature distribution across the structure are essential factors governing the performance and reliability of electronic equipment.",
     "Yüksek çalışma sıcaklıklarına bağlı olarak ortaya çıkabilecek hata mekanizmaları elektronik sistemin paketleme seviyesine göre farklılıklar göstermektedir. Isıl yoğunluğun yüksek olduğu işlemci (seviye 0) ve işlemci paketi (seviye 1) seviyelerindeki sıcaklığa bağlı hata mekanizmaları; elektriksel iletkenlikte azalma (düşük devre hızları), sıcak elektron (hot electron), elektriksel aşırı gerilim, termal gerilme ve devre elemanları bağlantı noktalarının kötüleşmesi şeklindedir.": "Failure mechanisms caused by high operating temperatures vary depending on the packaging level of the electronic system. At high heat-density processor (level 0) and processor-package (level 1) levels, temperature-induced failures include reduced electrical conductivity (lower circuit speeds), hot-electron effects, electrical overstress, thermal stress, and degradation of interconnect joints.",
@@ -176,7 +180,7 @@ document.addEventListener('DOMContentLoaded', () => {
     "Sistem kontrol ve dinamiği": "System control & dynamics",
     "*Eyleyici ve kontrolcü güç modülü": "*Actuator and controller power module",
 
-    // Sekme 3: Biyomimetik Isı Alıcı (Birebir index.html metinleri)
+    // Sekme 3: Biyomimetik Isı Alıcı
     "Doğadan ilham alan.": "Inspired by nature.",
     "Isı alıcı / ısı değiştirici tasarımı, doğadaki ısı ve kütle transferi olaylarının mühendislik sistemlerine adapte edilmeye çalışıldığı temel araştırma alanlarımızdan birisidir.": "Heat sink and heat exchanger design adapting natural heat and mass transfer phenomena to engineering systems is one of our core research areas.",
     "Doğal yüzey ve dallanma yapılarından ilham alan geometriler": "Geometries inspired by natural surfaces and branching structures",
@@ -186,7 +190,7 @@ document.addEventListener('DOMContentLoaded', () => {
     "Doğadan İlham Alan Isı Transfer Yüzeyleri": "Nature-Inspired Heat Transfer Surfaces",
     "Doğadaki ısı ve kütle transferi mekanizmalarının mühendislik çözümlerine uyarlanması": "Adapting natural heat and mass transfer mechanisms to engineering solutions",
 
-    // Sekme 4: Hava Destekli Soğutma (Birebir index.html metinleri)
+    // Sekme 4: Hava Destekli Soğutma
     "Aktif / Hibrit Soğutma": "Active / Hybrid Cooling",
     "Düşük maliyet.": "Cost-effective thermal control.",
     "Düşük güç üretimine sahip elektronik bileşenlerin termal kontrolünde tercih edilmektedir. Farklı soğutma stratejilerine yönelik çalışmalarımız devam etmektedir.": "Preferred for the thermal control of electronic components with lower power dissipation. Our research on diverse cooling strategies is ongoing.",
@@ -220,7 +224,7 @@ document.addEventListener('DOMContentLoaded', () => {
     "ESS Depolama": "ESS Storage",
     "Güç İnvertörleri": "Power Inverters",
 
-    // Projeler & Patentler (Firma + Akademik + Patentler Birebir)
+    // Projeler & Patentler
     "AR-GE ve Fikri Mülkiyet Portföyü": "R&D and IP Portfolio",
     "Projelerimiz ve Patentlerimiz": "Projects & Patents",
     "Ulusal ve uluslararası destekli AR-GE projelerimiz ile tescilli fikri mülkiyet varlıklarımız.": "Our nationally and internationally supported R&D projects and registered intellectual property assets.",
@@ -265,7 +269,7 @@ document.addEventListener('DOMContentLoaded', () => {
     "Biyomimetik Yaklaşımla Mikro Kanatçıklı Yeni Bir İğne Kanatçıklı Isı Alıcının Tasarımı, Optimizasyonu ve İmalatı": "Design, Optimization, and Manufacturing of a Novel Biomimetic Micro-Finned Pin-Fin Heat Sink",
     "Yurt Dışı Doktora Sonrası Araştırma": "International Postdoctoral Research",
 
-    // Patentler (5) Birebir
+    // Patentler (5)
     "Fennec Teknoloji'nin Lisans Sahibi Olduğu Patent": "Patent Licensed by Fennec Technology",
     "Laboratuvar hayvanları için ped": "Thermal pad for laboratory animals",
     "Türkiye · Lisanslı Patent": "Türkiye · Licensed Patent",
@@ -278,7 +282,7 @@ document.addEventListener('DOMContentLoaded', () => {
     "Faz değiştiren madde ilaveli dönel yapıda bir ısı depolama sistemi": "A rotary thermal energy storage system with phase change material",
     "Türkiye · Faydalı Model": "Türkiye · Utility Model",
 
-    // Zaman Çizelgesi (Satır içi <em> parçaları dahil)
+    // Zaman Çizelgesi
     "Kilometre Taşları": "Milestones",
     "Yolculuğumuz": "Our Journey",
     "2018'de başlayan AR-GE yolculuğumuzun ulusal ve uluslararası dönüm noktaları.": "National and international milestones of our R&D journey that began in 2018.",
@@ -366,7 +370,23 @@ document.addEventListener('DOMContentLoaded', () => {
     "Paketleme ve Yazılım": "Packaging & Software",
     "Malzeme Geliştirme": "Materials Development",
     "Malzeme Geliştirme / Üretimi": "Materials Development / Manufacturing",
-    "Danışman": "Advisor"
+    "Danışman": "Advisor",
+    "Fennec Teknoloji": "Fennec Technology",
+    "AR-GE": "R&D",
+    "Isıl Tasarım & Analiz": "Thermal Design & Analysis",
+    "PGM & Batarya Termal Yönetimi": "PCM & Battery Thermal Management",
+    "Isıl Tasarım": "Thermal Design",
+    "Termodinamik": "Thermodynamics",
+    "Isıl Analiz": "Thermal Analysis",
+    "Paketleme": "Packaging",
+    "Yazılım": "Software",
+    "Elektronik": "Electronics",
+    "Metalurji": "Metallurgy",
+    "Akışkanlar Mekaniği": "Fluid Mechanics",
+    "Malzeme Üretimi": "Materials Manufacturing",
+    "Metalurji & Malzeme": "Metallurgy & Materials",
+    "Sistem Paketleme, Gömülü Kontrol ve Yazılım Geliştirme": "System Packaging, Embedded Control, and Software Development",
+    "Kompozit Yapılar, FDM ve Malzeme Karakterizasyonu": "Composite Structures, PCM, and Material Characterization"
   };
 
   const placeholderMap = {
@@ -434,9 +454,14 @@ document.addEventListener('DOMContentLoaded', () => {
   ];
 
   const translateDomTree = (lang) => {
+    const isTeamPage = window.location.pathname.includes('ekip.html');
     document.title = lang === 'en'
-      ? 'Fennec Technology | Thermal Management Solutions & R&D'
-      : 'Fennec Teknoloji | Termal Yönetim Çözümleri ve AR-GE';
+      ? (isTeamPage
+          ? 'Our Team & Advisors | Fennec Technology'
+          : 'Fennec Technology | Thermal Management Solutions & R&D')
+      : (isTeamPage
+          ? 'Ekibimiz ve Danışmanlarımız | Fennec Teknoloji'
+          : 'Fennec Teknoloji | Termal Yönetim Çözümleri ve AR-GE');
 
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     let node;
@@ -445,9 +470,9 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!parent || parent.id === 'lang-toggle' || parent.closest('script') || parent.closest('style')) {
         continue;
       }
-      // Sadece diyagram SVG'si (pgm-svg) içindeki metinleri çevir, diğer dekoratif SVG'leri atla
+
       const svgParent = parent.closest('svg');
-      if (svgParent && !svgParent.classList.contains('pgm-svg')) {
+      if (svgParent && !svgParent.classList.contains('pgm-svg') && !svgParent.classList.contains('fsc-flow-svg')) {
         continue;
       }
 
@@ -485,18 +510,67 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   };
 
+  const translateShowcaseCard = (lang) => {
+    const card = document.getElementById('hero-tilt-card');
+    if (!card) return;
+
+    const cardMap = {
+      "FENNEC BİYO-TERMAL MİMARİ": "FENNEC BIO-THERMAL ARCHITECTURE",
+      "ISI KAYNAĞI": "HEAT SOURCE",
+      "Batarya / Çip": "Battery / Chip",
+      "FDM": "PCM",
+      "Isıyı Emer": "Absorbs Heat",
+      "GRAFİT": "GRAPHITE",
+      "Isıyı Yayar": "Spreads Heat",
+      "Fennec Termal Denge Prensibi": "Fennec Thermal Balance Principle",
+      "Çöl tilkisinin ısıyı hızla dağıtan yapısından ilham alan pasif/hibrit soğutma": "Passive and hybrid cooling inspired by the desert fox heat-dissipation anatomy",
+      "Soğutma & Koruma": "Cooling & Protection",
+      "Kritik limit altı kararlı sıcaklık": "Stable temperature below critical limits",
+      "Isı Emilimi & Yayılım": "Heat Absorption & Spreading",
+      "FDM + Grafit Matris kompozit": "PCM + Graphite Matrix composite"
+    };
+
+    const reverseCardMap = Object.fromEntries(
+      Object.entries(cardMap).map(([tr, en]) => [en, tr])
+    );
+
+    const walker = document.createTreeWalker(card, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      const text = node.nodeValue.replace(/\s+/g, ' ').trim();
+      if (!text) continue;
+
+      if (lang === 'en' && cardMap[text]) {
+        const leading = (node.nodeValue.match(/^\s*/) || [''])[0];
+        const trailing = (node.nodeValue.match(/\s*$/) || [''])[0];
+        node.nodeValue = leading + cardMap[text] + trailing;
+      } else if (lang === 'tr' && reverseCardMap[text]) {
+        const leading = (node.nodeValue.match(/^\s*/) || [''])[0];
+        const trailing = (node.nodeValue.match(/\s*$/) || [''])[0];
+        node.nodeValue = leading + reverseCardMap[text] + trailing;
+      }
+    }
+  };
+
   const applyLanguage = (lang) => {
     currentLang = lang;
     localStorage.setItem('fennec_lang', lang);
     htmlEl.setAttribute('lang', lang);
     if (langToggleBtn) langToggleBtn.textContent = lang === 'tr' ? 'EN' : 'TR';
     translateDomTree(lang);
+    translateShowcaseCard(lang);
     updateValidationMessages(lang);
+
+    const mapIframe = document.getElementById('samsun-map');
+    if (mapIframe) {
+      mapIframe.src = `https://maps.google.com/maps?q=Samsun%20Teknopark,%20Atakum,%20Samsun&t=&z=15&ie=UTF8&iwloc=&output=embed&hl=${lang}`;
+    }
   };
 
   const domObserver = new MutationObserver(() => {
     if (currentLang === 'en') {
       translateDomTree('en');
+      translateShowcaseCard('en');
     }
   });
   domObserver.observe(document.body, { childList: true, subtree: true });
@@ -680,58 +754,21 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* ========================================================================
-     9. BÖLÜM & SAYFA GEÇİŞ YÜKLENME EKRANI (HIZLI & AKICI)
+/* ========================================================================
+     9. BÖLÜM GEÇİŞLERİ (ARA EKRAN OLMADAN DOĞRUDAN KAYDIRMA)
      ======================================================================== */
-  const sectionLoader = document.getElementById('section-loader');
-  const loaderLabel = document.getElementById('loader-target-label');
+  const oldLoader = document.getElementById('section-loader');
+  if (oldLoader) oldLoader.remove();
 
-  const triggerSectionLoader = (labelText, callback) => {
-    if (!sectionLoader) {
-      if (callback) callback();
-      return;
-    }
-    if (loaderLabel) {
-      loaderLabel.textContent = labelText || (currentLang === 'en' ? 'Loading...' : 'Yükleniyor...');
-    }
-
-    const fill = sectionLoader.querySelector('.loader-fill');
-    if (fill) {
-      fill.style.animation = 'none';
-      void fill.offsetWidth;
-      fill.style.animation = '';
-    }
-
-    sectionLoader.classList.add('active');
-
-    setTimeout(() => {
-      if (callback) callback();
-      setTimeout(() => {
-        sectionLoader.classList.remove('active');
-      }, 140);
-    }, 220);
-  };
-
-  document.querySelectorAll('a[href^="#"], a[href="ekip.html"], a[href="index.html"]').forEach((anchor) => {
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener('click', (e) => {
       const href = anchor.getAttribute('href');
       if (!href || href === '#') return;
 
-      const label = anchor.textContent.trim() || 'Fennec Teknoloji';
-
-      if (href.startsWith('#')) {
-        const targetEl = document.querySelector(href);
-        if (targetEl) {
-          e.preventDefault();
-          triggerSectionLoader(label, () => {
-            targetEl.scrollIntoView({ behavior: 'instant' });
-          });
-        }
-      } else if (href === 'ekip.html' || href === 'index.html') {
+      const targetEl = document.querySelector(href);
+      if (targetEl) {
         e.preventDefault();
-        triggerSectionLoader(label, () => {
-          window.location.href = href;
-        });
+        targetEl.scrollIntoView({ behavior: 'smooth' });
       }
     });
   });

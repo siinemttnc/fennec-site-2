@@ -27,28 +27,18 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <!-- SAYFA AÇILIŞ EKRANI (PRELOADER) -->
-  <div class="preloader" id="preloader" aria-hidden="true">
-    <div class="preloader-content">
-      <div class="preloader-emblem" aria-hidden="true">
-        <span class="preloader-orbit preloader-orbit-blue"></span>
-        <span class="preloader-orbit preloader-orbit-orange"></span>
-        <span class="preloader-orbit preloader-orbit-navy"></span>
-        <svg class="preloader-fox" viewBox="0 0 120 96">
-          <path d="M34 52 25 7 47 50Z" fill="#0f2942"/>
-          <path d="m33 44-6-29 14 31Z" fill="#94a3b8"/>
-          <path d="M86 52 95 7 73 50Z" fill="#0f2942"/>
-          <path d="m87 44 6-29-14 31Z" fill="#94a3b8"/>
-          <path d="M40 68Q49 62 59 66 56 74 51 77 45 75 40 68Z" fill="#0f2942"/>
-          <path d="M80 68Q71 62 61 66 64 74 69 77 75 75 80 68Z" fill="#0f2942"/>
-          <path d="M43 68Q49 64 56 67 54 72 51 74 47 72 43 68Z" fill="#fff"/>
-          <path d="M77 68Q71 64 64 67 66 72 69 74 73 72 77 68Z" fill="#fff"/>
-          <ellipse cx="50" cy="68" rx="2.3" ry="3.2" fill="#38bdf8"/>
-          <ellipse cx="70" cy="68" rx="2.3" ry="3.2" fill="#38bdf8"/>
-          <circle cx="60" cy="84" r="2.5" fill="#0f2942"/>
-        </svg>
+<!-- SAYFA AÇILIŞ EKRANI (PRELOADER - KONSEPT 1) -->
+<div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-content modern-preloader">
+      <img src="img/logo2.png" alt="Fennec Teknoloji" class="preloader-logo-img">
+      <div class="preloader-thermal-bar">
+        <span class="preloader-thermal-fill"></span>
       </div>
-      <div class="preloader-title">FENNEC</div>
+      <div class="preloader-scale-labels">
+        <span>25°C</span>
+        <span>THERMAL MANAGEMENT R&amp;D</span>
+        <span>120°C</span>
+      </div>
     </div>
   </div>
 
@@ -131,53 +121,56 @@
           </div>
         </div>
 
-        <!-- SAĞ TARAF: MODERN FENNEC BİYO-TERMAL KARTI -->
+        <!-- SAĞ TARAF: MODERN TERMAL MİMARİ TELEMETRİ KARTI -->
         <div class="hero-visual reveal">
-          <div class="fennec-showcase-card tilt-card" id="hero-tilt-card">
-            <div class="fsc-top">
-              <span class="fsc-dots"><i></i><i></i><i></i></span>
-              <span class="fsc-tag">FENNEC BİYO-TERMAL MİMARİ</span>
+          <div class="fennec-showcase-card modern-light-card tilt-card" id="hero-tilt-card">
+            <div class="fsc-modern-header">
+              <div class="fsc-brand-mini">
+                <img src="img/logo2.png" alt="Fennec" class="fsc-mini-logo">
+              </div>
+              <span class="fsc-status-badge">
+                <i class="fsc-live-dot"></i>
+                <span class="fsc-tag">FENNEC BİYO-TERMAL MİMARİ</span>
+              </span>
             </div>
 
-            <div class="fsc-center">
-              <div class="fsc-glow"></div>
-              <svg class="fsc-fox" viewBox="0 0 200 200" width="175" height="175" aria-hidden="true">
-                <defs>
-                  <linearGradient id="fCold" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#38bdf8"/>
-                    <stop offset="100%" stop-color="#0284c7"/>
-                  </linearGradient>
-                  <linearGradient id="fHot" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#fb923c"/>
-                    <stop offset="100%" stop-color="#ea580c"/>
-                  </linearGradient>
-                </defs>
-                <!-- Sol Kulak (Soğutma) -->
-                <polygon points="26,20 76,68 44,98" fill="#0f2942" stroke="#38bdf8" stroke-width="1"/>
-                <polygon points="26,20 44,98 18,74" fill="url(#fCold)"/>
-                <polygon points="38,38 66,68 48,86" fill="#7dd3fc" opacity="0.85"/>
-                <!-- Sağ Kulak (Isı Emilimi) -->
-                <polygon points="174,20 124,68 156,98" fill="#7c2d12" stroke="#fb923c" stroke-width="1"/>
-                <polygon points="174,20 156,98 182,74" fill="url(#fHot)"/>
-                <polygon points="162,38 134,68 152,86" fill="#fed7aa" opacity="0.9"/>
-                <!-- Yüz -->
-                <polygon points="76,68 100,62 100,106 44,98" fill="#1e3a5f"/>
-                <polygon points="124,68 100,62 100,106 156,98" fill="#ea580c"/>
-                <polygon points="44,98 100,106 68,144 32,118" fill="#0f2942"/>
-                <polygon points="156,98 100,106 132,144 168,118" fill="#c2410c"/>
-                <polygon points="68,144 100,106 100,172" fill="url(#fCold)"/>
-                <polygon points="132,144 100,106 100,172" fill="url(#fHot)"/>
-                <polygon points="88,154 112,154 100,174" fill="#090d16"/>
-                <!-- Gözler -->
-                <polygon points="64,108 86,112 76,121" fill="#7dd3fc"/>
-                <polygon points="136,108 114,112 124,121" fill="#fef08a"/>
-              </svg>
+            <!-- İnteraktif Isı Transferi Akış Diyagramı -->
+            <div class="fsc-flow-stage">
+              <svg viewBox="0 0 420 116" class="fsc-flow-svg" role="img" aria-label="Termal Denge Akışı">
+                <!-- Sol Düğüm: Isı Kaynağı -->
+                <rect x="8" y="14" width="114" height="88" rx="12" class="flow-node node-hot"/>
+                <text x="65" y="42" text-anchor="middle" class="flow-temp hot">120°C</text>
+                <text x="65" y="64" text-anchor="middle" class="flow-title">ISI KAYNAĞI</text>
+                <text x="65" y="82" text-anchor="middle" class="flow-sub">Batarya / Çip</text>
 
+                <!-- Akış Oku 1 -->
+                <line x1="126" y1="58" x2="148" y2="58" stroke="#ea580c" stroke-width="2.2" stroke-dasharray="4 3"/>
+                <polygon points="148,53 156,58 148,63" fill="#ea580c"/>
+
+                <!-- Orta Düğüm: FDM -->
+                <rect x="160" y="14" width="104" height="88" rx="12" class="flow-node node-pcm"/>
+                <text x="212" y="44" text-anchor="middle" class="flow-temp pcm">FDM</text>
+                <text x="212" y="65" text-anchor="middle" class="flow-title">Isıyı Emer</text>
+                <text x="212" y="83" text-anchor="middle" class="flow-sub">ΔT &lt; 1.8 K</text>
+
+                <!-- Akış Oku 2 -->
+                <line x1="268" y1="58" x2="290" y2="58" stroke="#0284c7" stroke-width="2.2" stroke-dasharray="4 3"/>
+                <polygon points="290,53 298,58 290,63" fill="#0284c7"/>
+
+                <!-- Sağ Düğüm: Grafit -->
+                <rect x="302" y="14" width="110" height="88" rx="12" class="flow-node node-cool"/>
+                <text x="357" y="42" text-anchor="middle" class="flow-temp cool">25°C</text>
+                <text x="357" y="64" text-anchor="middle" class="flow-title">GRAFİT</text>
+                <text x="357" y="82" text-anchor="middle" class="flow-sub">Isıyı Yayar</text>
+              </svg>
+            </div>
+
+            <div class="fsc-modern-copy">
               <h3>Fennec Termal Denge Prensibi</h3>
               <p>Çöl tilkisinin ısıyı hızla dağıtan yapısından ilham alan pasif/hibrit soğutma</p>
             </div>
 
-            <div class="fsc-bottom">
+            <div class="fsc-bottom modern-pills">
               <div class="fsc-pill cool">
                 <strong><i class="bi bi-snow2"></i> Soğutma &amp; Koruma</strong>
                 <span>Kritik limit altı kararlı sıcaklık</span>
@@ -189,7 +182,6 @@
             </div>
           </div>
         </div>
-      </div>
     </section>
 
 
@@ -458,34 +450,42 @@
                 <div class="showcase-card">
                   <span class="showcase-badge">Çalışma Prensibi</span>
                   <div class="showcase-img-wrap contain-mode">
-                    <svg viewBox="0 0 420 230" class="pgm-svg" role="img" aria-label="PGM Çalışma Prensibi Şeması: FDM ısıyı emer, Grafit Matris ısıyı yayar">
-                      <rect x="10" y="10" width="400" height="210" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-                      <text x="210" y="36" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="700">PGM (Faz Değiştiren Malzeme + Grafit Matris)</text>
+               <svg viewBox="0 0 480 265" class="pgm-svg" role="img" aria-label="PGM Çalışma Prensibi Şeması: FDM ısıyı emer, Grafit Matris ısıyı yayar">
+  <rect x="8" y="8" width="464" height="249" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  
+  <!-- Üst rozetle çakışmaması için aşağı çekilmiş başlık -->
+  <text x="240" y="54" text-anchor="middle" fill="#0f172a" font-size="13.5" font-weight="700">PGM (Faz Değiştiren Malzeme + Grafit Matris)</text>
 
-                      <rect x="30" y="65" width="95" height="95" rx="8" fill="rgba(234, 88, 12, 0.14)" stroke="#ea580c" stroke-width="1.5"/>
-                      <text x="77" y="108" text-anchor="middle" fill="#ea580c" font-size="12" font-weight="700">ISI KAYNAĞI</text>
-                      <text x="77" y="126" text-anchor="middle" fill="#475569" font-size="10">Batarya / Çip</text>
+  <!-- 1. Kutu: ISI KAYNAĞI -->
+  <rect x="24" y="76" width="116" height="112" rx="10" fill="rgba(234, 88, 12, 0.12)" stroke="#ea580c" stroke-width="1.6"/>
+  <text x="82" y="124" text-anchor="middle" fill="#ea580c" font-size="12" font-weight="700">ISI KAYNAĞI</text>
+  <text x="82" y="144" text-anchor="middle" fill="#475569" font-size="10.5">Batarya / Çip</text>
 
-                      <line x1="130" y1="112" x2="158" y2="112" stroke="#ea580c" stroke-width="2.5"/>
-                      <polygon points="158,107 168,112 158,117" fill="#ea580c"/>
+  <!-- Ok 1 -->
+  <line x1="145" y1="132" x2="171" y2="132" stroke="#ea580c" stroke-width="2.5"/>
+  <polygon points="171,127 181,132 171,137" fill="#ea580c"/>
 
-                      <rect x="172" y="55" width="105" height="115" rx="8" fill="rgba(14, 165, 233, 0.12)" stroke="#0284c7" stroke-width="1.5"/>
-                      <text x="224" y="92" text-anchor="middle" fill="#0284c7" font-size="12" font-weight="700">FDM</text>
-                      <text x="224" y="110" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="600">Isıyı Emer</text>
-                      <text x="224" y="128" text-anchor="middle" fill="#475569" font-size="9.5">(Gizli Isı Depolama)</text>
-                      <text x="224" y="144" text-anchor="middle" fill="#475569" font-size="9.5">Sabit Sıcaklık Tutumu</text>
+  <!-- 2. Kutu: FDM / PCM -->
+  <rect x="185" y="70" width="124" height="124" rx="10" fill="rgba(14, 165, 233, 0.12)" stroke="#0284c7" stroke-width="1.6"/>
+  <text x="247" y="106" text-anchor="middle" fill="#0284c7" font-size="12.5" font-weight="700">FDM</text>
+  <text x="247" y="125" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="600">Isıyı Emer</text>
+  <text x="247" y="144" text-anchor="middle" fill="#475569" font-size="9.5">(Gizli Isı Depolama)</text>
+  <text x="247" y="161" text-anchor="middle" fill="#475569" font-size="9.5">Sabit Sıcaklık Tutumu</text>
 
-                      <line x1="281" y1="112" x2="305" y2="112" stroke="#0284c7" stroke-width="2.5"/>
-                      <polygon points="305,107 315,112 305,117" fill="#0284c7"/>
+  <!-- Ok 2 -->
+  <line x1="313" y1="132" x2="337" y2="132" stroke="#0284c7" stroke-width="2.5"/>
+  <polygon points="337,127 347,132 337,137" fill="#0284c7"/>
 
-                      <rect x="318" y="55" width="80" height="115" rx="8" fill="rgba(15, 41, 66, 0.08)" stroke="#0f2942" stroke-width="1.5"/>
-                      <text x="358" y="92" text-anchor="middle" fill="#0f2942" font-size="11.5" font-weight="700">GRAFİT</text>
-                      <text x="358" y="110" text-anchor="middle" fill="#ea580c" font-size="11" font-weight="700">Isıyı Yayar</text>
-                      <text x="358" y="128" text-anchor="middle" fill="#475569" font-size="9.5">Yüksek İletkenlik</text>
-                      <text x="358" y="144" text-anchor="middle" fill="#475569" font-size="9.5">Termal Denge</text>
+  <!-- 3. Kutu: GRAFİT (Genişletilmiş: 112px) -->
+  <rect x="351" y="70" width="112" height="124" rx="10" fill="rgba(15, 41, 66, 0.07)" stroke="#0f2942" stroke-width="1.6"/>
+  <text x="407" y="106" text-anchor="middle" fill="#0f2942" font-size="12" font-weight="700">GRAFİT</text>
+  <text x="407" y="125" text-anchor="middle" fill="#ea580c" font-size="11" font-weight="700">Isıyı Yayar</text>
+  <text x="407" y="144" text-anchor="middle" fill="#475569" font-size="9.5">Yüksek İletkenlik</text>
+  <text x="407" y="161" text-anchor="middle" fill="#475569" font-size="9.5">Termal Denge</text>
 
-                      <text x="210" y="198" text-anchor="middle" fill="#475569" font-size="10.5">Sonuç: Noktasal aşırı ısınma engellenir, sistem termal kararlılığa ulaşır.</text>
-                    </svg>
+  <!-- Alt Sonuç Satırı -->
+  <text x="240" y="224" text-anchor="middle" fill="#475569" font-size="10.5">Sonuç: Noktasal aşırı ısınma engellenir, sistem termal kararlılığa ulaşır.</text>
+</svg>
                   </div>
                   <div class="showcase-caption">
                     <strong>PGM Isı Transfer Mekanizması</strong>
@@ -1038,7 +1038,7 @@
           <p class="section-desc" data-i18n="contact_desc">Proje işbirlikleri, teknik danışmanlık ve ürün talepleriniz için bizimle iletişime geçebilirsiniz.</p>
         </div>
 
-        <div class="contact-grid">
+       <div class="contact-grid">
           <div class="contact-info reveal">
             <div class="info-item">
               <div class="card-icon"><i class="bi bi-geo-alt"></i></div>
@@ -1054,15 +1054,14 @@
                 <h3 data-i18n="email_title">E-posta</h3>
                 <p><a href="mailto:info@fennectms.com.tr">info@fennectms.com.tr</a></p>
                 <p><a href="mailto:fennec@fennectms.com.tr">fennectms@gmail.com</a></p>
-
               </div>
             </div>
 
-
             <div class="map-wrapper">
               <iframe
+                id="samsun-map"
                 title="Samsun Teknopark Konumu"
-                src="https://www.openstreetmap.org/export/embed.html?bbox=36.1700%2C41.3550%2C36.2100%2C41.3750&layer=mapnik&marker=41.3650%2C36.1900"
+                src="https://maps.google.com/maps?q=Samsun%20Teknopark,%20Atakum,%20Samsun&t=&z=15&ie=UTF8&iwloc=&output=embed&hl=tr"
                 loading="lazy"
                 referrerpolicy="no-referrer-when-downgrade">
               </iframe>
@@ -1098,11 +1097,10 @@
             </div>
 
             <div class="form-checkbox">
-              <input type="checkbox" id="kvkk-consent" name="kvkk" required>
-              <label for="kvkk" class="checkbox-label">
-  <input type="checkbox" id="kvkk" name="kvkk" required>
-  <span>KVKK Aydınlatma Metni'ni okudum ve kişisel verilerimin işlenmesini onaylıyorum. *</span>
-</label>
+              <label for="kvkk-consent" class="checkbox-label">
+                <input type="checkbox" id="kvkk-consent" name="kvkk" required>
+                <span>KVKK Aydınlatma Metni'ni okudum ve kişisel verilerimin işlenmesini onaylıyorum. *</span>
+              </label>
             </div>
 
             <button type="submit" class="btn btn-primary btn-full" data-i18n="form_submit">Mesajı Gönder</button>
