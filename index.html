@@ -30,28 +30,25 @@
   <!-- SAYFA AÇILIŞ EKRANI (PRELOADER) -->
   <div class="preloader" id="preloader" aria-hidden="true">
     <div class="preloader-content">
-      <svg class="preloader-logo" viewBox="0 0 64 64" width="84" height="84">
-        <polygon points="8,6 24,22 14,32" fill="#0f2942"/>
-        <polygon points="8,6 14,32 6,24" fill="#1e4e79"/>
-        <polygon points="12,13 21,22 15,28" fill="#38bdf8" opacity="0.85"/>
-        <polygon points="56,6 40,22 50,32" fill="#c2410c"/>
-        <polygon points="56,6 50,32 58,24" fill="#ea580c"/>
-        <polygon points="52,13 43,22 49,28" fill="#fb923c"/>
-        <polygon points="24,22 32,20 32,34 14,32" fill="#1e3a5f"/>
-        <polygon points="40,22 32,20 32,34 50,32" fill="#ea580c"/>
-        <polygon points="14,32 32,34 22,46 10,38" fill="#0f2942"/>
-        <polygon points="50,32 32,34 42,46 54,38" fill="#f97316"/>
-        <polygon points="22,46 32,34 32,56" fill="#0284c7"/>
-        <polygon points="42,46 32,34 32,56" fill="#c2410c"/>
-        <polygon points="28,50 36,50 32,57" fill="#0f172a"/>
-        <polygon points="20,35 27,36 24,39" fill="#38bdf8"/>
-        <polygon points="44,35 37,36 40,39" fill="#fef08a"/>
-      </svg>
-      <div class="preloader-title">FENNEC <span>TEKNOLOJİ</span></div>
-      <div class="preloader-sub">THERMAL MANAGEMENT SOLUTIONS</div>
-      <div class="preloader-bar">
-        <span class="preloader-progress"></span>
+      <div class="preloader-emblem" aria-hidden="true">
+        <span class="preloader-orbit preloader-orbit-blue"></span>
+        <span class="preloader-orbit preloader-orbit-orange"></span>
+        <span class="preloader-orbit preloader-orbit-navy"></span>
+        <svg class="preloader-fox" viewBox="0 0 120 96">
+          <path d="M34 52 25 7 47 50Z" fill="#0f2942"/>
+          <path d="m33 44-6-29 14 31Z" fill="#94a3b8"/>
+          <path d="M86 52 95 7 73 50Z" fill="#0f2942"/>
+          <path d="m87 44 6-29-14 31Z" fill="#94a3b8"/>
+          <path d="M40 68Q49 62 59 66 56 74 51 77 45 75 40 68Z" fill="#0f2942"/>
+          <path d="M80 68Q71 62 61 66 64 74 69 77 75 75 80 68Z" fill="#0f2942"/>
+          <path d="M43 68Q49 64 56 67 54 72 51 74 47 72 43 68Z" fill="#fff"/>
+          <path d="M77 68Q71 64 64 67 66 72 69 74 73 72 77 68Z" fill="#fff"/>
+          <ellipse cx="50" cy="68" rx="2.3" ry="3.2" fill="#38bdf8"/>
+          <ellipse cx="70" cy="68" rx="2.3" ry="3.2" fill="#38bdf8"/>
+          <circle cx="60" cy="84" r="2.5" fill="#0f2942"/>
+        </svg>
       </div>
+      <div class="preloader-title">FENNEC</div>
     </div>
   </div>
 
@@ -1117,31 +1114,63 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <img class="brand-logo" src="img/logo2.png" alt="Fennec Teknoloji">
+        <a href="#hero" class="brand fennec-brand" aria-label="Fennec Teknoloji Ana Sayfa">
+          <svg viewBox="0 0 180 44" width="142" height="35" role="img" aria-label="Fennec Logosu">
+            <polygon points="10,13 20,2 22,13" fill="#0f2942"/>
+            <polygon points="13,13 20,5 21,13" fill="#0284c7"/>
+            <polygon points="56,13 46,2 44,13" fill="#0f2942"/>
+            <polygon points="53,13 46,5 45,13" fill="#ea580c"/>
+            <polygon points="24,18 32,16 28,21" fill="#0f2942"/>
+            <polygon points="42,18 34,16 38,21" fill="#0f2942"/>
+            <circle cx="33" cy="24" r="2.2" fill="#ea580c"/>
+            <text x="8" y="37" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="800" font-size="17" letter-spacing="3.2" fill="#0f2942">FENNEC</text>
+          </svg>
+        </a>
         <p data-i18n="footer_desc">Savunma, havacılık, uzay, medikal ve enerji sistemleri için yenilikçi termal yönetim çözümleri.</p>
       </div>
 
       <div class="footer-links">
         <h4 data-i18n="footer_quick">Hızlı Erişim</h4>
         <ul>
-          <li><a href="#hakkimizda" data-i18n="nav_about">Hakkımızda</a></li>
-          <li><a href="#kabiliyetler" data-i18n="nav_capabilities">Kabiliyetler</a></li>
-          <li><a href="#teknoloji" data-i18n="nav_technology">Teknoloji</a></li>
-          <li><a href="#projeler" data-i18n="nav_projects">Projeler</a></li>
+          <li><a href="#hakkimizda">Hakkımızda</a></li>
+          <li><a href="#kabiliyetler">Kabiliyetler</a></li>
+          <li><a href="#teknoloji">Teknoloji</a></li>
+          <li><a href="#uygulama-alanlari">Uygulama Alanları</a></li>
+          <li><a href="#projeler">Projeler</a></li>
         </ul>
       </div>
 
       <div class="footer-legal">
-        <h4 data-i18n="footer_legal">Yasal Bilgilendirme</h4>
+        <h4>Kurumsal</h4>
         <ul>
-          <li><button type="button" class="link-btn" id="open-kvkk-footer" data-i18n="kvkk_link">KVKK Aydınlatma Metni</button></li>
-          <li><button type="button" class="link-btn" id="open-cookie-settings" data-i18n="cookie_settings">Çerez Tercihleri</button></li>
+          <li><a href="#zaman-cizelgesi">Zaman Çizelgesi</a></li>
+          <li><a href="ekip.html">Ekibimiz</a></li>
+          <li><a href="#iletisim">İletişim &amp; Konum</a></li>
+          <li><button type="button" class="link-btn" id="open-kvkk-footer">KVKK Aydınlatma Metni</button></li>
+          <li><button type="button" class="link-btn" id="open-cookie-settings">Çerez Tercihleri</button></li>
         </ul>
+      </div>
+
+      <div class="footer-contact">
+        <h4>İletişim</h4>
+        <div class="footer-contact-item">
+          <i class="bi bi-geo-alt-fill"></i>
+          <span>Samsun Teknopark, Atakum / Samsun</span>
+        </div>
+        <div class="footer-contact-item">
+          <i class="bi bi-envelope-fill"></i>
+          <span>info@fennectms.com.tr</span>
+        </div>
+        <div class="footer-contact-item">
+          <i class="bi bi-globe"></i>
+          <span>www.fennectms.com.tr</span>
+        </div>
       </div>
     </div>
 
     <div class="container footer-bottom">
-      <p>&copy; <span id="current-year">2026</span> Fennec Teknoloji. Tüm hakları saklıdır. (fennectms.com.tr)</p>
+      <p>&copy; <span id="current-year">2026</span> Fennec Teknoloji. Tüm hakları saklıdır.</p>
+      <span>Faz Değiştiren Malzeme &amp; Termal Yönetim AR-GE</span>
     </div>
   </footer>
 
